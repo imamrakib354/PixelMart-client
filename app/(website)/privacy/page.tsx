@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { PlaceholderPage } from "@/components/shared/placeholder-page"
+import { PlaceholderPage } from "../_components/placeholder-page"
 
 export const metadata: Metadata = { title: "Privacy Policy" }
 

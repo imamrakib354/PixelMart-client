@@ -1,8 +1,8 @@
-import { SectionHeader } from "@/components/home/section-header"
+import { SectionHeader } from "./section-header"
 import { CompactProductCard } from "@/components/product/compact-product-card"
 import { Container } from "@/components/shared/container"
 import { Reveal } from "@/components/shared/reveal"
-import { listTrendingProducts } from "@/lib/data/home"
+import { listTrendingProducts } from "../_lib/home"
 
 /** Homepage "Trending Products": approved products ranked by total sales, in a 2-column list. */
 export async function TrendingProductsSection() {

@@ -1,8 +1,8 @@
-import { SectionHeader } from "@/components/home/section-header"
+import { SectionHeader } from "./section-header"
 import { ProductCard } from "@/components/product/product-card"
 import { Container } from "@/components/shared/container"
 import { Reveal } from "@/components/shared/reveal"
-import { listFeaturedProducts } from "@/lib/data/home"
+import { listFeaturedProducts } from "../_lib/home"
 
 /** Homepage "Featured Products": six approved products in a responsive 3-column grid. */
 export async function FeaturedProductsSection() {

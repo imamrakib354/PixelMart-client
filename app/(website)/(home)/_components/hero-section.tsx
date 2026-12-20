@@ -1,12 +1,7 @@
 import Image from "next/image"
 import { ArrowRightIcon } from "lucide-react"
 
-import {
-  HeroArtwork,
-  HeroItem,
-  HeroStagger,
-  SearchReveal,
-} from "@/components/home/hero-motion"
+import { HeroArtwork, HeroItem, HeroStagger, SearchReveal } from "./hero-motion"
 import { MotionArrow, MotionLink } from "@/components/shared/motion-link"
 import { SearchField } from "@/components/shared/search-field"
 

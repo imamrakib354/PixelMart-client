@@ -1,9 +1,19 @@
 import type { Metadata } from "next"
 
-import { PlaceholderPage } from "@/components/shared/placeholder-page"
+import { AuthLayout } from "../_components/auth-layout"
+import { LoginForm } from "./_components/login-form"
 
 export const metadata: Metadata = { title: "Login" }
 
+/** `/login`: UI only. Better Auth and Google OAuth are connected in a later task. */
 export default function LoginPage() {
-  return <PlaceholderPage title="Login" description="Login is coming soon." />
+  return (
+    <AuthLayout
+      background="/assets/auth-login-background.webp"
+      title="Welcome back"
+      description="Sign in to access your purchases and downloads."
+    >
+      <LoginForm />
+    </AuthLayout>
+  )
 }

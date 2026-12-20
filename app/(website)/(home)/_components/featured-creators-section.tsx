@@ -1,8 +1,8 @@
-import { SectionHeader } from "@/components/home/section-header"
-import { CreatorCard } from "@/components/creator/creator-card"
+import { SectionHeader } from "./section-header"
+import { CreatorCard } from "./creator-card"
 import { Container } from "@/components/shared/container"
 import { Reveal } from "@/components/shared/reveal"
-import { listFeaturedSellers } from "@/lib/data/home"
+import { listFeaturedSellers } from "../_lib/home"
 
 /** Homepage "Featured Creators": four sellers with cover, photo, name and product count. */
 export async function FeaturedCreatorsSection() {
