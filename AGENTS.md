@@ -39,4 +39,21 @@ Conventions:
 - No duplicated components and no barrel files (`index.ts`). One component per file, kebab-case file names, named exports.
 - When moving files, keep URLs, route groups and layouts unchanged, update every import, and remove folders left empty. Run `npm run lint`, `npm run typecheck` and `npm run build` afterwards.
 
-Current map: see `docs/architecture/PROJECT_STRUCTURE.md` §3.1.
+Current map: see `docs/architecture/PROJECT_STRUCTURE.md` §3.1 (updated 2026-12-21).
+
+## Stack, commands and state (as built)
+
+- Next.js 16.5.1 (App Router), React 19, TypeScript strict, Tailwind CSS 4, shadcn on `@base-ui/react` (`components/ui`, light mode only), `motion` (strict `LazyMotion`: use `m.*` inside `MotionProvider`, tokens in `lib/motion.ts`), `react-toastify` for all toasts, Better Auth + MongoDB adapter, `@supabase/supabase-js` (browser ZIP upload only). Commands: `npm run dev`, `lint`, `typecheck`, `build`, `format`. No automated tests. Read `node_modules/next/dist/docs/` before writing Next.js code (see the generated block above).
+- Env (never print values; `.env.example` currently lists only the Supabase placeholders): `MONGODB_URI`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`, `IMGBB_API_KEY` (server only), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, optional `API_BASE_URL` (default `http://localhost:5000`). Only the publishable Supabase key may reach the browser.
+- Built: public shell + home (demo data in `lib/data/demo`), `(auth)` login/register, `become-a-seller` (4 states), `(dashboard)/dashboard/{buyer,seller,admin}` shared layout with blank pages, and `seller/products/add` (full flow). Placeholders: `/products`, `/about`, `/contact`, `/privacy`, `/terms`. Sidebar links to unbuilt dashboard pages 404. See `docs/design/ROUTE_MAP.md` as-built note.
+
+## Implementation rules
+
+- **Auth:** server code uses `auth.api.getSession({ headers })`; client code uses `authClient` from `lib/auth-client.ts`. `role` (`buyer|seller|admin`, default `buyer`) is `input:false` and must never be sent or changed by the client. The dashboard role layouts call `_lib/require-role.ts` (redirect only; real authorization is in Express). Seller/admin roles are set manually in MongoDB for now.
+- **Talking to Express:** only from server actions in `lib/actions/*.ts` (`"use server"`) through `lib/helpers/api-fetch.ts`, which forwards the session cookie to `<API_BASE_URL>/api/v1`. Actions return `{ error }` or data (`ActionResult`), never throw to the UI. Types live in `lib/types/*Types.ts`. Do not call Express with identity fields from the browser.
+- **Forms:** plain `FormData` and an async `handleSubmit` with `event.preventDefault()`, try/catch/finally, one submitting state and toasts; no form library, no extra `useEffect`. Add Product (`seller/products/add`): validate → upload images one by one through `uploadProductImage` (ImgBB, ≤ 2 MB, signed-in only) → `getProductUploadUrl` → `supabase.storage.from("pixelmart-products").uploadToSignedUrl(...)` straight from the browser (the ZIP never goes through a server action) → `createProduct` → success toast → redirect to `/dashboard/seller/products` (page not built yet). Server Action body limit is 3 MB (`next.config.ts`). Never submit the product if an upload fails.
+- **Design:** Signal Market tokens (`brand-*` colours, ice-blue `#F4F8FA` dashboard background, white rounded cards). Follow the reference images in `docs/design/references/` and keep existing styling when adding behaviour. Dashboards: shared `DashboardShell`; the dark half of the theme toggle is disabled on purpose.
+- **Dates and money:** money is integer paisa (BDT × 100); convert in the form. Display dates in Asia/Dhaka.
+- Do not expose `IMGBB_API_KEY` or any secret; never show or store `storageKey`s in public UI.
+- When you change behaviour, update `docs/project/PROJECT_STATUS.md` and the matching "As built" note.
+

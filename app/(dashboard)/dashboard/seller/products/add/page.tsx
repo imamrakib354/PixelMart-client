@@ -1,0 +1,26 @@
+import type { Metadata } from "next"
+
+import { AddProductForm } from "./_components/add-product-form"
+import { getCategories } from "@/lib/actions/product"
+
+export const metadata: Metadata = { title: "Add Product" }
+
+/** Add Product page: loads the active categories and renders the form. */
+export default async function AddProductPage() {
+  const categories = await getCategories()
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-brand-midnight sm:text-4xl">
+          Add digital product
+        </h1>
+        <p className="mt-2 text-base text-brand-steel">
+          Submit your product for admin review.
+        </p>
+      </div>
+
+      <AddProductForm categories={categories} />
+    </div>
+  )
+}
