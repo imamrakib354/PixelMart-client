@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 107" fill="none" role="img" aria-labelledby="title">
+  <title id="title">PixelMart logo mark</title>
+  <defs>
+    <linearGradient id="pm-teal" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#08B4B0"/>
+      <stop offset="0.62" stop-color="#079F9E"/>
+      <stop offset="1" stop-color="#007C79"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#pm-teal)" fill-rule="evenodd" d="M4 38L21 21H61L78 38V64L61 81H26V103H4V38ZM26 43V61H56V43H26Z" clip-rule="evenodd"/>
+  <path fill="#12CEC8" d="M74 0H99V25H74Z"/>
+</svg>

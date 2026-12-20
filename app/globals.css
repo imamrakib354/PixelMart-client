@@ -45,9 +45,34 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* PixelMart "Signal Market" brand colours and display font (additive). */
+    --font-display: var(--font-display);
+    --color-brand-teal: var(--brand-teal);
+    --color-brand-teal-hover: var(--brand-teal-hover);
+    --color-brand-teal-active: var(--brand-teal-active);
+    --color-brand-tint: var(--brand-tint);
+    --color-brand-tint-hover: var(--brand-tint-hover);
+    --color-brand-midnight: var(--brand-midnight);
+    --color-brand-steel: var(--brand-steel);
+    --color-brand-border: var(--brand-border);
+    --color-brand-turquoise: var(--brand-turquoise);
+    --color-brand-on-dark-muted: var(--brand-on-dark-muted);
 }
 
 :root {
+    /* Brand tokens are fixed (light-only MVP) and are not overridden in .dark. */
+    --brand-teal: #007c79;
+    --brand-teal-hover: #00696a;
+    --brand-teal-active: #005558;
+    --brand-tint: #e3f3f1;
+    --brand-tint-hover: #d2ece9;
+    --brand-midnight: #102535;
+    --brand-steel: #536d79;
+    --brand-border: #d5e1e6;
+    --brand-turquoise: #54e1d0;
+    --brand-on-dark-muted: #b4c8d0;
+
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
