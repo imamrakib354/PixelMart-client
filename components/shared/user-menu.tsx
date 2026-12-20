@@ -21,7 +21,7 @@ import {
 import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
-type NavUser = {
+export type NavUser = {
   name: string
   email: string
   image?: string | null
@@ -32,7 +32,7 @@ const focusRing =
   "outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
 
 /** Signs out with Better Auth, shows a toast and returns to the homepage. */
-function useSignOut() {
+export function useSignOut() {
   const router = useRouter()
   return async function signOut() {
     const { error } = await authClient.signOut()
@@ -47,7 +47,7 @@ function useSignOut() {
 }
 
 /** Circular avatar: the user's photo, or the uppercase first letter of their email (also if the photo fails to load). */
-function UserAvatar({
+export function UserAvatar({
   user,
   className,
 }: {
@@ -64,17 +64,29 @@ function UserAvatar({
   )
 }
 
-/** Where the account menu links lead (the dashboards are built in a later phase). */
-const accountLinks = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboardIcon },
-  { href: "/dashboard/profile", label: "My Profile", icon: UserRoundIcon },
-] as const
+/** Account menu links for the user's own dashboard . */
+function getAccountLinks(role?: string | null) {
+  if (role !== "buyer" && role !== "seller" && role !== "admin") return []
+  const links = [
+    {
+      href: `/dashboard/${role}`,
+      label: "Dashboard",
+      icon: LayoutDashboardIcon,
+    },
+  ]
+  links.push({
+    href: `/dashboard/${role}/profile`,
+    label: "My Profile",
+    icon: UserRoundIcon,
+  })
+  return links
+}
 
 const menuItemClass =
   "h-11 gap-3 rounded-lg px-3 text-[15px] font-medium text-brand-midnight focus:bg-brand-tint focus:text-brand-midnight [&_svg:not([class*='size-'])]:size-5"
 
 /** Role pill, e.g. "Buyer". */
-function RoleBadge({ role }: { role: string }) {
+export function RoleBadge({ role }: { role: string }) {
   return (
     <span className="shrink-0 rounded-full bg-brand-tint px-3 py-1 text-xs font-semibold text-brand-teal-hover capitalize">
       {role}
@@ -118,7 +130,7 @@ export function UserMenu({ user }: { user: NavUser }) {
           {user.role && <RoleBadge role={user.role} />}
         </div>
         <DropdownMenuSeparator className="my-1 bg-brand-border" />
-        {accountLinks.map(({ href, label, icon: Icon }) => (
+        {getAccountLinks(user.role).map(({ href, label, icon: Icon }) => (
           <DropdownMenuItem
             key={href}
             render={<Link href={href} />}
@@ -168,7 +180,7 @@ export function MobileAccount({
         {user.role && <RoleBadge role={user.role} />}
       </div>
       <nav aria-label="Account" className="flex flex-col gap-1">
-        {accountLinks.map(({ href, label, icon: Icon }) => (
+        {getAccountLinks(user.role).map(({ href, label, icon: Icon }) => (
           <Link
             key={href}
             href={href}
