@@ -58,6 +58,8 @@
     --color-brand-border: var(--brand-border);
     --color-brand-turquoise: var(--brand-turquoise);
     --color-brand-on-dark-muted: var(--brand-on-dark-muted);
+    --color-brand-turquoise-hover: var(--brand-turquoise-hover);
+    --color-brand-porcelain: var(--brand-porcelain);
 }
 
 :root {
@@ -72,6 +74,16 @@
     --brand-border: #d5e1e6;
     --brand-turquoise: #54e1d0;
     --brand-on-dark-muted: #b4c8d0;
+    --brand-turquoise-hover: #3fd3c1;
+    --brand-porcelain: #f4f8fa;
+    /* Hero background: midnight navy to deep teal. */
+    --brand-hero-gradient: linear-gradient(
+        112deg,
+        #102535 0%,
+        #0f3141 38%,
+        #0a5254 72%,
+        #007c79 100%
+    );
 
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
