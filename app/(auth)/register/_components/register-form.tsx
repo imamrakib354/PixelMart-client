@@ -14,6 +14,7 @@ import { AuthSubmitButton } from "../../_components/auth-submit-button"
 import { AuthSwitch } from "../../_components/auth-switch"
 import { GoogleButton } from "../../_components/google-button"
 import { PasswordField } from "../../_components/password-field"
+import { getRedirectPath } from "../../_lib/get-redirect-path"
 import { authClient } from "@/lib/auth-client"
 import { getEmailError, getPasswordError } from "@/lib/validation"
 
@@ -99,8 +100,8 @@ export function RegisterForm() {
         return
       }
       toast.success("Account created! Welcome to PixelMart.")
-      // TODO(dashboard): redirect by role once the role dashboards exist. Home for now.
-      router.push("/")
+      // TODO(dashboard): redirect by role once the role dashboards exist. Home (or the ?redirect= page) for now.
+      router.push(getRedirectPath())
       router.refresh()
     } catch {
       toast.error("Something went wrong. Please try again.")
@@ -112,10 +113,10 @@ export function RegisterForm() {
   async function handleGoogle() {
     setLoading(true)
     try {
-      // On success the browser leaves for Google and returns to "/" signed in.
+      // On success the browser leaves for Google and returns to the redirect page, signed in.
       const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/",
+        callbackURL: getRedirectPath(),
       })
       if (error) {
         toast.error(error.message || "Google sign-up failed.")

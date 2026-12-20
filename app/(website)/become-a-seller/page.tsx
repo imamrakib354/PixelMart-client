@@ -1,14 +1,48 @@
 import type { Metadata } from "next"
+import { headers } from "next/headers"
 
-import { PlaceholderPage } from "../_components/placeholder-page"
+import { ApplicationStatusView } from "./_components/application-status-view"
+import { SellerApplyView } from "./_components/seller-apply-view"
+import { SellerApprovedView } from "./_components/seller-approved-view"
+import { SellerGuestView } from "./_components/seller-guest-view"
+import { getMySellerApplication } from "@/lib/actions/seller"
+import { auth } from "@/lib/auth"
 
 export const metadata: Metadata = { title: "Become a Seller" }
 
-export default function BecomeASellerPage() {
+/**
+ * One route, four states, chosen on the server from the real session and the saved application:
+ * guest · buyer without application (form) · pending/rejected application · seller.
+ */
+export default async function BecomeASellerPage() {
+  const session = await auth.api.getSession({ headers: await headers() })
+  const user = session?.user
+
+  let content: React.ReactNode
+  if (!user) {
+    content = <SellerGuestView />
+  } else {
+    const application = await getMySellerApplication()
+
+    if (user.role === "seller" || application?.status === "approved") {
+      content = <SellerApprovedView application={application} />
+    } else if (application) {
+      content = <ApplicationStatusView application={application} />
+    } else if (user.role === "buyer") {
+      content = <SellerApplyView email={user.email} />
+    } else {
+      // Admin accounts cannot apply.
+      content = (
+        <p className="mx-auto max-w-[560px] px-4 py-20 text-center text-lg text-brand-steel">
+          Admin accounts cannot apply to become a seller.
+        </p>
+      )
+    }
+  }
+
   return (
-    <PlaceholderPage
-      title="Become a Seller"
-      description="Seller information is coming soon."
-    />
+    <div className="bg-gradient-to-b from-[#eaf6f8] via-[#f3fafa] to-white">
+      {content}
+    </div>
   )
 }
