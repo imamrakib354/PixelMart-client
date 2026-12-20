@@ -1,0 +1,13 @@
+import { createAuthClient } from "better-auth/react"
+import { inferAdditionalFields } from "better-auth/client/plugins"
+
+export const authClient = createAuthClient({
+  baseURL: "http://localhost:3000",
+  // Lets `session.user.role` be typed; the role itself is set only on the server (lib/auth.ts).
+  plugins: [
+    inferAdditionalFields({
+      // `input: false` mirrors the server: the client can read the role but never send it.
+      user: { role: { type: "string", required: false, input: false } },
+    }),
+  ],
+})

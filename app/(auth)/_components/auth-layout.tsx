@@ -9,7 +9,7 @@ type AuthLayoutProps = {
   background: string
   title: string
   description: string
-  /** Card width; the register form is a little wider than login. */
+  /** Card width: `md` for login, `lg` for the two-column register card with the photo preview. */
   size?: "md" | "lg"
   children: React.ReactNode
 }
@@ -40,7 +40,7 @@ export function AuthLayout({
       />
 
       <AuthCard
-        className={cn(size === "lg" ? "max-w-[500px]" : "max-w-[480px]")}
+        className={cn(size === "lg" ? "max-w-[860px]" : "max-w-[480px]")}
       >
         <div className="flex justify-center">
           <BrandLogo />

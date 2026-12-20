@@ -8,6 +8,7 @@ import { MenuIcon, XIcon } from "lucide-react"
 import { BrandLogo } from "@/components/shared/brand-logo"
 import { MotionLink } from "@/components/shared/motion-link"
 import { ThemeToggle } from "@/components/shared/theme-toggle"
+import { MobileAccount, UserMenu } from "@/components/shared/user-menu"
 import {
   Sheet,
   SheetClose,
@@ -23,6 +24,7 @@ import {
   mainNavLinks,
   registerLink,
 } from "@/lib/data/navigation"
+import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 const focusRing =
@@ -38,10 +40,16 @@ const registerButton = cn(
   focusRing
 )
 
-/** Sticky public navbar (guest state) with a drawer below the `lg` breakpoint. */
+/**
+ * Sticky public navbar with a drawer below the `lg` breakpoint. Shows Login/Register for guests
+ * and an account menu (avatar, name, role, sign out) once the Better Auth session is loaded.
+ */
 export function Navbar() {
   const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  // `data` becomes null when there is no session or it has expired.
+  const { data: session, isPending } = authClient.useSession()
+  const user = session?.user ?? null
 
   return (
     <header className="sticky top-0 z-40 h-[76px] w-full border-b border-brand-border bg-white">
@@ -73,16 +81,28 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 justify-self-end lg:flex">
           <ThemeToggle />
-          <MotionLink href={loginLink.href} className={loginButton}>
-            {loginLink.label}
-          </MotionLink>
-          <MotionLink
-            href={registerLink.href}
-            pressScale={0.98}
-            className={registerButton}
-          >
-            {registerLink.label}
-          </MotionLink>
+          {isPending ? (
+            // Reserves the space while the session loads so the navbar does not jump.
+            <div
+              aria-hidden="true"
+              className="h-10 w-10 animate-pulse rounded-full bg-brand-tint motion-reduce:animate-none"
+            />
+          ) : user ? (
+            <UserMenu user={user} />
+          ) : (
+            <>
+              <MotionLink href={loginLink.href} className={loginButton}>
+                {loginLink.label}
+              </MotionLink>
+              <MotionLink
+                href={registerLink.href}
+                pressScale={0.98}
+                className={registerButton}
+              >
+                {registerLink.label}
+              </MotionLink>
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -142,22 +162,36 @@ export function Navbar() {
               </nav>
 
               <div className="flex flex-col gap-3 border-t border-brand-border p-4">
-                <SheetClose
-                  nativeButton={false}
-                  render={<Link href={loginLink.href} />}
-                  role="link"
-                  className={cn(loginButton, "h-12 w-full")}
-                >
-                  {loginLink.label}
-                </SheetClose>
-                <SheetClose
-                  nativeButton={false}
-                  render={<Link href={registerLink.href} />}
-                  role="link"
-                  className={cn(registerButton, "h-12 w-full")}
-                >
-                  {registerLink.label}
-                </SheetClose>
+                {isPending ? (
+                  <div
+                    aria-hidden="true"
+                    className="h-12 animate-pulse rounded-lg bg-brand-tint motion-reduce:animate-none"
+                  />
+                ) : user ? (
+                  <MobileAccount
+                    user={user}
+                    onNavigate={() => setIsMenuOpen(false)}
+                  />
+                ) : (
+                  <>
+                    <SheetClose
+                      nativeButton={false}
+                      render={<Link href={loginLink.href} />}
+                      role="link"
+                      className={cn(loginButton, "h-12 w-full")}
+                    >
+                      {loginLink.label}
+                    </SheetClose>
+                    <SheetClose
+                      nativeButton={false}
+                      render={<Link href={registerLink.href} />}
+                      role="link"
+                      className={cn(registerButton, "h-12 w-full")}
+                    >
+                      {registerLink.label}
+                    </SheetClose>
+                  </>
+                )}
               </div>
             </SheetContent>
           </Sheet>

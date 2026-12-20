@@ -30,13 +30,21 @@ function GoogleMark() {
   )
 }
 
-/** "Continue with Google" button. Visual only; Google OAuth is wired up later. */
-export function GoogleButton() {
+/** "Continue with Google" button. The page passes the Better Auth social sign-in as `onClick`. */
+export function GoogleButton({
+  onClick,
+  disabled,
+}: {
+  onClick?: () => void
+  disabled?: boolean
+}) {
   return (
     <PressScale>
       <Button
         type="button"
         variant="outline"
+        onClick={onClick}
+        disabled={disabled}
         // `dark:` classes pin the light look while dark mode is not implemented (next-themes
         // adds `.dark` for dark-OS visitors and shadcn's outline variant would restyle it).
         className="h-12 w-full gap-3 rounded-lg border-brand-steel/35 bg-white text-base font-semibold text-brand-midnight transition-colors duration-150 hover:border-brand-teal/60 hover:bg-brand-porcelain hover:text-brand-midnight focus-visible:border-brand-teal focus-visible:ring-brand-teal/25 dark:border-brand-steel/35 dark:bg-white dark:hover:border-brand-teal/60 dark:hover:bg-brand-porcelain"
