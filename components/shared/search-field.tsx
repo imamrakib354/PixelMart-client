@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
+import { m } from "motion/react"
 import {
   ArrowRightIcon,
   LoaderCircleIcon,
@@ -9,6 +10,7 @@ import {
   XIcon,
 } from "lucide-react"
 
+import { pressTransition } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
 type SearchFieldProps = {
@@ -115,11 +117,12 @@ export function SearchField({
         )}
       </div>
 
-      <button
+      <m.button
         type="submit"
         disabled={isPending}
+        whileTap={{ scale: 0.97, transition: pressTransition }}
         className={cn(
-          "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-teal font-semibold text-white transition-[background-color,transform] duration-150 outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-white active:scale-[0.98] active:bg-brand-teal-active disabled:opacity-80 motion-reduce:active:scale-100",
+          "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-teal font-semibold text-white transition-colors duration-150 outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-white active:bg-brand-teal-active disabled:opacity-80",
           styles.button
         )}
       >
@@ -132,7 +135,7 @@ export function SearchField({
         ) : (
           <ArrowRightIcon aria-hidden="true" className="size-5" />
         )}
-      </button>
+      </m.button>
     </form>
   )
 }

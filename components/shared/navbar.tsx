@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { MenuIcon, XIcon } from "lucide-react"
 
 import { BrandLogo } from "@/components/shared/brand-logo"
+import { MotionLink } from "@/components/shared/motion-link"
 import { ThemeToggle } from "@/components/shared/theme-toggle"
 import {
   Sheet,
@@ -33,7 +34,7 @@ const loginButton = cn(
 )
 
 const registerButton = cn(
-  "inline-flex h-10 items-center justify-center rounded-lg border-[1.5px] border-brand-teal bg-brand-teal px-6 text-[15px] font-semibold text-white transition-[background-color,border-color,transform] duration-150 hover:border-brand-teal-hover hover:bg-brand-teal-hover active:scale-[0.98] active:border-brand-teal-active active:bg-brand-teal-active motion-reduce:active:scale-100",
+  "inline-flex h-10 items-center justify-center rounded-lg border-[1.5px] border-brand-teal bg-brand-teal px-6 text-[15px] font-semibold text-white transition-[background-color,border-color] duration-150 hover:border-brand-teal-hover hover:bg-brand-teal-hover active:border-brand-teal-active active:bg-brand-teal-active",
   focusRing
 )
 
@@ -72,12 +73,16 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 justify-self-end lg:flex">
           <ThemeToggle />
-          <Link href={loginLink.href} className={loginButton}>
+          <MotionLink href={loginLink.href} className={loginButton}>
             {loginLink.label}
-          </Link>
-          <Link href={registerLink.href} className={registerButton}>
+          </MotionLink>
+          <MotionLink
+            href={registerLink.href}
+            pressScale={0.98}
+            className={registerButton}
+          >
             {registerLink.label}
-          </Link>
+          </MotionLink>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">

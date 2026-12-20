@@ -1,14 +1,13 @@
 import Image from "next/image"
-import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 
 import {
   HeroArtwork,
   HeroItem,
-  HeroMotionProvider,
   HeroStagger,
   SearchReveal,
 } from "@/components/home/hero-motion"
+import { MotionArrow, MotionLink } from "@/components/shared/motion-link"
 import { SearchField } from "@/components/shared/search-field"
 
 const container = "mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8"
@@ -16,7 +15,7 @@ const container = "mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8"
 /** Homepage hero: midnight-to-teal banner with product artwork and the overlapping search panel. */
 export function HeroSection() {
   return (
-    <HeroMotionProvider>
+    <>
       <section
         aria-labelledby="hero-heading"
         className="relative isolate overflow-hidden bg-[image:var(--brand-hero-gradient)]"
@@ -59,16 +58,16 @@ export function HeroSection() {
             </HeroItem>
 
             <HeroItem className="mt-8 w-full sm:w-auto">
-              <Link
+              <MotionLink
                 href="/products"
-                className="group/cta inline-flex h-14 w-full items-center justify-center gap-4 rounded-lg bg-brand-turquoise px-7 text-base font-semibold text-brand-midnight transition-colors duration-150 outline-none hover:bg-brand-turquoise-hover focus-visible:ring-2 focus-visible:ring-brand-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-brand-midnight active:bg-brand-turquoise-hover sm:w-auto sm:justify-between"
+                pressScale={0.98}
+                className="inline-flex h-14 w-full items-center justify-center gap-4 rounded-lg bg-brand-turquoise px-7 text-base font-semibold text-brand-midnight transition-colors duration-150 outline-none hover:bg-brand-turquoise-hover focus-visible:ring-2 focus-visible:ring-brand-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-brand-midnight active:bg-brand-turquoise-hover sm:w-auto sm:justify-between"
               >
                 Explore Products
-                <ArrowRightIcon
-                  aria-hidden="true"
-                  className="size-5 transition-transform duration-150 group-hover/cta:translate-x-0.5 motion-reduce:transition-none"
-                />
-              </Link>
+                <MotionArrow>
+                  <ArrowRightIcon className="size-5" />
+                </MotionArrow>
+              </MotionLink>
             </HeroItem>
           </HeroStagger>
 
@@ -93,6 +92,6 @@ export function HeroSection() {
           <SearchField variant="hero" />
         </SearchReveal>
       </div>
-    </HeroMotionProvider>
+    </>
   )
 }

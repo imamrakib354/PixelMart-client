@@ -1,55 +1,33 @@
 "use client"
 
-import { motion, MotionConfig, type Variants } from "motion/react"
+import { m } from "motion/react"
+
+import { heroFade, heroGroup, heroItem } from "@/lib/motion"
 
 // Small client wrappers so the hero itself stays a Server Component.
-// Motion tokens come from docs/design/MOTION_AND_INTERACTION.md (ease-out, rise-md).
-// `reducedMotion="user"` drops transforms and keeps a plain fade when the OS asks for less motion.
-
-const easeOut = [0.22, 1, 0.36, 1] as const
-
-const staggerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: easeOut },
-  },
-}
+// Variants and timing live in lib/motion.ts; the provider (reduced motion, lazy features)
+// comes from the public layout. Everything runs once on load, nothing loops.
 
 const items = {
-  div: motion.div,
-  h1: motion.h1,
-  p: motion.p,
+  div: m.div,
+  h1: m.h1,
+  p: m.p,
 } as const
 
 type ClassProps = { className?: string; children: React.ReactNode }
 
-/** Applies the user's reduced-motion preference to everything inside. */
-export function HeroMotionProvider({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>
-}
-
 /** Staggers its `HeroItem` children (heading → description → CTA) once on load. */
 export function HeroStagger({ className, children }: ClassProps) {
   return (
-    <motion.div
+    <m.div
+      data-reveal=""
       className={className}
-      variants={staggerVariants}
+      variants={heroGroup}
       initial="hidden"
       animate="visible"
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -62,36 +40,40 @@ export function HeroItem({
 }: ClassProps & { as?: keyof typeof items; id?: string }) {
   const Tag = items[as]
   return (
-    <Tag id={id} className={className} variants={itemVariants}>
+    <Tag id={id} className={className} variants={heroItem}>
       {children}
     </Tag>
   )
 }
 
-/** Artwork that fades and slides gently in from the right, once. */
+/** Artwork that fades and rises gently after the headline starts. */
 export function HeroArtwork({ className, children }: ClassProps) {
   return (
-    <motion.div
+    <m.div
+      data-reveal=""
       className={className}
-      initial={{ opacity: 0, x: 48 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.7, delay: 0.15, ease: easeOut }}
+      variants={heroFade}
+      custom={0.14}
+      initial="hidden"
+      animate="visible"
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
-/** Search panel that reveals with a subtle upward transition, after the hero text. */
+/** Search panel that reveals last, after the hero text and artwork. */
 export function SearchReveal({ className, children }: ClassProps) {
   return (
-    <motion.div
+    <m.div
+      data-reveal=""
       className={className}
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.4, ease: easeOut }}
+      variants={heroFade}
+      custom={0.3}
+      initial="hidden"
+      animate="visible"
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }

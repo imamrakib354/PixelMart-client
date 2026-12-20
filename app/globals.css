@@ -60,6 +60,7 @@
     --color-brand-on-dark-muted: var(--brand-on-dark-muted);
     --color-brand-turquoise-hover: var(--brand-turquoise-hover);
     --color-brand-porcelain: var(--brand-porcelain);
+    --color-brand-rating: var(--brand-rating);
 }
 
 :root {
@@ -76,6 +77,7 @@
     --brand-on-dark-muted: #b4c8d0;
     --brand-turquoise-hover: #3fd3c1;
     --brand-porcelain: #f4f8fa;
+    --brand-rating: #b7791f;
     /* Hero background: midnight navy to deep teal. */
     --brand-hero-gradient: linear-gradient(
         112deg,
