@@ -2,25 +2,32 @@
 
 import { useState } from "react"
 
-import { sampleProducts } from "../_lib/sample-products"
 import { ProductReviewCard } from "./product-review-card"
 import { ProductTable } from "./product-table"
+import type { AdminProduct, Pagination } from "@/lib/types/adminTypes"
 
-/** Table and review card side by side. The selected row decides which product the card shows. */
-export function ProductWorkspace() {
-  const [selectedId, setSelectedId] = useState(sampleProducts[0].id)
+/** Products table and review card. Only the selected product's id is kept in state. */
+export function ProductWorkspace({
+  products,
+  pagination,
+}: {
+  products: AdminProduct[]
+  pagination: Pagination
+}) {
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  // Falls back to the first row when nothing is selected or the selected product left this page.
   const selected =
-    sampleProducts.find((product) => product.id === selectedId) ??
-    sampleProducts[0]
+    products.find((product) => product.id === selectedId) ?? products[0] ?? null
 
   return (
     <div className="grid items-stretch gap-5 xl:grid-cols-[1fr_440px]">
       <ProductTable
-        products={sampleProducts}
-        selectedId={selected.id}
+        products={products}
+        pagination={pagination}
+        selectedId={selected?.id ?? null}
         onSelect={setSelectedId}
       />
-      <ProductReviewCard product={selected} />
+      <ProductReviewCard key={selected?.id} product={selected} />
     </div>
   )
 }

@@ -1,25 +1,22 @@
-"use client"
-
 import Image from "next/image"
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
-import { formatBdt } from "@/lib/format"
+import { AdminPagination } from "../../_components/admin-pagination"
 import { cardClass, tdClass, thClass } from "../../_components/admin-styles"
 import { StatusPill } from "../../_components/status-pill"
 import { statusLabels, statusTones } from "../_lib/product-status"
-import type { SampleProduct } from "../_lib/sample-products"
+import { formatBdt, formatDate } from "@/lib/format"
+import type { AdminProduct, Pagination } from "@/lib/types/adminTypes"
 
-const buttonClass =
-  "inline-flex size-10 items-center justify-center rounded-lg border border-brand-border bg-white text-brand-midnight"
-
-/** Products table (sample rows). Clicking a row shows that product in the review card. */
+/** Products table. Clicking a row shows that product in the review card. */
 export function ProductTable({
   products,
+  pagination,
   selectedId,
   onSelect,
 }: {
-  products: SampleProduct[]
-  selectedId: string
+  products: AdminProduct[]
+  pagination: Pagination
+  selectedId: string | null
   onSelect: (id: string) => void
 }) {
   return (
@@ -46,6 +43,16 @@ export function ProductTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-brand-border">
+            {products.length === 0 && (
+              <tr>
+                <td
+                  colSpan={4}
+                  className={`${tdClass} py-10 text-center text-brand-steel`}
+                >
+                  No products match these filters.
+                </td>
+              </tr>
+            )}
             {products.map((product) => (
               <tr
                 key={product.id}
@@ -65,7 +72,7 @@ export function ProductTable({
                   >
                     <span className="relative size-[60px] shrink-0 overflow-hidden rounded-lg bg-brand-tint">
                       <Image
-                        src={`/demo/products/${product.image}.svg`}
+                        src={product.thumbnailUrl}
                         alt=""
                         fill
                         sizes="60px"
@@ -73,16 +80,16 @@ export function ProductTable({
                         className="object-cover"
                       />
                     </span>
-                    <span>
+                    <span className="min-w-0">
                       <span className="block font-bold">{product.name}</span>
                       <span className="block text-brand-steel">
-                        {product.seller}
+                        {product.sellerName}
                       </span>
                     </span>
                   </button>
                 </td>
                 <td className={`${tdClass} font-semibold whitespace-nowrap`}>
-                  {formatBdt(product.pricePaisa)}
+                  {formatBdt(product.discountPricePaisa ?? product.pricePaisa)}
                 </td>
                 <td className={tdClass}>
                   <StatusPill tone={statusTones[product.status]}>
@@ -90,7 +97,7 @@ export function ProductTable({
                   </StatusPill>
                 </td>
                 <td className={`${tdClass} whitespace-nowrap`}>
-                  {product.submitted}
+                  {formatDate(product.createdAt)}
                 </td>
               </tr>
             ))}
@@ -98,27 +105,7 @@ export function ProductTable({
         </table>
       </div>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-brand-border px-4 py-4">
-        <p className="text-[15px] text-brand-steel">1–5 of 238 products</p>
-        <nav aria-label="Pagination" className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label="Previous page"
-            className={buttonClass}
-          >
-            <ChevronLeftIcon aria-hidden="true" className="size-5" />
-          </button>
-          <span
-            aria-current="page"
-            className="inline-flex size-10 items-center justify-center rounded-lg bg-brand-teal font-semibold text-white"
-          >
-            1
-          </span>
-          <button type="button" aria-label="Next page" className={buttonClass}>
-            <ChevronRightIcon aria-hidden="true" className="size-5" />
-          </button>
-        </nav>
-      </div>
+      <AdminPagination pagination={pagination} label="products" />
     </section>
   )
 }

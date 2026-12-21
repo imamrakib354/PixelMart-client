@@ -1,4 +1,5 @@
-// Types for the admin User Management and Seller Applications pages (lib/actions/admin.ts).
+// Types for the admin User Management, Seller Applications and Product Management pages
+// (lib/actions/admin.ts).
 
 export type UserRole = "buyer" | "seller" | "admin"
 
@@ -66,6 +67,59 @@ export type AdminSellersResult = {
 /** Values read from the Seller Applications URL. */
 export type AdminSellersQuery = {
   status?: string
+  page?: string
+}
+
+export type ProductStatus = "pending" | "approved" | "rejected" | "archived"
+
+/** A product row and review card in Product Management. The private file key is never sent. */
+export type AdminProduct = {
+  id: string
+  name: string
+  sellerId: string
+  sellerName: string
+  categoryName: string
+  categorySlug: string | null
+  thumbnailUrl: string
+  previewImages: string[]
+  pricePaisa: number
+  discountPricePaisa: number | null
+  fileName: string
+  fileType: string
+  fileSize: number
+  status: ProductStatus
+  rejectionReason: string | null
+  archiveReason: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+/** GET /admin/products/:id: everything in AdminProduct plus descriptions, tags and sales. */
+export type AdminProductDetail = AdminProduct & {
+  shortDescription: string
+  fullDescription: string
+  tags: string[]
+  currency: string
+  totalSales: number
+  averageRating: number
+  totalReviews: number
+}
+
+/** GET /admin/products: one page of products, counts for every status, and page info. */
+export type AdminProductsResult = {
+  products: AdminProduct[]
+  stats: Record<ProductStatus | "all", number>
+  pagination: Pagination
+}
+
+/** Values read from the Product Management URL. */
+export type AdminProductsQuery = {
+  search?: string
+  category?: string
+  status?: string
+  dateFrom?: string
+  dateTo?: string
+  sort?: string
   page?: string
 }
 

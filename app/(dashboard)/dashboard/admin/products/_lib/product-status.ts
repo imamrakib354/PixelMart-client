@@ -1,5 +1,4 @@
-/** Product states shown by the admin Product Management page. */
-export type ProductStatus = "pending" | "approved" | "rejected" | "archived"
+import type { ProductStatus } from "@/lib/types/adminTypes"
 
 export const statusLabels: Record<ProductStatus, string> = {
   pending: "Pending",

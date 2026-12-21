@@ -9,6 +9,8 @@ import {
 } from "./dashboard-navigation"
 
 function humanize(segment: string) {
+  // A record id (e.g. /products/<id>) is shown as "Details".
+  if (/^[a-f0-9]{24}$/.test(segment)) return "Details"
   return segment.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase())
 }
 
@@ -53,7 +55,7 @@ export function DashboardBreadcrumb({ role }: { role: DashboardRole }) {
                 className={
                   last
                     ? "truncate font-bold text-brand-midnight"
-                    : "hidden text-brand-steel sm:inline"
+                    : "hidden whitespace-nowrap text-brand-steel sm:inline"
                 }
               >
                 {label}

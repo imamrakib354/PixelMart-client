@@ -32,3 +32,9 @@ export function formatDate(iso: string) {
     timeZone: "Asia/Dhaka",
   })
 }
+
+/** Formats a file size in bytes, e.g. 12_400_000 -> "11.8 MB" and 2048 -> "2 KB". */
+export function formatFileSize(bytes: number) {
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`
+}

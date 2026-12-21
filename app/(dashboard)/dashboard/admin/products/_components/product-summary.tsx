@@ -2,15 +2,15 @@ import Image from "next/image"
 
 import { StatusPill } from "../../_components/status-pill"
 import { statusLabels, statusTones } from "../_lib/product-status"
-import type { SampleProduct } from "../_lib/sample-products"
+import type { AdminProduct } from "@/lib/types/adminTypes"
 
 /** Product thumbnail, name, seller, category and status. Shown at the top of the reject and archive dialogs. */
-export function ProductSummary({ product }: { product: SampleProduct }) {
+export function ProductSummary({ product }: { product: AdminProduct }) {
   return (
     <div className="flex items-center gap-4 rounded-xl bg-brand-tint/60 p-3">
       <span className="relative size-[72px] shrink-0 overflow-hidden rounded-lg bg-brand-tint">
         <Image
-          src={`/demo/products/${product.image}.svg`}
+          src={product.thumbnailUrl}
           alt=""
           fill
           sizes="72px"
@@ -23,7 +23,7 @@ export function ProductSummary({ product }: { product: SampleProduct }) {
           {product.name}
         </p>
         <p className="truncate text-base text-brand-steel">
-          {product.seller} · {product.category}
+          {product.sellerName} · {product.categoryName}
         </p>
       </div>
       <StatusPill tone={statusTones[product.status]}>

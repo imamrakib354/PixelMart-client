@@ -4,11 +4,15 @@ import { apiFetch } from "@/lib/helpers/api-fetch"
 import type { ActionResult } from "@/lib/types/productTypes"
 import type {
   AdminActionResult,
+  AdminProductDetail,
+  AdminProductsQuery,
+  AdminProductsResult,
   AdminSellersQuery,
   AdminSellersResult,
   AdminUsersQuery,
   AdminUsersResult,
   ApplicationStatus,
+  ProductStatus,
   UserRole,
 } from "@/lib/types/adminTypes"
 
@@ -24,16 +28,17 @@ function toQueryString(query: Record<string, string | undefined>) {
   return text ? `?${text}` : ""
 }
 
-/** Sends a PATCH to an admin route and returns its message or error. */
+/** Sends a PATCH (or DELETE) to an admin route and returns its message or error. */
 async function sendAdminChange(
   path: string,
-  body: object,
-  fallback: string
+  body: object | null,
+  fallback: string,
+  method: "PATCH" | "DELETE" = "PATCH"
 ): Promise<AdminActionResult> {
   try {
     const response = await apiFetch(path, {
-      method: "PATCH",
-      body: JSON.stringify(body),
+      method,
+      ...(body ? { body: JSON.stringify(body) } : {}),
     })
     const data = await response.json().catch(() => null)
     if (!response.ok) return { error: data?.message ?? fallback }
@@ -103,5 +108,64 @@ export async function updateSellerApplicationStatus(
     `/admin/sellers/${encodeURIComponent(id)}/status`,
     { status, rejectionReason },
     "Could not update the application."
+  )
+}
+
+/** Loads one page of products with the URL's filters (GET /admin/products). */
+export async function getAdminProducts(
+  query: AdminProductsQuery
+): Promise<ActionResult<AdminProductsResult>> {
+  try {
+    const response = await apiFetch(`/admin/products${toQueryString(query)}`)
+    const data = await response.json().catch(() => null)
+    if (!response.ok || !data?.products) {
+      return { error: data?.message ?? "Could not load products." }
+    }
+    return data
+  } catch {
+    return { error: NETWORK_ERROR }
+  }
+}
+
+/** Loads one product with its full details (GET /admin/products/:id). */
+export async function getAdminProduct(
+  id: string
+): Promise<ActionResult<{ product: AdminProductDetail }>> {
+  try {
+    const response = await apiFetch(`/admin/products/${encodeURIComponent(id)}`)
+    const data = await response.json().catch(() => null)
+    if (!response.ok || !data?.product) {
+      return { error: data?.message ?? "Could not load the product." }
+    }
+    return data
+  } catch {
+    return { error: NETWORK_ERROR }
+  }
+}
+
+/** Approves, rejects (with a reason) or archives (with a reason) a product. */
+export async function updateProductStatus(
+  id: string,
+  status: Exclude<ProductStatus, "pending">,
+  reason?: string
+) {
+  return sendAdminChange(
+    `/admin/products/${encodeURIComponent(id)}/status`,
+    status === "rejected"
+      ? { status, rejectionReason: reason }
+      : status === "archived"
+        ? { status, archiveReason: reason }
+        : { status },
+    "Could not update the product."
+  )
+}
+
+/** Permanently deletes a rejected or archived product nobody bought (DELETE /admin/products/:id). */
+export async function deleteAdminProduct(id: string) {
+  return sendAdminChange(
+    `/admin/products/${encodeURIComponent(id)}`,
+    null,
+    "Could not delete the product.",
+    "DELETE"
   )
 }
