@@ -3,6 +3,7 @@ const tones = {
   red: "bg-red-50 text-red-600",
   amber: "bg-amber-100 text-amber-800",
   neutral: "bg-brand-tint text-brand-midnight",
+  slate: "bg-slate-100 text-slate-700",
 } as const
 
 /** Small rounded label for roles and statuses. */
