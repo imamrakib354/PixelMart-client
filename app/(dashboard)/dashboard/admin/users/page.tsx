@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 
-import { AdminPageTitle } from "../_components/admin-page-title"
-import { cardClass } from "../_components/admin-styles"
+import { DashboardPageTitle } from "../../_components/dashboard-page-title"
+import { cardClass } from "../../_components/dashboard-styles"
 import { UserFilters } from "./_components/user-filters"
 import { UserStats } from "./_components/user-stats"
 import { UserWorkspace } from "./_components/user-workspace"
@@ -33,7 +33,7 @@ export default async function AdminUsersPage({
   if (result.error !== undefined) {
     return (
       <div className="space-y-5">
-        <AdminPageTitle>User Management</AdminPageTitle>
+        <DashboardPageTitle>User Management</DashboardPageTitle>
         <p className={`${cardClass} p-6 text-red-600`}>{result.error}</p>
       </div>
     )
@@ -50,7 +50,7 @@ export default async function AdminUsersPage({
 
   return (
     <div className="space-y-5">
-      <AdminPageTitle>User Management</AdminPageTitle>
+      <DashboardPageTitle>User Management</DashboardPageTitle>
       <UserStats stats={result.stats} />
       <UserFilters />
       <UserWorkspace users={result.users} pagination={result.pagination} />

@@ -1,6 +1,6 @@
 import { BanIcon, UsersIcon } from "lucide-react"
 
-import { cardClass } from "../../_components/admin-styles"
+import { cardClass } from "../../../_components/dashboard-styles"
 import { formatCount } from "@/lib/format"
 import type { AdminUsersResult } from "@/lib/types/adminTypes"
 

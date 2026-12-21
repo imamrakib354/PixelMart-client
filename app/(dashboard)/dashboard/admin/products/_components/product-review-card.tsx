@@ -34,10 +34,10 @@ import type {
   AdminProduct,
   ProductStatus,
 } from "@/lib/types/adminTypes"
-import { cardClass } from "../../_components/admin-styles"
-import { ConfirmDialog } from "../../_components/confirm-dialog"
-import { StatusPill } from "../../_components/status-pill"
-import { statusLabels, statusTones } from "../_lib/product-status"
+import { cardClass } from "../../../_components/dashboard-styles"
+import { ConfirmDialog } from "../../../_components/confirm-dialog"
+import { StatusPill } from "../../../_components/status-pill"
+import { statusLabels, statusTones } from "../../../_lib/product-status"
 import { ProductArchiveDialog } from "./product-archive-dialog"
 import { ProductRejectDialog } from "./product-reject-dialog"
 

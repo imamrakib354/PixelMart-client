@@ -1,9 +1,13 @@
 import Image from "next/image"
 
-import { AdminPagination } from "../../_components/admin-pagination"
-import { cardClass, tdClass, thClass } from "../../_components/admin-styles"
-import { StatusPill } from "../../_components/status-pill"
-import { statusLabels, statusTones } from "../_lib/product-status"
+import { TablePagination } from "../../../_components/table-pagination"
+import {
+  cardClass,
+  tdClass,
+  thClass,
+} from "../../../_components/dashboard-styles"
+import { StatusPill } from "../../../_components/status-pill"
+import { statusLabels, statusTones } from "../../../_lib/product-status"
 import { formatBdt, formatDate } from "@/lib/format"
 import type { AdminProduct, Pagination } from "@/lib/types/adminTypes"
 
@@ -105,7 +109,7 @@ export function ProductTable({
         </table>
       </div>
 
-      <AdminPagination pagination={pagination} label="products" />
+      <TablePagination pagination={pagination} label="products" />
     </section>
   )
 }

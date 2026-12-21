@@ -1,7 +1,7 @@
 import Image from "next/image"
 
-import { StatusPill } from "../../_components/status-pill"
-import { statusLabels, statusTones } from "../_lib/product-status"
+import { StatusPill } from "../../../_components/status-pill"
+import { statusLabels, statusTones } from "../../../_lib/product-status"
 import type { AdminProduct } from "@/lib/types/adminTypes"
 
 /** Product thumbnail, name, seller, category and status. Shown at the top of the reject and archive dialogs. */

@@ -14,7 +14,7 @@ const disabledClass = `${buttonClass} cursor-not-allowed opacity-40`
  * Footer of a table card: "Showing 11–15 of 128 users" and previous / next links.
  * The links change only the `page` value and keep every other filter in the URL.
  */
-export function AdminPagination({
+export function TablePagination({
   pagination,
   label,
 }: {

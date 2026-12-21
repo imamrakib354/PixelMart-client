@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 
-import { AdminPageTitle } from "../_components/admin-page-title"
-import { cardClass } from "../_components/admin-styles"
+import { DashboardPageTitle } from "../../_components/dashboard-page-title"
+import { cardClass } from "../../_components/dashboard-styles"
 import { ProductFilters } from "./_components/product-filters"
 import { ProductTabs } from "./_components/product-tabs"
 import { ProductWorkspace } from "./_components/product-workspace"
@@ -43,7 +43,7 @@ export default async function AdminProductsPage({
   if (result.error !== undefined) {
     return (
       <div className="space-y-5">
-        <AdminPageTitle>Product Management</AdminPageTitle>
+        <DashboardPageTitle>Product Management</DashboardPageTitle>
         <ProductFilters categories={categories} />
         <p className={`${cardClass} p-6 text-red-600`}>{result.error}</p>
       </div>
@@ -61,7 +61,7 @@ export default async function AdminProductsPage({
 
   return (
     <div className="space-y-5">
-      <AdminPageTitle>Product Management</AdminPageTitle>
+      <DashboardPageTitle>Product Management</DashboardPageTitle>
       <ProductTabs stats={result.stats} />
       <ProductFilters categories={categories} />
       <ProductWorkspace

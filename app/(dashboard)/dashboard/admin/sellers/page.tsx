@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 
-import { AdminPageTitle } from "../_components/admin-page-title"
-import { cardClass } from "../_components/admin-styles"
+import { DashboardPageTitle } from "../../_components/dashboard-page-title"
+import { cardClass } from "../../_components/dashboard-styles"
 import { ApplicationTabs } from "./_components/application-tabs"
 import { ApplicationWorkspace } from "./_components/application-workspace"
 import { getSellerApplications } from "@/lib/actions/admin"
@@ -32,7 +32,7 @@ export default async function AdminSellersPage({
   if (result.error !== undefined) {
     return (
       <div className="space-y-5">
-        <AdminPageTitle>Seller Applications</AdminPageTitle>
+        <DashboardPageTitle>Seller Applications</DashboardPageTitle>
         <p className={`${cardClass} p-6 text-red-600`}>{result.error}</p>
       </div>
     )
@@ -46,7 +46,7 @@ export default async function AdminSellersPage({
 
   return (
     <div className="space-y-5">
-      <AdminPageTitle>Seller Applications</AdminPageTitle>
+      <DashboardPageTitle>Seller Applications</DashboardPageTitle>
       <ApplicationTabs status={status} stats={result.stats} />
       <ApplicationWorkspace
         applications={result.applications}

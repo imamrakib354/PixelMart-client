@@ -10,7 +10,7 @@ import {
   XCircleIcon,
 } from "lucide-react"
 
-import { cardClass } from "../../_components/admin-styles"
+import { cardClass } from "../../../_components/dashboard-styles"
 import type { AdminProductsResult } from "@/lib/types/adminTypes"
 
 const tabs = [

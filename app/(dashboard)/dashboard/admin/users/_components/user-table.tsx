@@ -1,7 +1,11 @@
 import { AdminAvatar } from "../../_components/admin-avatar"
-import { AdminPagination } from "../../_components/admin-pagination"
-import { cardClass, tdClass, thClass } from "../../_components/admin-styles"
-import { StatusPill } from "../../_components/status-pill"
+import { TablePagination } from "../../../_components/table-pagination"
+import {
+  cardClass,
+  tdClass,
+  thClass,
+} from "../../../_components/dashboard-styles"
+import { StatusPill } from "../../../_components/status-pill"
 import { formatDate } from "@/lib/format"
 import type { AdminUser, Pagination } from "@/lib/types/adminTypes"
 
@@ -97,7 +101,7 @@ export function UserTable({
           </tbody>
         </table>
       </div>
-      <AdminPagination pagination={pagination} label="users" />
+      <TablePagination pagination={pagination} label="users" />
     </section>
   )
 }

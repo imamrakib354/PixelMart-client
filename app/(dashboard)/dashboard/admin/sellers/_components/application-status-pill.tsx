@@ -1,4 +1,4 @@
-import { StatusPill } from "../../_components/status-pill"
+import { StatusPill } from "../../../_components/status-pill"
 import type { ApplicationStatus } from "@/lib/types/adminTypes"
 
 const pills = {

@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { CheckCircle2Icon, ClockIcon, XCircleIcon } from "lucide-react"
 
-import { cardClass } from "../../_components/admin-styles"
+import { cardClass } from "../../../_components/dashboard-styles"
 import type {
   AdminSellersResult,
   ApplicationStatus,

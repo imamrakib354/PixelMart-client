@@ -1,7 +1,11 @@
 import { ApplicationStatusPill } from "./application-status-pill"
 import { AdminAvatar } from "../../_components/admin-avatar"
-import { AdminPagination } from "../../_components/admin-pagination"
-import { cardClass, tdClass, thClass } from "../../_components/admin-styles"
+import { TablePagination } from "../../../_components/table-pagination"
+import {
+  cardClass,
+  tdClass,
+  thClass,
+} from "../../../_components/dashboard-styles"
 import { formatDate } from "@/lib/format"
 import type { AdminSellerApplication, Pagination } from "@/lib/types/adminTypes"
 
@@ -94,7 +98,7 @@ export function ApplicationTable({
           </tbody>
         </table>
       </div>
-      <AdminPagination pagination={pagination} label="applications" />
+      <TablePagination pagination={pagination} label="applications" />
     </section>
   )
 }

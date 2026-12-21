@@ -11,7 +11,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 
-/** Confirmation popup for admin changes. `children` can add extra fields (e.g. a reason). */
+/** Confirmation popup for dashboard changes. `children` can add extra fields (e.g. a reason). */
 export function ConfirmDialog({
   open,
   title,

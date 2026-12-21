@@ -16,7 +16,7 @@ export function ProductCard({
   product: ProductCardData
   priority?: boolean
 }) {
-  const href = `/products/${product.slug}`
+  const href = `/products/${product.id}`
   const titleId = `product-${product.id}-title`
 
   return (

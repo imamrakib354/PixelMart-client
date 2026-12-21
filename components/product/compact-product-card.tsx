@@ -43,7 +43,7 @@ export function CompactProductCard({
           className="line-clamp-2 font-display text-[17px] leading-snug font-bold tracking-tight text-brand-midnight"
         >
           <Link
-            href={`/products/${product.slug}`}
+            href={`/products/${product.id}`}
             className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-brand-teal"
           >
             {product.name}

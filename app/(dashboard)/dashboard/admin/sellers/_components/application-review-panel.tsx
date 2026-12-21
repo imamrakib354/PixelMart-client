@@ -18,8 +18,8 @@ import {
 
 import { ApplicationStatusPill } from "./application-status-pill"
 import { AdminAvatar } from "../../_components/admin-avatar"
-import { cardClass } from "../../_components/admin-styles"
-import { ConfirmDialog } from "../../_components/confirm-dialog"
+import { cardClass } from "../../../_components/dashboard-styles"
+import { ConfirmDialog } from "../../../_components/confirm-dialog"
 import { Textarea } from "@/components/ui/textarea"
 import { updateSellerApplicationStatus } from "@/lib/actions/admin"
 import { formatDate } from "@/lib/format"

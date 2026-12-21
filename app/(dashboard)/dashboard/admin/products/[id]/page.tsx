@@ -3,10 +3,10 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeftIcon } from "lucide-react"
 
-import { AdminPageTitle } from "../../_components/admin-page-title"
-import { cardClass } from "../../_components/admin-styles"
-import { StatusPill } from "../../_components/status-pill"
-import { statusLabels, statusTones } from "../_lib/product-status"
+import { DashboardPageTitle } from "../../../_components/dashboard-page-title"
+import { cardClass } from "../../../_components/dashboard-styles"
+import { StatusPill } from "../../../_components/status-pill"
+import { statusLabels, statusTones } from "../../../_lib/product-status"
 import { getAdminProduct } from "@/lib/actions/admin"
 import { formatBdt, formatDate, formatFileSize } from "@/lib/format"
 
@@ -80,7 +80,7 @@ export default async function AdminProductDetailsPage({
     <div className="space-y-5">
       {backLink}
       <div className="flex flex-wrap items-center gap-3">
-        <AdminPageTitle>{product.name}</AdminPageTitle>
+        <DashboardPageTitle>{product.name}</DashboardPageTitle>
         <StatusPill tone={statusTones[product.status]}>
           {statusLabels[product.status]}
         </StatusPill>
