@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import { CoinsIcon, PercentIcon, WalletIcon } from "lucide-react"
 
 import { EarningsWorkspace } from "./_components/earnings-workspace"
-import { SellerPageHeader } from "../_components/seller-page-header"
-import { StatStrip } from "../_components/stat-strip"
+import { DashboardPageHeader } from "../../_components/dashboard-page-header"
+import { StatStrip } from "../../_components/stat-strip"
 import { earningsStatements, splitSale } from "../_lib/seller-demo"
 import { formatBdt } from "@/lib/format"
 
@@ -16,7 +16,7 @@ export default function SellerEarningsPage() {
 
   return (
     <div className="space-y-5">
-      <SellerPageHeader
+      <DashboardPageHeader
         title="Earnings"
         description="Your share of every verified paid order. Payouts are not automatic."
       />

@@ -1,6 +1,6 @@
 import { ShieldCheckIcon } from "lucide-react"
 
-import { ProductThumb } from "../../_components/product-thumb"
+import { ProductThumb } from "../../../_components/product-thumb"
 import {
   findProduct,
   salesSummary,

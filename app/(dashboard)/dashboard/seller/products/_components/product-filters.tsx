@@ -1,6 +1,6 @@
 import { ArrowDownUpIcon, LayoutGridIcon } from "lucide-react"
 
-import { SearchBox, SelectBox } from "../../_components/filter-fields"
+import { SearchBox, SelectBox } from "../../../_components/filter-fields"
 
 /** Search, category and sort (design only: the controls do not filter yet). */
 export function ProductFilters() {

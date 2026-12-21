@@ -1,14 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import { StarIcon } from "lucide-react"
 import { toast } from "react-toastify"
 
 import { VerifiedBadge } from "./verified-badge"
-import { cn } from "@/lib/utils"
+import { StarRatingInput } from "@/components/product/star-rating-input"
 
 const MAX_COMMENT = 1000
-const ratingWords = ["", "Poor", "Fair", "Good", "Very good", "Excellent"]
 
 /** Star picker and comment box for writing or editing a review (design: not saved yet). */
 export function ReviewForm({
@@ -26,9 +24,7 @@ export function ReviewForm({
   onCancel?: () => void
 }) {
   const [rating, setRating] = useState(initialRating)
-  const [hovered, setHovered] = useState(0)
   const [comment, setComment] = useState(initialComment)
-  const shown = hovered || rating
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -68,33 +64,8 @@ export function ReviewForm({
         <legend className="text-[15px] font-medium text-brand-midnight">
           Your rating
         </legend>
-        <div className="mt-2 flex items-center gap-3">
-          <div className="flex" onMouseLeave={() => setHovered(0)}>
-            {[1, 2, 3, 4, 5].map((value) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setRating(value)}
-                onMouseEnter={() => setHovered(value)}
-                aria-label={`${value} star${value > 1 ? "s" : ""}`}
-                aria-pressed={rating === value}
-                className="rounded-md p-1 outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
-              >
-                <StarIcon
-                  aria-hidden="true"
-                  className={cn(
-                    "size-7 transition-colors",
-                    value <= shown
-                      ? "fill-brand-rating text-brand-rating"
-                      : "text-brand-steel/50"
-                  )}
-                />
-              </button>
-            ))}
-          </div>
-          <span className="text-sm font-semibold text-brand-steel">
-            {ratingWords[shown]}
-          </span>
+        <div className="mt-2">
+          <StarRatingInput value={rating} onChange={setRating} />
         </div>
       </fieldset>
 

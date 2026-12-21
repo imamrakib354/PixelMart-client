@@ -1,6 +1,6 @@
 import { ArrowDownUpIcon, PackageIcon, StarIcon } from "lucide-react"
 
-import { SelectBox } from "../../_components/filter-fields"
+import { SelectBox } from "../../../_components/filter-fields"
 import { findProduct, sellerReviews } from "../../_lib/seller-demo"
 
 /** Filter by product and rating, and sort (design only: the controls do not filter yet). */

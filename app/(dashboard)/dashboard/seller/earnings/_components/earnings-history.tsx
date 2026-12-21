@@ -1,4 +1,4 @@
-import { ProductThumb } from "../../_components/product-thumb"
+import { ProductThumb } from "../../../_components/product-thumb"
 import {
   findProduct,
   splitSale,

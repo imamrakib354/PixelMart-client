@@ -1,14 +1,11 @@
+import { effectivePrice } from "../../../_lib/demo-catalog"
 import Link from "next/link"
 import { ExternalLinkIcon, LockIcon } from "lucide-react"
 
-import { VerifiedPurchase } from "./verified-purchase"
+import { VerifiedPurchase } from "@/components/product/verified-purchase"
 import { cardClass } from "../../../_components/dashboard-styles"
-import { ProductThumb } from "../../_components/product-thumb"
-import {
-  effectivePrice,
-  findProduct,
-  type SellerReview,
-} from "../../_lib/seller-demo"
+import { ProductThumb } from "../../../_components/product-thumb"
+import { findProduct, type SellerReview } from "../../_lib/seller-demo"
 import { SellerAvatar } from "@/components/product/seller-avatar"
 import { Stars } from "@/components/product/stars"
 import { formatBdt, formatDate } from "@/lib/format"

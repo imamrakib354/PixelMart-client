@@ -1,5 +1,5 @@
 import { cardClass } from "../../../_components/dashboard-styles"
-import { ProductThumb } from "../../_components/product-thumb"
+import { ProductThumb } from "../../../_components/product-thumb"
 import {
   findProduct,
   otherProducts,

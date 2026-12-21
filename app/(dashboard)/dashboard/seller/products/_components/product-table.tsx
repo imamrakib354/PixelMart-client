@@ -1,10 +1,10 @@
+import { effectivePrice } from "../../../_lib/demo-catalog"
 import { InfoIcon, StarIcon } from "lucide-react"
 
 import { ProductActions } from "./product-actions"
 import { RejectionReasonButton } from "./rejection-reason-button"
-import { ProductThumb } from "../../_components/product-thumb"
+import { ProductThumb } from "../../../_components/product-thumb"
 import {
-  effectivePrice,
   productCounts,
   sellerProducts,
   type SellerProduct,

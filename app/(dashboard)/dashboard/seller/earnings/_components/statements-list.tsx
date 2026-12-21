@@ -1,7 +1,7 @@
 import { CalendarCheckIcon } from "lucide-react"
 
 import { cardClass } from "../../../_components/dashboard-styles"
-import { SelectBox } from "../../_components/filter-fields"
+import { SelectBox } from "../../../_components/filter-fields"
 import {
   earningsStatements,
   splitSale,

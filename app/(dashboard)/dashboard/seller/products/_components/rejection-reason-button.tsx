@@ -4,7 +4,7 @@ import { useState } from "react"
 import { MessageSquareWarningIcon, PencilLineIcon, XIcon } from "lucide-react"
 import { toast } from "react-toastify"
 
-import { ProductThumb } from "../../_components/product-thumb"
+import { ProductThumb } from "../../../_components/product-thumb"
 import type { SellerProduct } from "../../_lib/seller-demo"
 import {
   Dialog,

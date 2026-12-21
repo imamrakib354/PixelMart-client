@@ -11,9 +11,9 @@ import { SalesChart } from "./_components/sales-chart"
 import { SalesFilters } from "./_components/sales-filters"
 import { SalesTable } from "./_components/sales-table"
 import { TopProducts } from "./_components/top-products"
-import { SelectBox } from "../_components/filter-fields"
-import { SellerPageHeader } from "../_components/seller-page-header"
-import { StatStrip } from "../_components/stat-strip"
+import { SelectBox } from "../../_components/filter-fields"
+import { DashboardPageHeader } from "../../_components/dashboard-page-header"
+import { StatStrip } from "../../_components/stat-strip"
 import { salesSummary } from "../_lib/seller-demo"
 import { formatBdt, formatCount } from "@/lib/format"
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = { title: "Sales" }
 export default function SellerSalesPage() {
   return (
     <div className="space-y-5">
-      <SellerPageHeader
+      <DashboardPageHeader
         title="Sales"
         description="Order items for your products, counted only after payment is verified."
       >
@@ -36,7 +36,7 @@ export default function SellerSalesPage() {
             { value: "2026-10", label: "October 2026" },
           ]}
         />
-      </SellerPageHeader>
+      </DashboardPageHeader>
 
       <StatStrip
         className="sm:grid-cols-2 xl:grid-cols-4"

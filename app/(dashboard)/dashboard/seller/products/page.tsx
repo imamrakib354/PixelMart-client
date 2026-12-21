@@ -6,7 +6,7 @@ import { NeedsAttention } from "./_components/needs-attention"
 import { ProductFilters } from "./_components/product-filters"
 import { ProductTable } from "./_components/product-table"
 import { ProductTabs } from "./_components/product-tabs"
-import { SellerPageHeader } from "../_components/seller-page-header"
+import { DashboardPageHeader } from "../../_components/dashboard-page-header"
 
 export const metadata: Metadata = { title: "My Products" }
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "My Products" }
 export default function SellerProductsPage() {
   return (
     <div className="space-y-5">
-      <SellerPageHeader
+      <DashboardPageHeader
         title="My Products"
         description="Manage what you sell. Every change to a live product is reviewed first."
       >
@@ -25,7 +25,7 @@ export default function SellerProductsPage() {
           <PlusIcon aria-hidden="true" className="size-5" />
           Add product
         </Link>
-      </SellerPageHeader>
+      </DashboardPageHeader>
 
       <NeedsAttention />
       <ProductTabs />

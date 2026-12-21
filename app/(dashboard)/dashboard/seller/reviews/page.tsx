@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { RatingSummary } from "./_components/rating-summary"
 import { ReviewFilters } from "./_components/review-filters"
 import { ReviewsWorkspace } from "./_components/reviews-workspace"
-import { SellerPageHeader } from "../_components/seller-page-header"
+import { DashboardPageHeader } from "../../_components/dashboard-page-header"
 
 export const metadata: Metadata = { title: "Reviews" }
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Reviews" }
 export default function SellerReviewsPage() {
   return (
     <div className="space-y-5">
-      <SellerPageHeader
+      <DashboardPageHeader
         title="Reviews"
         description="Verified buyer feedback on your products."
       />

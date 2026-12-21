@@ -1,6 +1,6 @@
 import { ArrowDownUpIcon, PackageIcon } from "lucide-react"
 
-import { SearchBox, SelectBox } from "../../_components/filter-fields"
+import { SearchBox, SelectBox } from "../../../_components/filter-fields"
 import { sellerProducts } from "../../_lib/seller-demo"
 
 /** Search by order ID or product, product filter and sort (design only). */

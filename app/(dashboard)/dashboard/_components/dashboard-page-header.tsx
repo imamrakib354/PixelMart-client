@@ -1,7 +1,7 @@
-import { DashboardPageTitle } from "../../_components/dashboard-page-title"
+import { DashboardPageTitle } from "./dashboard-page-title"
 
 /** Page title with a one-line description and an optional action (e.g. a button) on the right. */
-export function SellerPageHeader({
+export function DashboardPageHeader({
   title,
   description,
   children,

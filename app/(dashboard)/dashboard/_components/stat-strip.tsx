@@ -1,6 +1,6 @@
 import { ArrowUpRightIcon, type LucideIcon } from "lucide-react"
 
-import { cardClass } from "../../_components/dashboard-styles"
+import { cardClass } from "./dashboard-styles"
 import { cn } from "@/lib/utils"
 
 const tones = {
@@ -8,6 +8,7 @@ const tones = {
   violet: "bg-violet-50 text-violet-600",
   orange: "bg-orange-50 text-orange-600",
   green: "bg-emerald-50 text-emerald-600",
+  red: "bg-red-50 text-red-600",
 } as const
 
 export type Stat = {

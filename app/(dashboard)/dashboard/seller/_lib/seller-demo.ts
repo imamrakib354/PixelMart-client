@@ -1,4 +1,8 @@
-import type { ProductFileType } from "@/lib/types/productTypes"
+import {
+  effectivePrice,
+  findDemoProduct,
+  type DemoProduct,
+} from "../../_lib/demo-catalog"
 
 // Demo data for the seller pages (My Products, Sales, Earnings, Reviews). DESIGN ONLY: it will be
 // replaced by the seller's real products, paid orders and reviews. Money is integer paisa.
@@ -19,15 +23,7 @@ export function splitSale(grossPaisa: number) {
 export type SellerProductStatus =
   "approved" | "pending" | "rejected" | "archived"
 
-export type SellerProduct = {
-  /** Home demo product id, so View details opens a page that exists. */
-  id: string
-  name: string
-  image: string
-  category: string
-  fileType: ProductFileType
-  pricePaisa: number
-  discountPricePaisa: number | null
+export type SellerProduct = DemoProduct & {
   sales: number
   /** Average rating, or null while there are no reviews. */
   rating: number | null
@@ -41,13 +37,7 @@ export type SellerProduct = {
 
 export const sellerProducts: SellerProduct[] = [
   {
-    id: "p-002",
-    name: "Orbit Finance Kit",
-    image: "/demo/products/orbit-ui.svg",
-    category: "UI Kits",
-    fileType: "fig",
-    pricePaisa: bdt(1990),
-    discountPricePaisa: bdt(1490),
+    ...findDemoProduct("p-002"),
     sales: 48,
     rating: 4.9,
     reviews: 31,
@@ -55,13 +45,7 @@ export const sellerProducts: SellerProduct[] = [
     createdAt: "2026-12-16T10:00:00+06:00",
   },
   {
-    id: "p-001",
-    name: "Forma Portfolio",
-    image: "/demo/products/nexus-saas.svg",
-    category: "Website Templates",
-    fileType: "zip",
-    pricePaisa: bdt(1290),
-    discountPricePaisa: null,
+    ...findDemoProduct("p-001"),
     sales: 0,
     rating: null,
     reviews: 0,
@@ -71,13 +55,7 @@ export const sellerProducts: SellerProduct[] = [
       "The preview images show screenshots from another website. Please upload previews of your own template, then resubmit it for review.",
   },
   {
-    id: "p-004",
-    name: "Soft Shapes",
-    image: "/demo/products/forma-illustrations.svg",
-    category: "Graphics",
-    fileType: "psd",
-    pricePaisa: bdt(890),
-    discountPricePaisa: null,
+    ...findDemoProduct("p-004"),
     sales: 0,
     rating: null,
     reviews: 0,
@@ -85,13 +63,7 @@ export const sellerProducts: SellerProduct[] = [
     createdAt: "2026-12-14T10:00:00+06:00",
   },
   {
-    id: "p-003",
-    name: "Nova Starter",
-    image: "/demo/products/taskflow.svg",
-    category: "Source Code",
-    fileType: "zip",
-    pricePaisa: bdt(1990),
-    discountPricePaisa: null,
+    ...findDemoProduct("p-003"),
     sales: 24,
     rating: 4.8,
     reviews: 17,
@@ -99,13 +71,7 @@ export const sellerProducts: SellerProduct[] = [
     createdAt: "2026-12-13T10:00:00+06:00",
   },
   {
-    id: "p-005",
-    name: "Type in Practice",
-    image: "/demo/products/design-handbook.svg",
-    category: "E-books",
-    fileType: "pdf",
-    pricePaisa: bdt(790),
-    discountPricePaisa: null,
+    ...findDemoProduct("p-005"),
     sales: 12,
     rating: 4.7,
     reviews: 8,
@@ -113,13 +79,7 @@ export const sellerProducts: SellerProduct[] = [
     createdAt: "2026-12-12T10:00:00+06:00",
   },
   {
-    id: "p-006",
-    name: "Pitch Deck Pro",
-    image: "/demo/products/pitchdeck-pro.svg",
-    category: "Presentation Templates",
-    fileType: "pptx",
-    pricePaisa: bdt(1590),
-    discountPricePaisa: bdt(1290),
+    ...findDemoProduct("p-006"),
     sales: 17,
     rating: 4.6,
     reviews: 11,
@@ -141,11 +101,6 @@ export function findProduct(id: string) {
   const product = sellerProducts.find((item) => item.id === id)
   if (!product) throw new Error(`Unknown demo product ${id}`)
   return product
-}
-
-/** What a buyer pays for a product: the discount price when there is one. */
-export function effectivePrice(product: SellerProduct) {
-  return product.discountPricePaisa ?? product.pricePaisa
 }
 
 // ---- Sales ----
