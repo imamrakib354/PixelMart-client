@@ -96,7 +96,9 @@ export function ApplicationStatusView({
         </div>
         <p className="mx-auto mt-4 max-w-[32rem] text-base text-brand-steel">
           {rejected
-            ? "Your seller application was reviewed and was not approved. No reason was recorded with this decision."
+            ? application.rejectionReason
+              ? `Your seller application was reviewed and was not approved. Reason: ${application.rejectionReason}`
+              : "Your seller application was reviewed and was not approved. No reason was recorded with this decision."
             : "Your seller application has been received and is waiting for an admin to review it. Check back on this page for the latest status."}
         </p>
 

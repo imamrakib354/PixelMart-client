@@ -24,8 +24,17 @@ export default async function BecomeASellerPage() {
   } else {
     const application = await getMySellerApplication()
 
-    if (user.role === "seller" || application?.status === "approved") {
+    // The current role decides: an approved application alone is not enough, because an admin
+    // can change a seller back to buyer later.
+    if (user.role === "seller") {
       content = <SellerApprovedView application={application} />
+    } else if (application?.status === "approved") {
+      content = (
+        <p className="mx-auto max-w-[560px] px-4 py-20 text-center text-lg text-brand-steel">
+          Your seller access has been removed by an admin. Contact support if
+          you think this is a mistake.
+        </p>
+      )
     } else if (application) {
       content = <ApplicationStatusView application={application} />
     } else if (user.role === "buyer") {

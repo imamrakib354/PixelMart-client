@@ -1,17 +1,21 @@
-/** Round teal avatar showing the first letter of a name (design only, no image). */
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+
+/** Round avatar: the profile picture when there is one, otherwise the first letter of the name. */
 export function AdminAvatar({
   name,
+  image,
   className = "size-11 text-lg",
 }: {
   name: string
+  image?: string | null
   className?: string
 }) {
   return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-brand-teal font-semibold text-white ${className}`}
-    >
-      {name.charAt(0).toUpperCase()}
-    </span>
+    <Avatar className={className}>
+      {image && <AvatarImage src={image} alt="" />}
+      <AvatarFallback className="bg-brand-teal font-semibold text-white">
+        {name.charAt(0).toUpperCase()}
+      </AvatarFallback>
+    </Avatar>
   )
 }

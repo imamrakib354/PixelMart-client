@@ -22,3 +22,13 @@ export function discountPercent(
   if (effectivePricePaisa >= pricePaisa || pricePaisa <= 0) return 0
   return Math.floor(((pricePaisa - effectivePricePaisa) / pricePaisa) * 100)
 }
+
+/** Formats an ISO date as "15 Dec 2026" in Bangladesh time (same on server and browser). */
+export function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Dhaka",
+  })
+}

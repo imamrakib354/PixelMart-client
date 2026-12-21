@@ -1,24 +1,59 @@
 import type { Metadata } from "next"
+import { redirect } from "next/navigation"
 
 import { AdminPageTitle } from "../_components/admin-page-title"
-import { UserDetailsPanel } from "./_components/user-details-panel"
+import { cardClass } from "../_components/admin-styles"
 import { UserFilters } from "./_components/user-filters"
 import { UserStats } from "./_components/user-stats"
-import { UserTable } from "./_components/user-table"
+import { UserWorkspace } from "./_components/user-workspace"
+import { getAllUsers } from "@/lib/actions/admin"
 
 export const metadata: Metadata = { title: "User Management" }
 
-/** Admin User Management page: design only (sample rows, no data or actions yet). */
-export default function AdminUsersPage() {
+type SearchParams = Record<string, string | string[] | undefined>
+
+/** Admin User Management: the URL (?search=&role=&status=&page=) decides what is loaded. */
+export default async function AdminUsersPage({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>
+}) {
+  const params = await searchParams
+  const value = (name: string) =>
+    typeof params[name] === "string" ? params[name] : undefined
+
+  const query = {
+    search: value("search"),
+    role: value("role"),
+    status: value("status"),
+    page: value("page"),
+  }
+  const result = await getAllUsers(query)
+
+  if (result.error !== undefined) {
+    return (
+      <div className="space-y-5">
+        <AdminPageTitle>User Management</AdminPageTitle>
+        <p className={`${cardClass} p-6 text-red-600`}>{result.error}</p>
+      </div>
+    )
+  }
+
+  // A page past the end (for example after the last user on it changed) goes to the last page.
+  const { page, totalPages } = result.pagination
+  if (totalPages > 0 && page > totalPages) {
+    const url = new URLSearchParams()
+    for (const [name, val] of Object.entries(query)) if (val) url.set(name, val)
+    url.set("page", String(totalPages))
+    redirect(`/dashboard/admin/users?${url.toString()}`)
+  }
+
   return (
     <div className="space-y-5">
       <AdminPageTitle>User Management</AdminPageTitle>
-      <UserStats />
+      <UserStats stats={result.stats} />
       <UserFilters />
-      <div className="grid items-stretch gap-5 xl:grid-cols-[1fr_380px]">
-        <UserTable />
-        <UserDetailsPanel />
-      </div>
+      <UserWorkspace users={result.users} pagination={result.pagination} />
     </div>
   )
 }

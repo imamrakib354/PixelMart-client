@@ -1,62 +1,73 @@
+import Link from "next/link"
 import { CheckCircle2Icon, ClockIcon, XCircleIcon } from "lucide-react"
 
 import { cardClass } from "../../_components/admin-styles"
+import type {
+  AdminSellersResult,
+  ApplicationStatus,
+} from "@/lib/types/adminTypes"
 
-// Sample counts for the design; Pending is shown as the selected tab.
 const tabs = [
   {
+    status: "pending",
     label: "Pending",
-    count: 28,
     icon: ClockIcon,
-    active: true,
+    iconClass: "text-brand-teal",
     countClass: "bg-white text-brand-midnight",
   },
   {
+    status: "approved",
     label: "Approved",
-    count: 42,
     icon: CheckCircle2Icon,
-    active: false,
+    iconClass: "text-brand-teal",
     countClass: "bg-brand-tint text-brand-midnight",
   },
   {
+    status: "rejected",
     label: "Rejected",
-    count: 6,
     icon: XCircleIcon,
-    active: false,
+    iconClass: "text-red-500",
     countClass: "bg-red-50 text-red-600",
   },
-]
+] as const
 
-/** Pending / Approved / Rejected tabs with counts (not connected yet). */
-export function ApplicationTabs() {
+/** Pending / Approved / Rejected tabs. The active tab comes from the URL; a click starts at page 1. */
+export function ApplicationTabs({
+  status,
+  stats,
+}: {
+  status: ApplicationStatus
+  stats: AdminSellersResult["stats"]
+}) {
   return (
-    <div
-      role="tablist"
+    <nav
       aria-label="Application status"
       className={`${cardClass} grid gap-2 p-2 sm:grid-cols-3`}
     >
-      {tabs.map(({ label, count, icon: Icon, active, countClass }) => (
-        <button
-          key={label}
-          type="button"
-          role="tab"
-          aria-selected={active}
-          className={`inline-flex h-14 items-center justify-center gap-3 rounded-xl px-5 text-lg font-bold transition-colors ${
-            active
-              ? "bg-brand-tint text-brand-midnight"
-              : "text-brand-midnight hover:bg-brand-porcelain"
-          }`}
-        >
-          <Icon
-            aria-hidden="true"
-            className={`size-6 ${label === "Rejected" ? "text-red-500" : "text-brand-teal"}`}
-          />
-          {label}
-          <span className={`rounded-full px-3 py-0.5 text-base ${countClass}`}>
-            {count}
-          </span>
-        </button>
-      ))}
-    </div>
+      {tabs.map((tab) => {
+        const Icon = tab.icon
+        const active = tab.status === status
+        return (
+          <Link
+            key={tab.status}
+            href={`/dashboard/admin/sellers?status=${tab.status}`}
+            aria-current={active ? "page" : undefined}
+            className={`inline-flex h-14 items-center justify-center gap-3 rounded-xl px-5 text-lg font-bold transition-colors ${
+              active
+                ? "bg-brand-tint text-brand-midnight"
+                : "text-brand-midnight hover:bg-brand-porcelain"
+            }`}
+          >
+            <Icon aria-hidden="true" className={`size-6 ${tab.iconClass}`} />
+            {tab.label}
+            <span
+              className={`rounded-full px-3 py-0.5 text-base ${tab.countClass}`}
+            >
+              {stats[tab.status]}
+            </span>
+          </Link>
+        )
+      })}
+    </nav>
   )
 }

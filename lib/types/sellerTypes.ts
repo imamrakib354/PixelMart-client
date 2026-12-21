@@ -15,6 +15,8 @@ export type SellerApplication = SellerApplicationInput & {
   applicantName: string
   applicantEmail: string
   status: "pending" | "approved" | "rejected"
+  // Written by the admin when the application is rejected.
+  rejectionReason?: string
   createdAt: string
   updatedAt: string
 }
