@@ -3,7 +3,7 @@
 import { headers } from "next/headers"
 
 import { auth } from "@/lib/auth"
-import { apiFetch } from "@/lib/helpers/api-fetch"
+import { apiFetch, publicFetch } from "@/lib/helpers/api-fetch"
 import type {
   ActionResult,
   Category,
@@ -18,7 +18,7 @@ const NETWORK_ERROR = "Could not reach the server. Please try again."
 /** Loads active categories for the dropdown (GET /categories). */
 export async function getCategories(): Promise<Category[]> {
   try {
-    const response = await apiFetch("/categories")
+    const response = await publicFetch("/categories")
     if (!response.ok) return []
     const data = await response.json()
     return data.categories ?? []

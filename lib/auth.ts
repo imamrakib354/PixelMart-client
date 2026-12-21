@@ -1,7 +1,8 @@
 import { betterAuth } from "better-auth"
 import { APIError, createAuthMiddleware } from "better-auth/api"
-import { MongoClient } from "mongodb"
+import { MongoClient, ObjectId } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
+import { jwt } from "better-auth/plugins"
 
 import {
   getPasswordError,
@@ -11,6 +12,11 @@ import {
 
 const client = new MongoClient(process.env.MONGODB_URI as string)
 const db = client.db("PixelMart_DB")
+
+// The JWT issuer and audience. The Express API checks the same value (its BETTER_AUTH_URL).
+const authOrigin = new URL(
+  process.env.BETTER_AUTH_URL || "http://localhost:3000"
+).origin
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
@@ -22,6 +28,20 @@ export const auth = betterAuth({
     minPasswordLength: PASSWORD_MIN_LENGTH,
   },
 
+  plugins: [
+    jwt({
+      jwt: {
+        issuer: authOrigin,
+        audience: authOrigin,
+        expirationTime: "15m",
+        definePayload: ({ user }) => ({
+          email: user.email,
+          role: user.role,
+        }),
+      },
+    }),
+  ],
+
   // Every new user (email or Google) gets the buyer role. `input: false` means clients can never
   // send or change it; the default is applied only when the user is created, so later logins
   // never reset an existing role.
@@ -32,6 +52,32 @@ export const auth = betterAuth({
         required: false,
         defaultValue: "buyer",
         input: false,
+      },
+      // Set to true by an admin (next phase) to block the account. `input: false` means a user
+      // can never set or change it through sign-up or profile updates.
+      banned: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: false,
+      },
+    },
+  },
+
+  // A blocked user cannot start a new session (email or Google sign-in).
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (session) => {
+          const user = await db
+            .collection("user")
+            .findOne({ _id: new ObjectId(session.userId) })
+          if (user?.banned === true) {
+            throw new APIError("FORBIDDEN", {
+              message: "Your account has been blocked.",
+            })
+          }
+        },
       },
     },
   },

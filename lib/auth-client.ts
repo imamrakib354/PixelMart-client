@@ -1,5 +1,5 @@
 import { createAuthClient } from "better-auth/react"
-import { inferAdditionalFields } from "better-auth/client/plugins"
+import { inferAdditionalFields, jwtClient } from "better-auth/client/plugins"
 
 export const authClient = createAuthClient({
   baseURL: "http://localhost:3000",
@@ -7,7 +7,11 @@ export const authClient = createAuthClient({
   plugins: [
     inferAdditionalFields({
       // `input: false` mirrors the server: the client can read the role but never send it.
-      user: { role: { type: "string", required: false, input: false } },
+      user: {
+        role: { type: "string", required: false, input: false },
+        banned: { type: "boolean", required: false, input: false },
+      },
     }),
+    jwtClient(),
   ],
 })
