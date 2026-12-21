@@ -8,5 +8,5 @@ export const supabase = createClient(
   { auth: { persistSession: false, autoRefreshToken: false } }
 )
 
-/** Private bucket that holds product ZIP files. */
+/** Private bucket that holds product files (ZIP, PDF, FIG, PSD, PPTX). */
 export const PRODUCT_BUCKET = "pixelmart-products"

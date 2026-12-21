@@ -14,11 +14,14 @@ import {
   getProductUploadUrl,
   uploadProductImage,
 } from "@/lib/actions/product"
+import {
+  fileTypeFromName,
+  MAX_PRODUCT_FILE_BYTES,
+} from "@/lib/data/product-file-types"
 import { PRODUCT_BUCKET, supabase } from "@/lib/supabase-client"
 import type { Category } from "@/lib/types/productTypes"
 
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024
-const MAX_ZIP_BYTES = 50 * 1024 * 1024
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"]
 
 function isHttpsUrl(value: string) {
@@ -36,14 +39,14 @@ function imageError(file: File) {
   return null
 }
 
-/** Add Product form: validates, uploads images and the ZIP, then saves the product as pending. */
+/** Add Product form: validates, uploads images and the product file, then saves the product as pending. */
 export function AddProductForm({ categories }: { categories: Category[] }) {
   const router = useRouter()
   const [submitting, setSubmitting] = useState(false)
   const [tags, setTags] = useState<string[]>([])
   const [thumbnail, setThumbnail] = useState<PickedImage | null>(null)
   const [previews, setPreviews] = useState<PickedImage[]>([])
-  const [zipFile, setZipFile] = useState<File | null>(null)
+  const [productFile, setProductFile] = useState<File | null>(null)
 
   async function uploadImage(file: File) {
     const body = new FormData()
@@ -96,20 +99,20 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
                                 .map((p) => imageError(p.file))
                                 .find(Boolean) ??
                                 null) ||
-                              (!zipFile
-                                ? "Add the product ZIP file."
-                                : !zipFile.name.toLowerCase().endsWith(".zip")
-                                  ? "The product file must be a .zip file."
-                                  : zipFile.size === 0
+                              (!productFile
+                                ? "Add the product file."
+                                : !fileTypeFromName(productFile.name)
+                                  ? "The product file must be a ZIP, PDF, FIG, PSD or PPTX file."
+                                  : productFile.size === 0
                                     ? "The product file is empty."
-                                    : zipFile.size > MAX_ZIP_BYTES
+                                    : productFile.size > MAX_PRODUCT_FILE_BYTES
                                       ? "The product file must be 50 MB or smaller."
                                       : null)
     if (problem) {
       toast.error(problem)
       return
     }
-    if (!zipFile) return
+    if (!productFile) return
 
     setSubmitting(true)
     try {
@@ -122,19 +125,22 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
         previewImages.push(await uploadImage(preview.file))
       }
 
-      // 3. One-time permission, then the ZIP goes straight from the browser to the private bucket.
+      // 3. One-time permission, then the file goes straight from the browser to the private bucket.
       const permission = await getProductUploadUrl({
-        fileName: zipFile.name,
-        fileSize: zipFile.size,
-        mimeType: zipFile.type,
+        fileName: productFile.name,
+        fileSize: productFile.size,
+        mimeType: productFile.type,
       })
       if (permission.error !== undefined) throw new Error(permission.error)
 
       const { error } = await supabase.storage
         .from(PRODUCT_BUCKET)
-        .uploadToSignedUrl(permission.storageKey, permission.token, zipFile, {
-          contentType: "application/zip",
-        })
+        .uploadToSignedUrl(
+          permission.storageKey,
+          permission.token,
+          productFile,
+          { contentType: permission.contentType }
+        )
       if (error) throw new Error(error.message)
 
       // 4. Save the product (the API sets seller and pending status).
@@ -151,7 +157,7 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
           : {}),
         tags,
         storageKey: permission.storageKey,
-        fileName: zipFile.name,
+        fileName: productFile.name,
       })
       if (result.error !== undefined) throw new Error(result.error)
 
@@ -188,7 +194,7 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
             previews={previews}
             onPreviewsChange={setPreviews}
           />
-          <ProductFileCard file={zipFile} onFileChange={setZipFile} />
+          <ProductFileCard file={productFile} onFileChange={setProductFile} />
         </div>
       </div>
       <AddProductFooter submitting={submitting} />

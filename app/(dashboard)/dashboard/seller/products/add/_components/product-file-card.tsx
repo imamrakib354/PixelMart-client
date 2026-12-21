@@ -4,6 +4,13 @@ import { FileArchiveIcon, LockIcon } from "lucide-react"
 
 import { dropzoneClass } from "./add-product-styles"
 import { FormCard } from "./form-card"
+import {
+  fileTypeFromName,
+  PRODUCT_FILE_TYPES,
+} from "@/lib/data/product-file-types"
+
+// File picker filter: .zip,.pdf,.fig,.psd,.pptx
+const accept = PRODUCT_FILE_TYPES.map((type) => `.${type}`).join(",")
 
 function formatSize(bytes: number) {
   return bytes >= 1024 * 1024
@@ -11,7 +18,7 @@ function formatSize(bytes: number) {
     : `${Math.max(1, Math.round(bytes / 1024))} KB`
 }
 
-/** Private digital file drop zone; file type and size are read from the chosen file. */
+/** Private digital file drop zone; file type and size are read from the chosen file (read-only). */
 export function ProductFileCard({
   file,
   onFileChange,
@@ -19,6 +26,8 @@ export function ProductFileCard({
   file: File | null
   onFileChange: (file: File | null) => void
 }) {
+  const fileType = file ? fileTypeFromName(file.name) : null
+
   return (
     <FormCard
       title="Digital product file"
@@ -34,7 +43,7 @@ export function ProductFileCard({
       >
         <input
           type="file"
-          accept=".zip,application/zip"
+          accept={accept}
           className="sr-only"
           onChange={(event) => onFileChange(event.target.files?.[0] ?? null)}
         />
@@ -55,14 +64,16 @@ export function ProductFileCard({
             </>
           )}
         </p>
-        <p className="text-xs text-brand-steel">ZIP only, max 50 MB</p>
+        <p className="text-xs text-brand-steel">
+          ZIP, PDF, FIG, PSD or PPTX, max 50 MB
+        </p>
       </label>
 
       <dl className="grid grid-cols-2 gap-3">
         <div className="rounded-lg bg-brand-porcelain px-4 py-3">
           <dt className="text-sm text-brand-steel">File type</dt>
           <dd className="text-base font-bold text-brand-midnight">
-            {file ? "ZIP" : "—"}
+            {!file ? "—" : fileType ? fileType.toUpperCase() : "Not supported"}
           </dd>
         </div>
         <div className="rounded-lg bg-brand-porcelain px-4 py-3">

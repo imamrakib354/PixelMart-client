@@ -1,6 +1,7 @@
 import Image from "next/image"
 
 import { HoverZoom } from "@/components/shared/hover-card"
+import { skipImageOptimizer } from "@/lib/image"
 import type { ImageRef } from "@/lib/types/product"
 import { cn } from "@/lib/utils"
 
@@ -16,7 +17,7 @@ type ProductThumbnailProps = {
 
 /**
  * Cropped product image that zooms slightly inside its clipped frame when the parent `HoverCard`
- * is hovered. SVG demo art skips the image optimizer.
+ * is hovered. SVGs and images from unlisted hosts skip the image optimizer.
  */
 export function ProductThumbnail({
   image,
@@ -34,7 +35,7 @@ export function ProductThumbnail({
           fill
           sizes={sizes}
           priority={priority}
-          unoptimized={image.url.endsWith(".svg")}
+          unoptimized={skipImageOptimizer(image.url)}
           className="object-cover"
         />
       </HoverZoom>

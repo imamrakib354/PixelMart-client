@@ -1,5 +1,6 @@
 import Image from "next/image"
 
+import { skipImageOptimizer } from "@/lib/image"
 import { cn } from "@/lib/utils"
 
 type SellerAvatarProps = {
@@ -39,7 +40,7 @@ export function SellerAvatar({
           alt=""
           width={size * 2}
           height={size * 2}
-          unoptimized={image.endsWith(".svg")}
+          unoptimized={skipImageOptimizer(image)}
           className="size-full object-cover"
         />
       ) : (

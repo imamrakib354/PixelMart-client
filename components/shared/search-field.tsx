@@ -16,11 +16,13 @@ import { cn } from "@/lib/utils"
 type SearchFieldProps = {
   /** `hero` is the large overlapping panel; `page` is the Explore header field. */
   variant?: "hero" | "page"
-  /** Pre-fills the input (e.g. the `q` param on Explore). Pass `key={initialQuery}` to resync on URL change. */
+  /** Pre-fills the input (e.g. the `search` param on Explore). Pass `key={initialQuery}` to resync on URL change. */
   initialQuery?: string
   placeholder?: string
-  /** Route that receives `?q=<keyword>`. */
+  /** Route that receives `?search=<keyword>`. */
   action?: string
+  /** Current query string to keep (Explore filters and sort); the page number is always reset. */
+  keepParams?: string
   className?: string
 }
 
@@ -37,12 +39,16 @@ const variants = {
   },
 } as const
 
-/** Reusable product search: trims, requires a keyword, then navigates to `/products?q=<keyword>`. */
+/**
+ * Reusable product search: trims, then navigates to `/products?search=<keyword>`, keeping
+ * `keepParams`. An empty submit removes the current search, or just focuses the field.
+ */
 export function SearchField({
   variant = "hero",
   initialQuery = "",
   placeholder = "Search products, creators, Figma, React, or asset types...",
   action = "/products",
+  keepParams = "",
   className,
 }: SearchFieldProps) {
   const router = useRouter()
@@ -55,15 +61,21 @@ export function SearchField({
   function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault()
     const keyword = query.trim()
+    const params = new URLSearchParams(keepParams)
 
-    // Empty submit keeps the user here and returns focus to the field.
-    if (!keyword) {
+    // Empty submit with no search to remove keeps the user here and returns focus to the field.
+    if (!keyword && !params.has("search")) {
       inputRef.current?.focus()
       return
     }
 
+    if (keyword) params.set("search", keyword)
+    else params.delete("search")
+    params.delete("page")
+    const queryString = params.toString()
+
     startTransition(() => {
-      router.push(`${action}?q=${encodeURIComponent(keyword)}`)
+      router.push(queryString ? `${action}?${queryString}` : action)
     })
   }
 

@@ -9,6 +9,8 @@ import type {
   Category,
   ProductPayload,
   ProductUploadUrl,
+  PublicProductsQuery,
+  PublicProductsResult,
 } from "@/lib/types/productTypes"
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"]
@@ -27,7 +29,32 @@ export async function getCategories(): Promise<Category[]> {
   }
 }
 
-/** Asks the API for a one-time ZIP upload token (POST /products/upload-url). */
+/**
+ * Loads one page of approved products for the public Explore page (GET /products, no login).
+ * The API does all searching, filtering, sorting and paging; empty values are not sent.
+ */
+export async function getPublicProducts(
+  query: PublicProductsQuery
+): Promise<ActionResult<PublicProductsResult>> {
+  const params = new URLSearchParams()
+  for (const [key, value] of Object.entries(query)) {
+    if (value) params.set(key, value)
+  }
+  params.set("limit", "9")
+
+  try {
+    const response = await publicFetch(`/products?${params}`)
+    const data = await response.json().catch(() => null)
+    if (!response.ok || !Array.isArray(data?.products)) {
+      return { error: data?.message ?? "Could not load products." }
+    }
+    return data as PublicProductsResult
+  } catch {
+    return { error: NETWORK_ERROR }
+  }
+}
+
+/** Asks the API for a one-time product file upload token (POST /products/upload-url). */
 export async function getProductUploadUrl(file: {
   fileName: string
   fileSize: number
@@ -42,7 +69,11 @@ export async function getProductUploadUrl(file: {
     if (!response.ok || !data?.token) {
       return { error: data?.message ?? "Could not prepare the file upload." }
     }
-    return { storageKey: data.storageKey, token: data.token }
+    return {
+      storageKey: data.storageKey,
+      token: data.token,
+      contentType: data.contentType,
+    }
   } catch {
     return { error: NETWORK_ERROR }
   }

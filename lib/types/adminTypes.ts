@@ -1,6 +1,8 @@
 // Types for the admin User Management, Seller Applications and Product Management pages
 // (lib/actions/admin.ts).
 
+import type { ProductFileType } from "@/lib/types/productTypes"
+
 export type UserRole = "buyer" | "seller" | "admin"
 
 export type ApplicationStatus = "pending" | "approved" | "rejected"
@@ -85,7 +87,7 @@ export type AdminProduct = {
   pricePaisa: number
   discountPricePaisa: number | null
   fileName: string
-  fileType: string
+  fileType: ProductFileType
   fileSize: number
   status: ProductStatus
   rejectionReason: string | null
