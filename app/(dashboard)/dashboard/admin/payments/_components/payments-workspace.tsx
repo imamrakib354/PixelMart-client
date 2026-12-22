@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ChevronRightIcon } from "lucide-react"
+import { AnimatePresence, m } from "motion/react"
 
-import { PaymentTabs, type PaymentTab } from "./payment-tabs"
+import { PaymentTabs } from "./payment-tabs"
 import { ValidationDetails } from "./validation-details"
 import {
   cardClass,
@@ -12,200 +13,248 @@ import {
 } from "../../../_components/dashboard-styles"
 import { PaymentStatusPill } from "../../../_components/payment-status-pill"
 import { TablePagination } from "../../../_components/table-pagination"
-import {
-  demoOrders,
-  orderTotal,
-  paymentCounts,
-  type DemoOrder,
-} from "../../../_lib/demo-orders"
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet"
+import { gatewayLabels, shortOrderId } from "../../../_lib/order-status"
+import { useDetails } from "../../../_lib/use-details"
+import { getAdminPayment } from "@/lib/actions/orders"
 import { formatBdt, formatDate, formatTime } from "@/lib/format"
+import { duration, ease } from "@/lib/motion"
+import type {
+  AdminPayment,
+  AdminPaymentsResult,
+  ListQuery,
+  Pagination,
+} from "@/lib/types/orderTypes"
 import { cn } from "@/lib/utils"
 
-const counts: Record<PaymentTab, number> = {
-  all: paymentCounts.all,
-  paid: paymentCounts.paid,
-  pending: paymentCounts.pending,
-  failed: paymentCounts.failed,
-  review: paymentCounts.needsReview,
-}
+/** The card and the table move together (the grid uses the same timing in CSS). */
+const slide = { duration: duration.enter, ease }
 
-function matchesTab(order: DemoOrder, tab: PaymentTab) {
-  if (tab === "all") return true
-  if (tab === "review") return Boolean(order.payment.needsReview)
-  return order.payment.status === tab
-}
+/** Status tabs and the payments table, with the chosen payment's details in a card beside it. */
+export function PaymentsWorkspace({
+  payments,
+  counts,
+  pagination,
+  params,
+}: {
+  payments: AdminPayment[]
+  counts: AdminPaymentsResult["counts"]
+  pagination: Pagination
+  params: ListQuery
+}) {
+  const details = useDetails(getAdminPayment)
+  const { opened, setOpened } = details
+  // The card closes by itself when a filter takes its payment off the list.
+  const selected = payments.find((payment) => payment.id === opened?.id) ?? null
+  // True while the card is on screen, including while it is closing.
+  const [compact, setCompact] = useState(false)
 
-/** Status tabs, the payments table and the validation details of the chosen payment. */
-export function PaymentsWorkspace() {
-  const [tab, setTab] = useState<PaymentTab>("all")
-  const [selectedId, setSelectedId] = useState<string | null>(null)
-  const rows = demoOrders.filter((order) => matchesTab(order, tab))
-  const selected = demoOrders.find((order) => order.id === selectedId) ?? null
+  // Gateway and Validated are hidden while the table is narrow (the card shows both).
+  const wideColumn = cn(
+    "hidden @4xl:table-cell",
+    compact ? "xl:max-[112rem]:hidden!" : "animate-in duration-300 fade-in"
+  )
+
+  function toggle(id: string) {
+    setCompact(true)
+    details.toggle(id)
+  }
+
+  // Escape closes the details card, wherever the focus is.
+  useEffect(() => {
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpened(null)
+    }
+    window.addEventListener("keydown", handleKey)
+    return () => window.removeEventListener("keydown", handleKey)
+  }, [setOpened])
 
   return (
     <>
-      <PaymentTabs active={tab} counts={counts} onChange={setTab} />
+      <PaymentTabs params={params} counts={counts} />
 
-      <section
-        aria-label="Payments"
-        className={cn(cardClass, "flex flex-col overflow-hidden")}
+      <div
+        className={cn(
+          "grid grid-cols-[minmax(0,1fr)] transition-[grid-template-columns,column-gap] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          selected
+            ? "xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-x-4 2xl:grid-cols-[minmax(0,1fr)_400px]"
+            : "xl:grid-cols-[minmax(0,1fr)_0px]"
+        )}
       >
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[880px] border-collapse">
-            <thead className="border-b border-brand-border bg-brand-porcelain/60">
-              <tr>
-                <th scope="col" className={thClass}>
-                  Transaction
-                </th>
-                <th scope="col" className={thClass}>
-                  Buyer
-                </th>
-                <th scope="col" className={thClass}>
-                  Gateway
-                </th>
-                <th scope="col" className={cn(thClass, "text-right")}>
-                  Amount
-                </th>
-                <th scope="col" className={thClass}>
-                  Status
-                </th>
-                <th scope="col" className={thClass}>
-                  Validated
-                </th>
-                <th scope="col" className={cn(thClass, "text-right")}>
-                  Details
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-brand-border">
-              {rows.map((order) => {
-                const { payment } = order
-                const active = order.id === selectedId
-                return (
-                  <tr
-                    key={order.id}
-                    onClick={() => setSelectedId(order.id)}
-                    className={cn(
-                      "cursor-pointer transition-colors",
-                      active
-                        ? "bg-brand-tint/60"
-                        : "hover:bg-brand-porcelain/60"
-                    )}
-                  >
-                    <td className={cn(tdClass, "whitespace-nowrap")}>
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          setSelectedId(order.id)
-                        }}
-                        className="block text-left font-bold tabular-nums outline-none hover:underline focus-visible:underline"
-                      >
-                        {payment.transactionId}
-                      </button>
-                      <p className="text-sm text-brand-steel">{order.id}</p>
-                    </td>
-                    <td className={tdClass}>
-                      <p className="font-bold whitespace-nowrap">
-                        {order.buyer.name}
-                      </p>
-                      <p className="text-sm break-all text-brand-steel">
-                        {order.buyer.email}
-                      </p>
-                    </td>
-                    <td className={cn(tdClass, "whitespace-nowrap")}>
-                      {payment.gateway}
-                    </td>
+        <section
+          aria-label="Payments"
+          className={cn(cardClass, "flex flex-col self-start overflow-hidden")}
+        >
+          <div className="@container overflow-x-auto">
+            <table className="w-full min-w-[560px] border-collapse">
+              <thead className="border-b border-brand-border bg-brand-porcelain/60">
+                <tr>
+                  <th scope="col" className={thClass}>
+                    Transaction
+                  </th>
+                  <th scope="col" className={thClass}>
+                    Buyer
+                  </th>
+                  <th scope="col" className={cn(thClass, wideColumn)}>
+                    Gateway
+                  </th>
+                  <th scope="col" className={cn(thClass, "text-right")}>
+                    Amount
+                  </th>
+                  <th scope="col" className={thClass}>
+                    Status
+                  </th>
+                  <th scope="col" className={cn(thClass, wideColumn)}>
+                    Validated
+                  </th>
+                  <th scope="col" className={cn(thClass, "text-right")}>
+                    Details
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-brand-border">
+                {payments.length === 0 && (
+                  <tr>
                     <td
-                      className={cn(
-                        tdClass,
-                        "text-right font-bold whitespace-nowrap tabular-nums"
-                      )}
+                      colSpan={7}
+                      className="px-4 py-12 text-center text-brand-steel"
                     >
-                      {formatBdt(orderTotal(order))}
-                    </td>
-                    <td className={tdClass}>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <PaymentStatusPill status={payment.status} />
-                        {payment.needsReview && (
-                          <span className="rounded-full bg-violet-50 px-2.5 py-1 text-sm font-semibold text-violet-700">
-                            Review
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                    <td
-                      className={cn(
-                        tdClass,
-                        "whitespace-nowrap text-brand-steel"
-                      )}
-                    >
-                      {payment.validatedAt ? (
-                        <>
-                          <p className="text-brand-midnight">
-                            {formatDate(payment.validatedAt)}
-                          </p>
-                          <p className="text-sm">
-                            {formatTime(payment.validatedAt)}
-                          </p>
-                        </>
-                      ) : (
-                        "Not validated"
-                      )}
-                    </td>
-                    <td className={cn(tdClass, "text-right")}>
-                      <ChevronRightIcon
-                        aria-hidden="true"
-                        className="ml-auto size-5 text-brand-steel"
-                      />
+                      {counts.all > 0
+                        ? "No payments match these filters."
+                        : "No payments yet."}
                     </td>
                   </tr>
-                )
-              })}
-            </tbody>
-          </table>
+                )}
+                {payments.map((payment) => {
+                  const active = payment.id === selected?.id
+                  return (
+                    <tr
+                      key={payment.id}
+                      onClick={() => toggle(payment.id)}
+                      className={cn(
+                        "cursor-pointer transition-colors",
+                        active
+                          ? "bg-brand-tint/60"
+                          : "hover:bg-brand-porcelain/60"
+                      )}
+                    >
+                      <td className={cn(tdClass, "whitespace-nowrap")}>
+                        <p className="font-bold tabular-nums">
+                          {payment.transactionId}
+                        </p>
+                        <p
+                          title={payment.orderId}
+                          className="text-sm text-brand-steel"
+                        >
+                          {shortOrderId(payment.orderId)}
+                        </p>
+                      </td>
+                      <td className={tdClass}>
+                        <p className="font-bold whitespace-nowrap">
+                          {payment.buyer.name}
+                        </p>
+                        <p className="text-sm break-all text-brand-steel">
+                          {payment.buyer.email}
+                        </p>
+                      </td>
+                      <td
+                        className={cn(tdClass, "whitespace-nowrap", wideColumn)}
+                      >
+                        {gatewayLabels[payment.gateway]}
+                      </td>
+                      <td
+                        className={cn(
+                          tdClass,
+                          "text-right font-bold whitespace-nowrap tabular-nums"
+                        )}
+                      >
+                        {formatBdt(payment.amountPaisa)}
+                      </td>
+                      <td className={tdClass}>
+                        <PaymentStatusPill status={payment.status} />
+                      </td>
+                      <td
+                        className={cn(
+                          tdClass,
+                          "whitespace-nowrap text-brand-steel",
+                          wideColumn
+                        )}
+                      >
+                        {payment.verifiedAt ? (
+                          <>
+                            <p className="text-brand-midnight">
+                              {formatDate(payment.verifiedAt)}
+                            </p>
+                            <p className="text-sm">
+                              {formatTime(payment.verifiedAt)}
+                            </p>
+                          </>
+                        ) : (
+                          "Not validated"
+                        )}
+                      </td>
+                      <td className={cn(tdClass, "text-right")}>
+                        <button
+                          type="button"
+                          aria-expanded={active}
+                          aria-label={`${active ? "Hide" : "Show"} details of payment ${payment.transactionId}`}
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            toggle(payment.id)
+                          }}
+                          className={cn(
+                            "inline-flex size-9 items-center justify-center rounded-lg transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+                            active
+                              ? "bg-brand-teal text-white"
+                              : "text-brand-steel hover:bg-white hover:text-brand-midnight"
+                          )}
+                        >
+                          <ChevronRightIcon
+                            aria-hidden="true"
+                            className="size-5"
+                          />
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <TablePagination pagination={pagination} label="payments" />
+        </section>
+
+        {/* A column beside the table on wide screens, a drawer from the right on smaller ones. */}
+        <div className="min-w-0 xl:overflow-x-clip">
+          <AnimatePresence onExitComplete={() => setCompact(false)}>
+            {selected && (
+              <m.aside
+                key="card"
+                aria-label="Payment details"
+                initial={{ opacity: 0, x: 48 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 48 }}
+                transition={slide}
+                className="fixed inset-y-0 right-0 z-40 w-full max-w-[420px] overflow-y-auto border-l border-brand-border bg-white shadow-2xl xl:sticky xl:inset-auto xl:top-[104px] xl:z-auto xl:max-h-[calc(100dvh-120px)] xl:w-[360px] xl:max-w-none xl:rounded-2xl xl:border xl:shadow-[0_8px_24px_-16px_rgb(16_37_53/0.25)] 2xl:w-[400px]"
+              >
+                {/* Fades in again when another payment is chosen. */}
+                <m.div
+                  key={selected.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={slide}
+                >
+                  <ValidationDetails
+                    payment={selected}
+                    result={opened?.result}
+                    onClose={() => setOpened(null)}
+                  />
+                </m.div>
+              </m.aside>
+            )}
+          </AnimatePresence>
         </div>
-
-        <TablePagination
-          pagination={{
-            page: 1,
-            limit: rows.length,
-            total: tab === "all" ? paymentCounts.all : counts[tab],
-            totalPages:
-              tab === "all" ? Math.ceil(paymentCounts.all / rows.length) : 1,
-          }}
-          label="payments"
-        />
-      </section>
-
-      <Sheet
-        open={selected !== null}
-        onOpenChange={(open) => {
-          if (!open) setSelectedId(null)
-        }}
-      >
-        <SheetContent
-          side="right"
-          className="gap-0 bg-white text-brand-midnight data-[side=right]:w-full data-[side=right]:sm:max-w-[460px]"
-        >
-          <SheetHeader className="p-5 pr-14">
-            <SheetTitle className="font-display text-2xl font-extrabold text-brand-midnight">
-              Validation details
-            </SheetTitle>
-            <SheetDescription className="text-[15px] text-brand-steel">
-              What the payment gateway answered, for support and auditing.
-            </SheetDescription>
-          </SheetHeader>
-          {selected && <ValidationDetails order={selected} />}
-        </SheetContent>
-      </Sheet>
+      </div>
     </>
   )
 }

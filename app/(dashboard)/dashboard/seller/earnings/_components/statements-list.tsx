@@ -1,57 +1,62 @@
+import Link from "next/link"
 import { CalendarCheckIcon } from "lucide-react"
 
 import { cardClass } from "../../../_components/dashboard-styles"
+import { FilterBar } from "../../../_components/filter-bar"
 import { SelectBox } from "../../../_components/filter-fields"
-import {
-  earningsStatements,
-  splitSale,
-  type EarningsStatement,
-} from "../../_lib/seller-demo"
+import { monthDates, monthName } from "../../../_lib/list-params"
 import { formatBdt } from "@/lib/format"
+import type { SellerEarningsResult } from "@/lib/types/orderTypes"
 import { cn } from "@/lib/utils"
 
 /** Month-by-month list. Choosing a month shows its statement on the right. */
 export function StatementsList({
-  selectedKey,
-  onSelect,
+  earnings,
 }: {
-  selectedKey: string
-  onSelect: (statement: EarningsStatement) => void
+  earnings: SellerEarningsResult
 }) {
-  const biggest = Math.max(...earningsStatements.map((s) => s.grossPaisa))
+  const { statements, selected, year, years } = earnings
+  const biggest = Math.max(1, ...statements.map((s) => s.grossPaisa))
 
   return (
     <section
       aria-labelledby="statements-heading"
       className={cn(cardClass, "p-4 sm:p-5 xl:sticky xl:top-24")}
     >
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2
           id="statements-heading"
           className="font-display text-xl font-extrabold text-brand-midnight"
         >
           Statements
         </h2>
-        <SelectBox
-          label="Year"
-          icon={CalendarCheckIcon}
-          options={[
-            { value: "2026", label: "2026" },
-            { value: "2025", label: "2025" },
-          ]}
-        />
+        <FilterBar>
+          <SelectBox
+            name="year"
+            defaultValue={String(year)}
+            label="Year"
+            icon={CalendarCheckIcon}
+            options={years.map((value) => ({
+              value: String(value),
+              label: String(value),
+            }))}
+          />
+        </FilterBar>
       </div>
 
+      {statements.length === 0 && (
+        <p className="mt-4 text-[15px] text-brand-steel">No statements yet.</p>
+      )}
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
-        {earningsStatements.map((statement) => {
-          const active = statement.key === selectedKey
-          const { net } = splitSale(statement.grossPaisa)
+        {statements.map((statement) => {
+          const active = statement.month === selected
+          const { from, to } = monthDates(statement.month)
           return (
-            <li key={statement.key}>
-              <button
-                type="button"
-                aria-pressed={active}
-                onClick={() => onSelect(statement)}
+            <li key={statement.month}>
+              <Link
+                href={`/dashboard/seller/earnings?year=${year}&from=${from}&to=${to}`}
+                scroll={false}
+                aria-current={active ? "true" : undefined}
                 className={cn(
                   "block w-full rounded-xl border px-4 py-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
                   active
@@ -61,14 +66,14 @@ export function StatementsList({
               >
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="font-bold text-brand-midnight">
-                    {statement.month}
+                    {monthName(statement.month, false)}
                   </span>
                   <span className="font-display text-lg font-extrabold text-brand-teal-hover tabular-nums">
-                    {formatBdt(net)}
+                    {formatBdt(statement.earningsPaisa)}
                   </span>
                 </span>
                 <span className="mt-0.5 flex items-center justify-between gap-3 text-sm text-brand-steel">
-                  <span>{statement.orders} orders</span>
+                  <span>{statement.items} sold</span>
                   <span>Gross {formatBdt(statement.grossPaisa)}</span>
                 </span>
                 <span
@@ -82,7 +87,7 @@ export function StatementsList({
                     }}
                   />
                 </span>
-              </button>
+              </Link>
             </li>
           )
         })}

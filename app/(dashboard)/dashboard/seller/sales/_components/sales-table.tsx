@@ -2,36 +2,29 @@ import { ShieldCheckIcon } from "lucide-react"
 
 import { ProductThumb } from "../../../_components/product-thumb"
 import {
-  findProduct,
-  salesSummary,
-  sellerSales,
-  splitSale,
-} from "../../_lib/seller-demo"
-import {
   cardClass,
   tdClass,
   thClass,
 } from "../../../_components/dashboard-styles"
 import { TablePagination } from "../../../_components/table-pagination"
+import { shortOrderId } from "../../../_lib/order-status"
 import { formatBdt, formatDate, formatTime } from "@/lib/format"
+import type { Pagination, SaleRow, SaleTotals } from "@/lib/types/orderTypes"
 import { cn } from "@/lib/utils"
 
 const money = "text-right tabular-nums whitespace-nowrap"
 
-/** Verified paid order items with gross sale, 10% commission and net earnings (demo data). */
-export function SalesTable() {
-  const totals = sellerSales.reduce(
-    (sum, item) => {
-      const { commission, net } = splitSale(item.grossPaisa)
-      return {
-        gross: sum.gross + item.grossPaisa,
-        commission: sum.commission + commission,
-        net: sum.net + net,
-      }
-    },
-    { gross: 0, commission: 0, net: 0 }
-  )
-
+/** Verified paid order items with gross sale, 10% commission and net earnings. */
+export function SalesTable({
+  items,
+  totals,
+  pagination,
+}: {
+  items: SaleRow[]
+  /** Every item the filters match, not only this page. */
+  totals: SaleTotals
+  pagination: Pagination
+}) {
   return (
     <section
       aria-labelledby="orders-heading"
@@ -84,60 +77,67 @@ export function SalesTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-brand-border">
-            {sellerSales.map((item) => {
-              const product = findProduct(item.productId)
-              const { commission, net } = splitSale(item.grossPaisa)
-              return (
-                <tr
-                  key={item.orderId}
-                  className="transition-colors hover:bg-brand-porcelain/60"
+            {items.length === 0 && (
+              <tr>
+                <td
+                  colSpan={7}
+                  className="px-4 py-12 text-center text-brand-steel"
                 >
-                  <td
-                    className={cn(tdClass, "font-semibold whitespace-nowrap")}
-                  >
-                    {item.orderId}
-                  </td>
-                  <td className={cn(tdClass, "min-w-[230px]")}>
-                    <div className="flex items-center gap-3.5">
-                      <ProductThumb
-                        src={product.image}
-                        className="h-[46px] w-[62px]"
-                      />
-                      <div className="min-w-0">
-                        <p className="font-bold">{product.name}</p>
-                        <p className="text-sm text-brand-steel">
-                          {product.category}
-                        </p>
-                      </div>
+                  No verified sales for this month and these filters.
+                </td>
+              </tr>
+            )}
+            {items.map((item) => (
+              <tr
+                key={`${item.orderId}-${item.productId}`}
+                className="transition-colors hover:bg-brand-porcelain/60"
+              >
+                <td
+                  title={item.orderId}
+                  className={cn(tdClass, "font-semibold whitespace-nowrap")}
+                >
+                  {shortOrderId(item.orderId)}
+                </td>
+                <td className={cn(tdClass, "min-w-[230px]")}>
+                  <div className="flex items-center gap-3.5">
+                    <ProductThumb
+                      src={item.thumbnailUrl}
+                      className="h-[46px] w-[62px]"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-bold">{item.name}</p>
+                      <p className="text-sm text-brand-steel">
+                        {item.fileType.toUpperCase()}
+                      </p>
                     </div>
-                  </td>
-                  <td className={cn(tdClass, "whitespace-nowrap")}>
-                    {formatDate(item.purchasedAt)}
-                    <span className="block text-sm text-brand-steel">
-                      {formatTime(item.purchasedAt)}
-                    </span>
-                  </td>
-                  <td className={cn(tdClass, "text-center tabular-nums")}>
-                    {item.quantity}
-                  </td>
-                  <td className={cn(tdClass, money)}>
-                    {formatBdt(item.grossPaisa)}
-                  </td>
-                  <td className={cn(tdClass, money, "text-brand-steel")}>
-                    −{formatBdt(commission)}
-                  </td>
-                  <td
-                    className={cn(
-                      tdClass,
-                      money,
-                      "font-bold text-brand-teal-hover"
-                    )}
-                  >
-                    {formatBdt(net)}
-                  </td>
-                </tr>
-              )
-            })}
+                  </div>
+                </td>
+                <td className={cn(tdClass, "whitespace-nowrap")}>
+                  {formatDate(item.paidAt)}
+                  <span className="block text-sm text-brand-steel">
+                    {formatTime(item.paidAt)}
+                  </span>
+                </td>
+                <td className={cn(tdClass, "text-center tabular-nums")}>
+                  {item.quantity}
+                </td>
+                <td className={cn(tdClass, money)}>
+                  {formatBdt(item.grossPaisa)}
+                </td>
+                <td className={cn(tdClass, money, "text-brand-steel")}>
+                  −{formatBdt(item.commissionPaisa)}
+                </td>
+                <td
+                  className={cn(
+                    tdClass,
+                    money,
+                    "font-bold text-brand-teal-hover"
+                  )}
+                >
+                  {formatBdt(item.earningsPaisa)}
+                </td>
+              </tr>
+            ))}
           </tbody>
           <tfoot>
             <tr className="border-t-2 border-brand-border bg-brand-tint/50">
@@ -146,13 +146,13 @@ export function SalesTable() {
                 colSpan={4}
                 className={cn(thClass, "text-brand-steel")}
               >
-                Total of these {sellerSales.length} items
+                Total of all {totals.items} matching items
               </th>
               <td className={cn(tdClass, money, "font-bold")}>
-                {formatBdt(totals.gross)}
+                {formatBdt(totals.grossPaisa)}
               </td>
               <td className={cn(tdClass, money, "font-bold text-brand-steel")}>
-                −{formatBdt(totals.commission)}
+                −{formatBdt(totals.commissionPaisa)}
               </td>
               <td
                 className={cn(
@@ -161,22 +161,14 @@ export function SalesTable() {
                   "font-extrabold text-brand-teal-hover"
                 )}
               >
-                {formatBdt(totals.net)}
+                {formatBdt(totals.earningsPaisa)}
               </td>
             </tr>
           </tfoot>
         </table>
       </div>
 
-      <TablePagination
-        pagination={{
-          page: 1,
-          limit: sellerSales.length,
-          total: salesSummary.itemsSold,
-          totalPages: Math.ceil(salesSummary.itemsSold / sellerSales.length),
-        }}
-        label="items"
-      />
+      <TablePagination pagination={pagination} label="items" />
     </section>
   )
 }

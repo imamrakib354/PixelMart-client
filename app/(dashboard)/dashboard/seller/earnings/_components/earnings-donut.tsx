@@ -1,9 +1,10 @@
-import { COMMISSION_RATE } from "../../_lib/seller-demo"
+/** PixelMart's share of every sale, in percent. */
+const PLATFORM_PERCENT = 10
 
 /** Ring that splits a month's gross sales into the seller's 90% and the platform's 10%. */
 export function EarningsDonut({ netLabel }: { netLabel: string }) {
-  const sellerPercent = Math.round((1 - COMMISSION_RATE) * 100)
-  const platformPercent = 100 - sellerPercent
+  const sellerPercent = 100 - PLATFORM_PERCENT
+  const platformPercent = PLATFORM_PERCENT
 
   return (
     <div className="flex flex-col items-center gap-4">

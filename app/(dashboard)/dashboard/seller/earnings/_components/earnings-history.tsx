@@ -1,25 +1,21 @@
 import { ProductThumb } from "../../../_components/product-thumb"
-import {
-  findProduct,
-  splitSale,
-  statementRows,
-  type EarningsStatement,
-} from "../../_lib/seller-demo"
 import { tdClass, thClass } from "../../../_components/dashboard-styles"
 import { TablePagination } from "../../../_components/table-pagination"
+import { shortOrderId } from "../../../_lib/order-status"
 import { formatBdt, formatDate } from "@/lib/format"
+import type { Pagination, SaleRow } from "@/lib/types/orderTypes"
 import { cn } from "@/lib/utils"
 
 const money = "text-right tabular-nums whitespace-nowrap"
 
 /** Earnings history of the chosen month: each verified paid order item with its split. */
 export function EarningsHistory({
-  statement,
+  rows,
+  pagination,
 }: {
-  statement: EarningsStatement
+  rows: SaleRow[]
+  pagination: Pagination
 }) {
-  const rows = statementRows(statement.key)
-
   return (
     <section
       aria-labelledby="history-heading"
@@ -53,56 +49,47 @@ export function EarningsHistory({
             </tr>
           </thead>
           <tbody className="divide-y divide-brand-border">
-            {rows.map((row, index) => {
-              const product = findProduct(row.productId)
-              const { commission, net } = splitSale(row.grossPaisa)
-              return (
-                <tr
-                  key={`${row.paidAt}-${index}`}
-                  className="transition-colors hover:bg-brand-porcelain/60"
+            {rows.map((row) => (
+              <tr
+                key={`${row.orderId}-${row.productId}`}
+                className="transition-colors hover:bg-brand-porcelain/60"
+              >
+                <td className={cn(tdClass, "whitespace-nowrap")}>
+                  {formatDate(row.paidAt)}
+                  <span className="block text-sm text-brand-steel">
+                    {shortOrderId(row.orderId)}
+                  </span>
+                </td>
+                <td className={tdClass}>
+                  <div className="flex items-center gap-3">
+                    <ProductThumb
+                      src={row.thumbnailUrl}
+                      className="h-[38px] w-[50px]"
+                    />
+                    <span className="font-semibold">{row.name}</span>
+                  </div>
+                </td>
+                <td className={cn(tdClass, money)}>
+                  {formatBdt(row.grossPaisa)}
+                </td>
+                <td className={cn(tdClass, money, "text-brand-steel")}>
+                  −{formatBdt(row.commissionPaisa)}
+                </td>
+                <td
+                  className={cn(
+                    tdClass,
+                    money,
+                    "font-bold text-brand-teal-hover"
+                  )}
                 >
-                  <td className={cn(tdClass, "whitespace-nowrap")}>
-                    {formatDate(row.paidAt)}
-                  </td>
-                  <td className={tdClass}>
-                    <div className="flex items-center gap-3">
-                      <ProductThumb
-                        src={product.image}
-                        className="h-[38px] w-[50px]"
-                      />
-                      <span className="font-semibold">{product.name}</span>
-                    </div>
-                  </td>
-                  <td className={cn(tdClass, money)}>
-                    {formatBdt(row.grossPaisa)}
-                  </td>
-                  <td className={cn(tdClass, money, "text-brand-steel")}>
-                    −{formatBdt(commission)}
-                  </td>
-                  <td
-                    className={cn(
-                      tdClass,
-                      money,
-                      "font-bold text-brand-teal-hover"
-                    )}
-                  >
-                    {formatBdt(net)}
-                  </td>
-                </tr>
-              )
-            })}
+                  {formatBdt(row.earningsPaisa)}
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
-      <TablePagination
-        pagination={{
-          page: 1,
-          limit: rows.length,
-          total: statement.orders,
-          totalPages: Math.ceil(statement.orders / rows.length),
-        }}
-        label="orders"
-      />
+      <TablePagination pagination={pagination} label="sales" />
     </section>
   )
 }

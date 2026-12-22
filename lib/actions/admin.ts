@@ -1,6 +1,7 @@
 "use server"
 
 import { apiFetch } from "@/lib/helpers/api-fetch"
+import { toQueryString } from "@/lib/helpers/query-string"
 import type { ActionResult } from "@/lib/types/productTypes"
 import type {
   AdminActionResult,
@@ -17,16 +18,6 @@ import type {
 } from "@/lib/types/adminTypes"
 
 const NETWORK_ERROR = "Could not reach the server. Please try again."
-
-/** Builds "?a=1&b=2" from the values that are set (URLSearchParams encodes them). */
-function toQueryString(query: Record<string, string | undefined>) {
-  const params = new URLSearchParams()
-  for (const [name, value] of Object.entries(query)) {
-    if (value) params.set(name, value)
-  }
-  const text = params.toString()
-  return text ? `?${text}` : ""
-}
 
 /** Sends a PATCH (or DELETE) to an admin route and returns its message or error. */
 async function sendAdminChange(

@@ -4,9 +4,16 @@ const numberFormat = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
 })
 
-/** Formats integer paisa as BDT, e.g. 320000 -> "৳3,200" and 249050 -> "৳2,490.5". */
+// Two decimals, or none for a whole amount.
+const moneyFormat = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+  trailingZeroDisplay: "stripIfInteger",
+})
+
+/** Formats integer paisa as BDT, e.g. 320000 -> "৳3,200" and 249050 -> "৳2,490.50". */
 export function formatBdt(paisa: number) {
-  return `৳${numberFormat.format(paisa / 100)}`
+  return `৳${moneyFormat.format(paisa / 100)}`
 }
 
 /** Formats a count with thousands separators, e.g. 1240 -> "1,240". */

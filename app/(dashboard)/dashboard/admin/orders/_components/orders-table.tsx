@@ -1,6 +1,6 @@
 "use client"
 
-import { Fragment, useState } from "react"
+import { Fragment } from "react"
 import { ChevronDownIcon } from "lucide-react"
 
 import { OrderDetails } from "./order-details"
@@ -11,18 +11,31 @@ import {
 } from "../../../_components/dashboard-styles"
 import { OrderProducts } from "../../../_components/order-products"
 import { OrderStatusPill } from "../../../_components/order-status-pill"
+import { PaymentStatusPill } from "../../../_components/payment-status-pill"
 import { TablePagination } from "../../../_components/table-pagination"
-import { findDemoProduct } from "../../../_lib/demo-catalog"
-import { demoOrders, orderCounts, orderTotal } from "../../../_lib/demo-orders"
+import { shortOrderId } from "../../../_lib/order-status"
+import { useDetails } from "../../../_lib/use-details"
 import { SellerAvatar } from "@/components/product/seller-avatar"
+import { Skeleton } from "@/components/ui/skeleton"
+import { getAdminOrder } from "@/lib/actions/orders"
 import { formatBdt, formatDate, formatTime } from "@/lib/format"
+import type { AdminOrder, Pagination } from "@/lib/types/orderTypes"
 import { cn } from "@/lib/utils"
 
-const COLUMNS = 6
+const COLUMNS = 7
 
 /** All orders. One order can be opened at a time to show its products, activity and payment. */
-export function OrdersTable() {
-  const [openId, setOpenId] = useState<string | null>(demoOrders[1].id)
+export function OrdersTable({
+  orders,
+  pagination,
+  hasOrders,
+}: {
+  orders: AdminOrder[]
+  pagination: Pagination
+  /** False when there is no order at all (not only filtered out). */
+  hasOrders: boolean
+}) {
+  const { opened, toggle } = useDetails(getAdminOrder)
 
   return (
     <section
@@ -30,7 +43,7 @@ export function OrdersTable() {
       className={cn(cardClass, "flex flex-col overflow-hidden")}
     >
       <div className="@container overflow-x-auto">
-        <table className="w-full min-w-[900px] border-collapse">
+        <table className="w-full min-w-[1000px] border-collapse">
           <thead className="border-b border-brand-border bg-brand-porcelain/60">
             <tr>
               <th scope="col" className={thClass}>
@@ -46,6 +59,9 @@ export function OrdersTable() {
                 Total
               </th>
               <th scope="col" className={thClass}>
+                Payment
+              </th>
+              <th scope="col" className={thClass}>
                 Status
               </th>
               <th scope="col" className={cn(thClass, "text-right")}>
@@ -54,22 +70,37 @@ export function OrdersTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-brand-border">
-            {demoOrders.map((order) => {
-              const open = order.id === openId
+            {orders.length === 0 && (
+              <tr>
+                <td
+                  colSpan={COLUMNS}
+                  className="px-4 py-12 text-center text-brand-steel"
+                >
+                  {hasOrders
+                    ? "No orders match these filters."
+                    : "No orders yet."}
+                </td>
+              </tr>
+            )}
+            {orders.map((order) => {
+              const open = order.id === opened?.id
+              const number = shortOrderId(order.id)
               return (
                 <Fragment key={order.id}>
                   <tr
-                    onClick={() => setOpenId(open ? null : order.id)}
+                    onClick={() => toggle(order.id)}
                     className={cn(
                       "cursor-pointer transition-colors",
                       open ? "bg-brand-tint/60" : "hover:bg-brand-porcelain/60"
                     )}
                   >
                     <td className={cn(tdClass, "whitespace-nowrap")}>
-                      <p className="font-bold">{order.id}</p>
+                      <p title={order.id} className="font-bold">
+                        {number}
+                      </p>
                       <p className="text-sm text-brand-steel">
-                        {formatDate(order.placedAt)},{" "}
-                        {formatTime(order.placedAt)}
+                        {formatDate(order.createdAt)},{" "}
+                        {formatTime(order.createdAt)}
                       </p>
                     </td>
                     <td className={tdClass}>
@@ -87,9 +118,11 @@ export function OrdersTable() {
                     </td>
                     <td className={cn(tdClass, "min-w-[240px]")}>
                       <OrderProducts
-                        products={order.items.map((line) =>
-                          findDemoProduct(line.productId)
-                        )}
+                        products={order.items.map((line) => ({
+                          id: line.productId,
+                          name: line.name,
+                          image: line.thumbnailUrl,
+                        }))}
                       />
                     </td>
                     <td
@@ -98,20 +131,23 @@ export function OrdersTable() {
                         "text-right font-bold whitespace-nowrap tabular-nums"
                       )}
                     >
-                      {formatBdt(orderTotal(order))}
+                      {formatBdt(order.totalPaisa)}
                     </td>
                     <td className={tdClass}>
-                      <OrderStatusPill status={order.status} />
+                      <PaymentStatusPill status={order.paymentStatus} />
+                    </td>
+                    <td className={tdClass}>
+                      <OrderStatusPill status={order.orderStatus} />
                     </td>
                     <td className={cn(tdClass, "text-right")}>
                       <button
                         type="button"
                         aria-expanded={open}
-                        aria-controls={`details-${order.id.slice(1)}`}
-                        aria-label={`${open ? "Hide" : "Show"} details of order ${order.id}`}
+                        aria-controls={`details-${order.id}`}
+                        aria-label={`${open ? "Hide" : "Show"} details of order ${number}`}
                         onClick={(event) => {
                           event.stopPropagation()
-                          setOpenId(open ? null : order.id)
+                          toggle(order.id)
                         }}
                         className="inline-flex size-10 items-center justify-center rounded-lg text-brand-midnight transition-colors outline-none hover:bg-white focus-visible:ring-2 focus-visible:ring-brand-teal"
                       >
@@ -126,13 +162,21 @@ export function OrdersTable() {
                     </td>
                   </tr>
                   {open && (
-                    <tr
-                      id={`details-${order.id.slice(1)}`}
-                      className="bg-brand-tint/30"
-                    >
+                    <tr id={`details-${order.id}`} className="bg-brand-tint/30">
                       <td colSpan={COLUMNS} className="p-0">
                         <div className="sticky left-0 w-[100cqw] p-3 sm:p-4">
-                          <OrderDetails order={order} />
+                          {!opened.result ? (
+                            <Skeleton
+                              aria-label="Loading the order"
+                              className="h-40 w-full rounded-2xl"
+                            />
+                          ) : opened.result.error !== undefined ? (
+                            <p role="alert" className="text-red-600">
+                              {opened.result.error}
+                            </p>
+                          ) : (
+                            <OrderDetails order={opened.result.order} />
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -144,15 +188,7 @@ export function OrdersTable() {
         </table>
       </div>
 
-      <TablePagination
-        pagination={{
-          page: 1,
-          limit: demoOrders.length,
-          total: orderCounts.all,
-          totalPages: Math.ceil(orderCounts.all / demoOrders.length),
-        }}
-        label="orders"
-      />
+      <TablePagination pagination={pagination} label="orders" />
     </section>
   )
 }

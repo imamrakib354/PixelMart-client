@@ -1,25 +1,33 @@
-"use client"
-
-import { useState } from "react"
-
 import { StatementDetail } from "./statement-detail"
 import { StatementsList } from "./statements-list"
-import { earningsStatements } from "../../_lib/seller-demo"
+import { cardClass } from "../../../_components/dashboard-styles"
+import type { SellerEarningsResult } from "@/lib/types/orderTypes"
+import { cn } from "@/lib/utils"
 
-/** Statements on the left, the chosen month on the right. Only the chosen month is state. */
-export function EarningsWorkspace() {
-  const [selectedKey, setSelectedKey] = useState(earningsStatements[0].key)
-  const selected =
-    earningsStatements.find((statement) => statement.key === selectedKey) ??
-    earningsStatements[0]
+/** Statements on the left, the chosen month on the right. The URL holds the chosen month. */
+export function EarningsWorkspace({
+  earnings,
+}: {
+  earnings: SellerEarningsResult
+}) {
+  const selected = earnings.statements.find(
+    (statement) => statement.month === earnings.selected
+  )
 
   return (
     <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
-      <StatementsList
-        selectedKey={selected.key}
-        onSelect={(statement) => setSelectedKey(statement.key)}
-      />
-      <StatementDetail statement={selected} />
+      <StatementsList earnings={earnings} />
+      {selected ? (
+        <StatementDetail
+          statement={selected}
+          history={earnings.history}
+          pagination={earnings.pagination}
+        />
+      ) : (
+        <p className={cn(cardClass, "px-6 py-12 text-center text-brand-steel")}>
+          No verified sales in {earnings.year}.
+        </p>
+      )}
     </div>
   )
 }

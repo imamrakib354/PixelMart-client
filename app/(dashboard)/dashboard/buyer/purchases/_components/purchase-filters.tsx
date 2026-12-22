@@ -1,36 +1,48 @@
 import { CalendarDaysIcon, CreditCardIcon, ListFilterIcon } from "lucide-react"
 
+import { FilterBar } from "../../../_components/filter-bar"
 import { SearchBox, SelectBox } from "../../../_components/filter-fields"
+import {
+  orderStatusLabels,
+  paymentStatusLabels,
+} from "../../../_lib/order-status"
+import type { ListQuery } from "@/lib/types/orderTypes"
 
-/** Search, payment, status and date range (design only: the controls do not filter yet). */
-export function PurchaseFilters() {
+const toOptions = (labels: Record<string, string>) =>
+  Object.entries(labels).map(([value, label]) => ({ value, label }))
+
+/** Search, payment, order status and date range. They read and write the URL. */
+export function PurchaseFilters({ params }: { params: ListQuery }) {
   return (
-    <div role="search" className="flex flex-wrap gap-3">
+    <FilterBar>
       <SearchBox
         label="Search orders or products"
         placeholder="Search orders or products"
+        defaultValue={params.search}
       />
       <SelectBox
+        name="payment"
+        defaultValue={params.payment}
         label="Filter by payment"
         icon={CreditCardIcon}
         options={[
           { value: "", label: "All payments" },
-          { value: "paid", label: "Paid" },
-          { value: "pending", label: "Pending" },
-          { value: "failed", label: "Failed" },
+          ...toOptions(paymentStatusLabels),
         ]}
       />
       <SelectBox
+        name="status"
+        defaultValue={params.status}
         label="Filter by order status"
         icon={ListFilterIcon}
         options={[
           { value: "", label: "All statuses" },
-          { value: "completed", label: "Completed" },
-          { value: "processing", label: "Processing" },
-          { value: "cancelled", label: "Cancelled" },
+          ...toOptions(orderStatusLabels),
         ]}
       />
       <SelectBox
+        name="date"
+        defaultValue={params.date}
         label="Filter by date"
         icon={CalendarDaysIcon}
         options={[
@@ -40,6 +52,6 @@ export function PurchaseFilters() {
           { value: "year", label: "This year" },
         ]}
       />
-    </div>
+    </FilterBar>
   )
 }

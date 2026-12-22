@@ -3,22 +3,27 @@ import { InfoIcon, ShieldCheckIcon } from "lucide-react"
 import { EarningsDonut } from "./earnings-donut"
 import { EarningsHistory } from "./earnings-history"
 import { cardClass } from "../../../_components/dashboard-styles"
-import { splitSale, type EarningsStatement } from "../../_lib/seller-demo"
+import { monthName } from "../../../_lib/list-params"
 import { formatBdt } from "@/lib/format"
+import type { Pagination, SaleRow, Statement } from "@/lib/types/orderTypes"
 import { cn } from "@/lib/utils"
 
 /** One month: the 90/10 split, the three totals, a payout note and the earnings history. */
 export function StatementDetail({
   statement,
+  history,
+  pagination,
 }: {
-  statement: EarningsStatement
+  statement: Statement
+  history: SaleRow[]
+  pagination: Pagination
 }) {
-  const { commission, net } = splitSale(statement.grossPaisa)
+  const { commissionPaisa: commission, earningsPaisa: net } = statement
 
   const lines = [
     {
       label: "Gross sales",
-      note: `${statement.orders} verified paid items`,
+      note: `${statement.items} verified paid items`,
       value: formatBdt(statement.grossPaisa),
       className: "text-brand-midnight",
       dot: "bg-brand-midnight",
@@ -49,7 +54,7 @@ export function StatementDetail({
           id="statement-heading"
           className="font-display text-2xl font-extrabold text-brand-midnight"
         >
-          {statement.month} {statement.key.slice(0, 4)}
+          {monthName(statement.month)}
         </h2>
         <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3.5 py-1.5 text-[15px] font-semibold text-emerald-700">
           <ShieldCheckIcon aria-hidden="true" className="size-5" />
@@ -105,7 +110,7 @@ export function StatementDetail({
         </p>
       </div>
 
-      <EarningsHistory statement={statement} />
+      <EarningsHistory rows={history} pagination={pagination} />
     </section>
   )
 }

@@ -9,9 +9,11 @@ const selectClass =
 export function SearchBox({
   label,
   placeholder,
+  defaultValue,
 }: {
   label: string
   placeholder: string
+  defaultValue?: string
 }) {
   return (
     <label className="relative block w-full lg:w-auto lg:flex-1 lg:basis-64">
@@ -22,6 +24,8 @@ export function SearchBox({
       />
       <input
         type="search"
+        name="search"
+        defaultValue={defaultValue}
         placeholder={placeholder}
         className="h-12 w-full rounded-xl border border-brand-border bg-white pr-4 pl-12 text-base text-brand-midnight outline-none placeholder:text-brand-steel focus-visible:border-brand-teal focus-visible:ring-3 focus-visible:ring-brand-teal/20"
       />
@@ -34,10 +38,15 @@ export function SelectBox({
   label,
   icon: Icon,
   options,
+  name,
+  defaultValue,
 }: {
   label: string
   icon: LucideIcon
   options: { value: string; label: string }[]
+  /** The URL parameter it sets, inside a FilterBar. */
+  name?: string
+  defaultValue?: string
 }) {
   return (
     <div className="relative w-full sm:w-auto">
@@ -45,7 +54,12 @@ export function SelectBox({
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-4 z-10 size-5 -translate-y-1/2 text-brand-midnight"
       />
-      <NativeSelect aria-label={label} className={selectClass}>
+      <NativeSelect
+        aria-label={label}
+        name={name}
+        defaultValue={defaultValue}
+        className={selectClass}
+      >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}

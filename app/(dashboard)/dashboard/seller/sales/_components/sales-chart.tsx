@@ -1,19 +1,47 @@
 import { cardClass } from "../../../_components/dashboard-styles"
-import { dailyGross } from "../../_lib/seller-demo"
+import { monthDates, monthName, today } from "../../../_lib/list-params"
 import { formatBdt } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
-const DAYS_IN_MONTH = 31
-const Y_MAX = 4000
-const ticks = [4000, 3000, 2000, 1000]
-const labelledDays = [1, 5, 10, 15, 20, 25, 31]
+/** A round number at or above the biggest day, so the four grid lines read well. */
+function niceMaximum(paisa: number) {
+  const taka = Math.max(paisa / 100, 1000)
+  const step = 10 ** Math.floor(Math.log10(taka / 4))
+  const factor = [1, 2, 2.5, 5, 10].find((f) => f * step * 4 >= taka) ?? 10
+  return factor * step * 4 * 100
+}
+
+const axisLabel = (paisa: number) => {
+  const taka = paisa / 100
+  return taka >= 1000 ? `৳${taka / 1000}k` : `৳${taka}`
+}
 
 /** Daily gross sales for the month as bars: hover or focus a bar to read the day's figure. */
-export function SalesChart() {
-  const total = dailyGross.reduce((sum, value) => sum + value, 0)
-  const best = Math.max(...dailyGross)
-  const bestDay = dailyGross.indexOf(best) + 1
-  const average = Math.round(total / dailyGross.length)
+export function SalesChart({
+  month,
+  daily,
+}: {
+  month: string
+  daily: { day: string; grossPaisa: number }[]
+}) {
+  const days = Number(monthDates(month).to.slice(8))
+  const shortMonth = monthName(month, false).slice(0, 3)
+  const byDay = new Map(
+    daily.map((entry) => [Number(entry.day.slice(8)), entry.grossPaisa])
+  )
+  // Days that have already happened: all of a past month, up to today for this one.
+  const now = today()
+  const thisMonth = now.slice(0, 7)
+  const passed =
+    month < thisMonth ? days : month > thisMonth ? 0 : Number(now.slice(8))
+
+  const total = daily.reduce((sum, entry) => sum + entry.grossPaisa, 0)
+  const best = Math.max(0, ...byDay.values())
+  const bestDay = [...byDay].find(([, value]) => value === best)?.[0]
+  const average = passed ? Math.round(total / passed) : 0
+  const maximum = niceMaximum(best)
+  const ticks = [1, 0.75, 0.5, 0.25].map((part) => part * maximum)
+  const labelledDays = [1, 5, 10, 15, 20, 25, days]
 
   return (
     <section
@@ -29,23 +57,27 @@ export function SalesChart() {
             Daily gross sales
           </h2>
           <p className="text-[15px] text-brand-steel">
-            December 2026, up to 21 Dec
+            {monthName(month)}
+            {month === thisMonth && `, up to ${passed} ${shortMonth}`}
+            {total === 0 && " · no sales yet"}
           </p>
         </div>
-        <dl className="flex gap-6 text-right">
-          <div>
-            <dt className="text-sm text-brand-steel">Best day</dt>
-            <dd className="font-bold text-brand-midnight">
-              {bestDay} Dec · {formatBdt(best * 100)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-brand-steel">Daily average</dt>
-            <dd className="font-bold text-brand-midnight">
-              {formatBdt(average * 100)}
-            </dd>
-          </div>
-        </dl>
+        {bestDay && (
+          <dl className="flex gap-6 text-right">
+            <div>
+              <dt className="text-sm text-brand-steel">Best day</dt>
+              <dd className="font-bold text-brand-midnight">
+                {bestDay} {shortMonth} · {formatBdt(best)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-brand-steel">Daily average</dt>
+              <dd className="font-bold text-brand-midnight">
+                {formatBdt(average)}
+              </dd>
+            </div>
+          </dl>
+        )}
       </div>
 
       <div className="relative mt-6 pl-14">
@@ -55,10 +87,10 @@ export function SalesChart() {
             <div
               key={tick}
               className="absolute inset-x-0 flex items-center gap-3"
-              style={{ bottom: `${(tick / Y_MAX) * 100}%` }}
+              style={{ bottom: `${(tick / maximum) * 100}%` }}
             >
               <span className="w-11 text-right text-xs text-brand-steel tabular-nums">
-                ৳{tick / 1000}k
+                {axisLabel(tick)}
               </span>
               <span className="h-px flex-1 border-t border-dashed border-brand-border" />
             </div>
@@ -66,44 +98,42 @@ export function SalesChart() {
         </div>
 
         <ol
-          aria-label="Gross sales for each day of December 2026"
+          aria-label={`Gross sales for each day of ${monthName(month)}`}
           className="relative flex h-48 items-end gap-1 sm:gap-1.5"
         >
-          {Array.from({ length: DAYS_IN_MONTH }, (_, index) => {
+          {Array.from({ length: days }, (_, index) => {
             const day = index + 1
-            const gross = dailyGross[index]
-            const hasSales = gross !== undefined
+            const gross = byDay.get(day) ?? 0
+            const happened = day <= passed
             return (
               <li
                 key={day}
-                tabIndex={hasSales ? 0 : undefined}
+                tabIndex={happened ? 0 : undefined}
                 aria-label={
-                  hasSales
-                    ? `${day} Dec: ${formatBdt(gross * 100)}`
-                    : `${day} Dec: no data yet`
+                  happened
+                    ? `${day} ${shortMonth}: ${formatBdt(gross)}`
+                    : `${day} ${shortMonth}: no data yet`
                 }
                 className="group relative flex h-full flex-1 items-end rounded-t-md outline-none"
               >
-                {hasSales ? (
-                  <>
-                    <span
-                      className={cn(
-                        "w-full rounded-t-md transition-colors group-hover:bg-brand-teal group-focus-visible:bg-brand-teal",
-                        day === bestDay ? "bg-brand-teal" : "bg-brand-teal/30"
-                      )}
-                      style={{ height: `${(gross / Y_MAX) * 100}%` }}
-                    />
-                    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden -translate-x-1/2 rounded-lg bg-brand-midnight px-3 py-1.5 text-center text-sm whitespace-nowrap text-white shadow-lg group-hover:block group-focus-visible:block">
-                      <span className="block text-xs text-white/70">
-                        {day} Dec
-                      </span>
-                      <span className="font-bold">
-                        {formatBdt(gross * 100)}
-                      </span>
-                    </span>
-                  </>
+                {gross > 0 ? (
+                  <span
+                    className={cn(
+                      "w-full rounded-t-md transition-colors group-hover:bg-brand-teal group-focus-visible:bg-brand-teal",
+                      day === bestDay ? "bg-brand-teal" : "bg-brand-teal/30"
+                    )}
+                    style={{ height: `${(gross / maximum) * 100}%` }}
+                  />
                 ) : (
                   <span className="h-1 w-full rounded-full bg-brand-border/70" />
+                )}
+                {happened && (
+                  <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden -translate-x-1/2 rounded-lg bg-brand-midnight px-3 py-1.5 text-center text-sm whitespace-nowrap text-white shadow-lg group-hover:block group-focus-visible:block">
+                    <span className="block text-xs text-white/70">
+                      {day} {shortMonth}
+                    </span>
+                    <span className="font-bold">{formatBdt(gross)}</span>
+                  </span>
                 )}
               </li>
             )
@@ -114,7 +144,7 @@ export function SalesChart() {
           aria-hidden="true"
           className="mt-2 flex gap-1 text-xs text-brand-steel sm:gap-1.5"
         >
-          {Array.from({ length: DAYS_IN_MONTH }, (_, index) => (
+          {Array.from({ length: days }, (_, index) => (
             <span key={index} className="relative flex-1">
               {labelledDays.includes(index + 1) && (
                 <span className="absolute left-1/2 -translate-x-1/2">

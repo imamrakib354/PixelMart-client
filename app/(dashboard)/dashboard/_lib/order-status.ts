@@ -1,17 +1,36 @@
-/** Order status shown to buyers and admins. "processing" means the payment is not verified yet. */
-export type OrderStatus = "completed" | "processing" | "cancelled"
+// Labels for the statuses the API sends.
+import type {
+  Gateway,
+  OrderStatus,
+  PaymentStatus,
+} from "@/lib/types/orderTypes"
 
-/** Payment status of an order, from the SSLCommerz validation. */
-export type PaymentStatus = "paid" | "pending" | "failed"
+export type { OrderStatus, PaymentStatus }
 
+/** "pending" means the payment is not verified yet. */
 export const orderStatusLabels: Record<OrderStatus, string> = {
+  pending: "Processing",
   completed: "Completed",
-  processing: "Processing",
+  failed: "Failed",
   cancelled: "Cancelled",
+  review: "Needs review",
 }
 
 export const paymentStatusLabels: Record<PaymentStatus, string> = {
-  paid: "Paid",
   pending: "Pending",
+  paid: "Paid",
   failed: "Failed",
+  cancelled: "Cancelled",
+  expired: "Expired",
+  review: "In review",
+}
+
+export const gatewayLabels: Record<Gateway, string> = {
+  stripe: "Stripe",
+  sslcommerz: "SSLCommerz",
+}
+
+/** A short order number for tables. Searching it finds the order. */
+export function shortOrderId(id: string) {
+  return `#${id.slice(-8).toUpperCase()}`
 }

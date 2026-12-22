@@ -1,4 +1,8 @@
-import { buyerOrders, DEMO_BUYER } from "./demo-orders"
+/** The buyer the review pages pretend to be signed in as. */
+const DEMO_BUYER = { name: "Aisha Khan" }
+
+/** Demo products that buyer has bought. */
+const boughtProductIds = ["p-002", "p-004", "p-001", "p-005", "p-006"]
 
 // Demo reviews for the buyer My Reviews page and the admin Review Management page. DESIGN ONLY.
 
@@ -84,12 +88,6 @@ export const buyerReviews = demoReviews.filter(
  * Products the buyer paid for and has not reviewed yet. A removed review still counts as a review,
  * because a buyer can review a product only once.
  */
-export const reviewableProductIds = [
-  ...new Set(
-    buyerOrders
-      .filter((order) => order.status === "completed")
-      .flatMap((order) => order.items.map((line) => line.productId))
-  ),
-].filter(
+export const reviewableProductIds = boughtProductIds.filter(
   (productId) => !buyerReviews.some((review) => review.productId === productId)
 )

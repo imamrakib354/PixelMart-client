@@ -1,22 +1,7 @@
-import {
-  effectivePrice,
-  findDemoProduct,
-  type DemoProduct,
-} from "../../_lib/demo-catalog"
+import { findDemoProduct, type DemoProduct } from "../../_lib/demo-catalog"
 
-// Demo data for the seller pages (My Products, Sales, Earnings, Reviews). DESIGN ONLY: it will be
-// replaced by the seller's real products, paid orders and reviews. Money is integer paisa.
-
-const bdt = (taka: number) => taka * 100
-
-/** Platform commission rate: 10% of every verified paid sale; the seller keeps 90%. */
-export const COMMISSION_RATE = 0.1
-
-/** Commission and net earnings for one sale, in paisa. */
-export function splitSale(grossPaisa: number) {
-  const commission = Math.round(grossPaisa * COMMISSION_RATE)
-  return { commission, net: grossPaisa - commission }
-}
+// Demo data for the seller pages that are still designs (My Products and Reviews). It will be
+// replaced by the seller's real products and reviews. Money is integer paisa.
 
 // ---- Products ----
 
@@ -101,99 +86,6 @@ export function findProduct(id: string) {
   const product = sellerProducts.find((item) => item.id === id)
   if (!product) throw new Error(`Unknown demo product ${id}`)
   return product
-}
-
-// ---- Sales ----
-
-export type SellerSale = {
-  orderId: string
-  productId: string
-  /** ISO date and time. */
-  purchasedAt: string
-  quantity: number
-  grossPaisa: number
-}
-
-const sale = (
-  orderId: string,
-  productId: string,
-  day: number,
-  time: string
-): SellerSale => ({
-  orderId,
-  productId,
-  purchasedAt: `2026-12-${day}T${time}+06:00`,
-  quantity: 1,
-  grossPaisa: effectivePrice(findProduct(productId)),
-})
-
-/** The latest verified paid order items (page 1). */
-export const sellerSales: SellerSale[] = [
-  sale("#PM-1084", "p-002", 21, "14:20:00"),
-  sale("#PM-1083", "p-003", 21, "11:05:00"),
-  sale("#PM-1082", "p-006", 20, "19:48:00"),
-  sale("#PM-1081", "p-002", 20, "10:12:00"),
-  sale("#PM-1080", "p-005", 19, "16:30:00"),
-  sale("#PM-1079", "p-003", 19, "09:41:00"),
-  sale("#PM-1078", "p-006", 18, "21:15:00"),
-]
-
-/** December 2026 totals for the whole month (the table shows the latest items). */
-export const salesSummary = {
-  itemsSold: 36,
-  grossPaisa: bdt(48000),
-  ...splitSale(bdt(48000)),
-}
-
-/** Gross sales per day of December 2026, in taka (sums to ৳48,000). */
-export const dailyGross = [
-  1490, 2280, 1790, 3280, 1990, 2480, 890, 1290, 3480, 2490, 1990, 2280, 1490,
-  3180, 2780, 1790, 2490, 3200, 2280, 2780, 2280,
-]
-
-/** Best sellers this month; "Other products" is the rest. */
-export const topProducts = [
-  { productId: "p-002", items: 11, grossPaisa: bdt(16390) },
-  { productId: "p-003", items: 8, grossPaisa: bdt(15920) },
-  { productId: "p-006", items: 6, grossPaisa: bdt(7740) },
-]
-export const otherProducts = { items: 11, grossPaisa: bdt(7950) }
-
-// ---- Earnings ----
-
-export type EarningsStatement = {
-  key: string
-  month: string
-  /** Verified paid order items in the month. */
-  orders: number
-  grossPaisa: number
-}
-
-/** Monthly statements for 2026, newest first. Net = 90% of gross. */
-export const earningsStatements: EarningsStatement[] = [
-  { key: "2026-12", month: "December", orders: 36, grossPaisa: bdt(48000) },
-  { key: "2026-11", month: "November", orders: 33, grossPaisa: bdt(43400) },
-  { key: "2026-10", month: "October", orders: 30, grossPaisa: bdt(39500) },
-  { key: "2026-09", month: "September", orders: 28, grossPaisa: bdt(37200) },
-  { key: "2026-08", month: "August", orders: 25, grossPaisa: bdt(32100) },
-  { key: "2026-07", month: "July", orders: 20, grossPaisa: bdt(27000) },
-]
-
-/** One earnings history row of a statement. */
-export type EarningRow = {
-  productId: string
-  /** ISO date and time. */
-  paidAt: string
-  grossPaisa: number
-}
-
-/** The first page of history rows for a statement (same products and days in every month). */
-export function statementRows(monthKey: string): EarningRow[] {
-  return sellerSales.slice(0, 5).map((item) => ({
-    productId: item.productId,
-    paidAt: item.purchasedAt.replace("2026-12", monthKey),
-    grossPaisa: item.grossPaisa,
-  }))
 }
 
 // ---- Reviews ----

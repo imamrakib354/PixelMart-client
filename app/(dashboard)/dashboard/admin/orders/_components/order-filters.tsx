@@ -1,26 +1,35 @@
 import { ArrowDownUpIcon, CalendarDaysIcon, ListFilterIcon } from "lucide-react"
 
+import { FilterBar } from "../../../_components/filter-bar"
 import { SearchBox, SelectBox } from "../../../_components/filter-fields"
+import { orderStatusLabels } from "../../../_lib/order-status"
+import type { ListQuery } from "@/lib/types/orderTypes"
 
-/** Search by order ID or buyer email, status, date range and sort (design only: nothing filters yet). */
-export function OrderFilters() {
+/** Search by order ID or buyer email, status, date range and sort. They read and write the URL. */
+export function OrderFilters({ params }: { params: ListQuery }) {
   return (
-    <div role="search" className="flex flex-wrap gap-3">
+    <FilterBar>
       <SearchBox
         label="Search by order ID or buyer email"
         placeholder="Search by order ID or buyer email"
+        defaultValue={params.search}
       />
       <SelectBox
+        name="status"
+        defaultValue={params.status}
         label="Filter by status"
         icon={ListFilterIcon}
         options={[
           { value: "", label: "All statuses" },
-          { value: "completed", label: "Completed" },
-          { value: "processing", label: "Processing" },
-          { value: "cancelled", label: "Cancelled" },
+          ...Object.entries(orderStatusLabels).map(([value, label]) => ({
+            value,
+            label,
+          })),
         ]}
       />
       <SelectBox
+        name="date"
+        defaultValue={params.date}
         label="Filter by date"
         icon={CalendarDaysIcon}
         options={[
@@ -31,6 +40,8 @@ export function OrderFilters() {
         ]}
       />
       <SelectBox
+        name="sort"
+        defaultValue={params.sort}
         label="Sort orders"
         icon={ArrowDownUpIcon}
         options={[
@@ -39,6 +50,6 @@ export function OrderFilters() {
           { value: "total", label: "Highest total" },
         ]}
       />
-    </div>
+    </FilterBar>
   )
 }

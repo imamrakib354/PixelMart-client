@@ -1,6 +1,6 @@
 import { CheckIcon, ClockIcon, XIcon } from "lucide-react"
 
-import { orderActivity, type DemoOrder } from "../../../_lib/demo-orders"
+import type { ActivityStep } from "../../../_lib/order-activity"
 import { formatDate, formatTime } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
@@ -13,9 +13,7 @@ const dotClass = {
 } as const
 
 /** What happened to an order, from the moment it was placed until it was completed or cancelled. */
-export function OrderActivity({ order }: { order: DemoOrder }) {
-  const steps = orderActivity(order)
-
+export function OrderActivity({ steps }: { steps: ActivityStep[] }) {
   return (
     <ol aria-label="Order activity" className="space-y-0">
       {steps.map((step, index) => {
@@ -63,7 +61,7 @@ export function OrderActivity({ order }: { order: DemoOrder }) {
                 {step.at
                   ? `${formatDate(step.at)}, ${formatTime(step.at)}`
                   : step.state === "waiting"
-                    ? "Waiting for SSLCommerz"
+                    ? "Waiting for the gateway"
                     : "After payment is verified"}
                 {step.note && ` · ${step.note}`}
               </p>
