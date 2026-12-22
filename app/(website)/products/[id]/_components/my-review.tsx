@@ -6,7 +6,7 @@ import { toast } from "react-toastify"
 
 import { ReviewForm } from "./review-form"
 import { Stars } from "@/components/product/stars"
-import type { ProductReview } from "../_lib/product-details"
+import type { ProductReview } from "@/lib/types/productTypes"
 import {
   AlertDialog,
   AlertDialogAction,

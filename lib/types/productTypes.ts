@@ -72,3 +72,37 @@ export type PublicProductsQuery = {
   sort: string
   page: string
 }
+
+/** One customer review (reviews are not saved in the database yet). */
+export type ProductReview = {
+  id: string
+  name: string
+  image: string | null
+  rating: number
+  comment: string
+  createdAt: string
+}
+
+/** One approved product on the Product Details page (GET /products/:id). */
+export type ProductDetails = {
+  id: string
+  name: string
+  category: { name: string; slug: string }
+  shortDescription: string
+  fullDescription: string
+  thumbnailUrl: string
+  previewImages: string[]
+  pricePaisa: number
+  discountPricePaisa: number | null
+  seller: { id: string; name: string; image: string | null; products: number }
+  averageRating: number
+  totalReviews: number
+  /** Number of reviews for 5, 4, 3, 2 and 1 stars. */
+  ratingBreakdown: [number, number, number, number, number]
+  reviews: ProductReview[]
+  fileType: ProductFileType
+  fileSize: number
+  tags: string[]
+  createdAt: string
+  updatedAt: string
+}

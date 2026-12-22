@@ -9,9 +9,10 @@ import {
 
 import { PurchaseActions } from "./purchase-actions"
 import { Stars } from "@/components/product/stars"
-import type { ProductDetails, ViewerState } from "../_lib/product-details"
+import type { ViewerState } from "../_lib/product-details"
 import { SellerAvatar } from "@/components/product/seller-avatar"
 import { formatBdt, formatCount } from "@/lib/format"
+import type { ProductDetails } from "@/lib/types/productTypes"
 
 const perks = [
   { icon: ZapIcon, text: "Instant download after payment" },
@@ -23,9 +24,11 @@ const perks = [
 export function PurchasePanel({
   product,
   state,
+  purchasedAt,
 }: {
   product: ProductDetails
   state: ViewerState
+  purchasedAt: string | null
 }) {
   const price = product.discountPricePaisa ?? product.pricePaisa
   const saving = product.pricePaisa - price
@@ -85,15 +88,16 @@ export function PurchasePanel({
             />
           </p>
           <p className="text-sm text-brand-steel">
-            {product.seller.products} products
+            {product.seller.products}{" "}
+            {product.seller.products === 1 ? "product" : "products"}
           </p>
         </div>
-        {/* Public seller profile is planned at /sellers/<slug>. */}
+        {/* There is no public seller page yet: Explore can search by seller name. */}
         <Link
-          href={`/sellers/${product.seller.slug}`}
+          href={`/products?search=${encodeURIComponent(product.seller.name)}`}
           className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-semibold text-brand-teal outline-none hover:bg-white hover:text-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal"
         >
-          View profile
+          View products
           <ArrowUpRightIcon aria-hidden="true" className="size-4" />
         </Link>
       </div>
@@ -122,7 +126,7 @@ export function PurchasePanel({
         <PurchaseActions
           state={state}
           productId={product.id}
-          purchasedAt="2026-12-18T10:00:00.000Z"
+          purchasedAt={purchasedAt}
         />
       </div>
 

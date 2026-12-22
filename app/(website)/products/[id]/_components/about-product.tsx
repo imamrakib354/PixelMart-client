@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import type { ProductDetails } from "../_lib/product-details"
+import type { ProductDetails } from "@/lib/types/productTypes"
 
 /** Full description paragraphs and tag links. */
 export function AboutProduct({ product }: { product: ProductDetails }) {
@@ -16,9 +16,8 @@ export function AboutProduct({ product }: { product: ProductDetails }) {
         About this product
       </h2>
       <div className="mt-3 max-w-3xl space-y-3 text-[16px] leading-relaxed text-brand-midnight/85">
-        {product.fullDescription.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        {/* Keeps the line breaks the seller typed. */}
+        <p className="whitespace-pre-line">{product.fullDescription}</p>
       </div>
       {product.tags.length > 0 && (
         <>

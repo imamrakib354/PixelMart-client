@@ -6,8 +6,9 @@ import {
   MonitorIcon,
 } from "lucide-react"
 
-import { opensWith, type ProductDetails } from "../_lib/product-details"
+import { opensWith } from "../_lib/product-details"
 import { formatDate, formatFileSize } from "@/lib/format"
+import type { ProductDetails } from "@/lib/types/productTypes"
 
 /** File type, size, the program that opens it, and the published / updated dates. */
 export function FileDetails({ product }: { product: ProductDetails }) {

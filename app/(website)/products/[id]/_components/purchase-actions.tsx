@@ -23,7 +23,7 @@ const secondaryClass =
 const noteClass =
   "flex items-center justify-center gap-2 text-sm text-brand-steel"
 
-// Cart, checkout, downloads and reviews are designed but not connected yet.
+// The cart and downloads are designed but not connected yet.
 const comingSoon = (what: string) => () =>
   toast.info(`${what} will be available soon.`)
 
@@ -35,26 +35,31 @@ export function PurchaseActions({
 }: {
   state: ViewerState
   productId: string
-  /** ISO date of the buyer's order (purchased and reviewed states). */
-  purchasedAt: string
+  /** ISO date of the buyer's paid order, or null when they have not bought it. */
+  purchasedAt: string | null
 }) {
-  // Guests sign in first and come straight back to this product.
-  const loginHref = `/login?redirect=${encodeURIComponent(`/products/${productId}`)}`
+  const checkoutHref = `/checkout?ids=${productId}`
+  // Guests sign in first: Buy now continues to checkout, the cart comes back to this product.
+  const loginThen = (path: string) =>
+    `/login?redirect=${encodeURIComponent(path)}`
 
   if (state === "guest") {
     return (
       <div className="space-y-3">
-        <Link href={loginHref} className={primaryClass}>
+        <Link href={loginThen(checkoutHref)} className={primaryClass}>
           Buy now
           <ArrowRightIcon aria-hidden="true" className="size-5" />
         </Link>
-        <Link href={loginHref} className={secondaryClass}>
+        <Link
+          href={loginThen(`/products/${productId}`)}
+          className={secondaryClass}
+        >
           <ShoppingCartIcon aria-hidden="true" className="size-5" />
           Add to cart
         </Link>
         <p className={noteClass}>
           <LockIcon aria-hidden="true" className="size-4" />
-          Sign in to purchase. You will come right back here.
+          Sign in to purchase. You will continue where you left off.
         </p>
       </div>
     )
@@ -63,14 +68,10 @@ export function PurchaseActions({
   if (state === "buyer") {
     return (
       <div className="space-y-3">
-        <button
-          type="button"
-          onClick={comingSoon("Checkout")}
-          className={primaryClass}
-        >
+        <Link href={checkoutHref} className={primaryClass}>
           Buy now
           <ArrowRightIcon aria-hidden="true" className="size-5" />
-        </button>
+        </Link>
         <button
           type="button"
           onClick={comingSoon("The cart")}
@@ -95,9 +96,11 @@ export function PurchaseActions({
             <p className="font-display text-lg leading-tight font-bold text-brand-midnight">
               You own this product
             </p>
-            <p className="text-sm text-brand-steel">
-              Purchased on {formatDate(purchasedAt)}
-            </p>
+            {purchasedAt && (
+              <p className="text-sm text-brand-steel">
+                Purchased on {formatDate(purchasedAt)}
+              </p>
+            )}
           </div>
         </div>
         <button

@@ -6,8 +6,9 @@ import { MyReview } from "./my-review"
 import { ReviewCard } from "./review-card"
 import { ReviewForm } from "./review-form"
 import { Stars } from "@/components/product/stars"
-import type { ProductDetails, ViewerState } from "../_lib/product-details"
+import type { ViewerState } from "../_lib/product-details"
 import { formatCount } from "@/lib/format"
+import type { ProductDetails } from "@/lib/types/productTypes"
 
 /** Rating summary with the 5→1 breakdown, the viewer's review box, and the review list. */
 export function ReviewsSection({

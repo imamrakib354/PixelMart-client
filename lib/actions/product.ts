@@ -7,6 +7,7 @@ import { apiFetch, publicFetch } from "@/lib/helpers/api-fetch"
 import type {
   ActionResult,
   Category,
+  ProductDetails,
   ProductPayload,
   ProductUploadUrl,
   PublicProductsQuery,
@@ -52,6 +53,18 @@ export async function getPublicProducts(
   } catch {
     return { error: NETWORK_ERROR }
   }
+}
+
+/** Loads one approved product (GET /products/:id, no login). Null when it does not exist. */
+export async function getProductDetails(
+  id: string
+): Promise<ProductDetails | null> {
+  const response = await publicFetch(`/products/${encodeURIComponent(id)}`)
+  if (response.status === 404) return null
+  if (!response.ok) throw new Error("Could not load the product.")
+  const { product } = await response.json()
+  // Reviews are not saved in the database yet, so the list is always empty for now.
+  return { ...product, reviews: [], ratingBreakdown: [0, 0, 0, 0, 0] }
 }
 
 /** Asks the API for a one-time product file upload token (POST /products/upload-url). */

@@ -1,6 +1,6 @@
 import { Stars } from "@/components/product/stars"
 import { VerifiedBadge } from "./verified-badge"
-import type { ProductReview } from "../_lib/product-details"
+import type { ProductReview } from "@/lib/types/productTypes"
 import { SellerAvatar } from "@/components/product/seller-avatar"
 import { formatDate } from "@/lib/format"
 
