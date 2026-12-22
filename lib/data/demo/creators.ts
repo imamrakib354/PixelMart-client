@@ -11,7 +11,6 @@ export const demoCreators: FeaturedSellerData[] = [
     image: "/demo/avatars/studio-nexus.svg",
     publicProductCount: 12,
     unitsSold: 1480,
-    ratingAverage: 4.8,
     coverImage: "/demo/covers/teal-waves.svg",
   },
   {
@@ -22,7 +21,6 @@ export const demoCreators: FeaturedSellerData[] = [
     image: "/demo/avatars/mina-rahman.svg",
     publicProductCount: 9,
     unitsSold: 960,
-    ratingAverage: 4.8,
     coverImage: "/demo/covers/mint-leaves.svg",
   },
   {
@@ -33,7 +31,6 @@ export const demoCreators: FeaturedSellerData[] = [
     image: "/demo/avatars/codecraft.svg",
     publicProductCount: 15,
     unitsSold: 2105,
-    ratingAverage: 4.9,
     coverImage: "/demo/covers/teal-geometry.svg",
   },
   {
@@ -44,7 +41,6 @@ export const demoCreators: FeaturedSellerData[] = [
     image: "/demo/avatars/designnotes.svg",
     publicProductCount: 8,
     unitsSold: 540,
-    ratingAverage: 4.7,
     coverImage: "/demo/covers/lavender-waves.svg",
   },
 ]

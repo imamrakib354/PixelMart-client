@@ -19,7 +19,7 @@ export async function TrendingProductsSection() {
           id="trending-products-heading"
           title="Trending Products"
           subtitle="Popular digital products that creators are loving right now."
-          action={{ label: "View all", href: "/products?sort=best_selling" }}
+          action={{ label: "View all", href: "/products?sort=best-selling" }}
         />
         <ol className="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-5">
           {products.map((product, index) => (

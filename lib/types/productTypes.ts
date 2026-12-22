@@ -1,4 +1,5 @@
 // Types for the seller Add Product flow and the public Explore page (lib/actions/product.ts).
+import type { Pagination, ProductStatus } from "@/lib/types/adminTypes"
 
 /** Product file formats a seller can upload. */
 export type ProductFileType = "zip" | "pdf" | "fig" | "psd" | "pptx"
@@ -47,6 +48,7 @@ export type PublicProduct = {
   /** Set only when the product has a real discount. */
   discountPricePaisa: number | null
   fileType: ProductFileType
+  totalSales: number
   averageRating: number
   totalReviews: number
   createdAt: string
@@ -61,6 +63,33 @@ export type PublicProductsResult = {
   totalPages: number
 }
 
+/** One of the signed-in seller's own products (GET /products/mine). */
+export type SellerProduct = {
+  id: string
+  name: string
+  categoryName: string
+  thumbnailUrl: string
+  pricePaisa: number
+  discountPricePaisa: number | null
+  fileType: ProductFileType
+  status: ProductStatus
+  /** The admin's reason, kept only for rejected products. */
+  rejectionReason: string | null
+  totalSales: number
+  averageRating: number
+  totalReviews: number
+  createdAt: string
+}
+
+export type SellerProductsResult = {
+  products: SellerProduct[]
+  /** The newest rejected products (up to 5), whatever the filters. */
+  rejected: SellerProduct[]
+  /** All of the seller's products per status, whatever the filters. */
+  counts: Record<ProductStatus | "all", number>
+  pagination: Pagination
+}
+
 /** Explore query as read from the URL (empty string = not set). Prices are in BDT. */
 export type PublicProductsQuery = {
   search: string
@@ -71,16 +100,6 @@ export type PublicProductsQuery = {
   fileType: string
   sort: string
   page: string
-}
-
-/** One customer review (reviews are not saved in the database yet). */
-export type ProductReview = {
-  id: string
-  name: string
-  image: string | null
-  rating: number
-  comment: string
-  createdAt: string
 }
 
 /** One approved product on the Product Details page (GET /products/:id). */
@@ -97,9 +116,6 @@ export type ProductDetails = {
   seller: { id: string; name: string; image: string | null; products: number }
   averageRating: number
   totalReviews: number
-  /** Number of reviews for 5, 4, 3, 2 and 1 stars. */
-  ratingBreakdown: [number, number, number, number, number]
-  reviews: ProductReview[]
   fileType: ProductFileType
   fileSize: number
   tags: string[]

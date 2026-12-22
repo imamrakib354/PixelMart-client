@@ -7,14 +7,14 @@ import { ProductThumbnail } from "@/components/product/product-thumbnail"
 import { RatingSummary } from "@/components/product/rating-summary"
 import { SellerAvatar } from "@/components/product/seller-avatar"
 import { formatCount } from "@/lib/format"
-import type { TrendingProductData } from "@/lib/types/product"
+import type { PublicProduct } from "@/lib/types/productTypes"
 
 /** Horizontal card for the Trending list: ranked thumbnail, seller, rating, sales and price. */
 export function CompactProductCard({
   product,
   rank,
 }: {
-  product: TrendingProductData
+  product: PublicProduct
   rank: number
 }) {
   const titleId = `trending-${product.id}-title`
@@ -27,7 +27,7 @@ export function CompactProductCard({
     >
       <div className="relative aspect-[3/2] w-[40%] max-w-[210px] min-w-[112px] shrink-0 self-center">
         <ProductThumbnail
-          image={product.thumbnail}
+          image={{ url: product.thumbnailUrl }}
           alt={`${product.name} preview`}
           sizes="(min-width: 1024px) 20vw, 40vw"
           className="absolute inset-0 rounded-lg"
@@ -53,28 +53,31 @@ export function CompactProductCard({
         <div className="flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-2">
             <SellerAvatar
-              name={product.seller.storeName}
+              name={product.seller.name}
               image={product.seller.image}
               size={24}
             />
             <span className="truncate text-sm text-brand-midnight">
-              {product.seller.storeName}
+              {product.seller.name}
             </span>
           </span>
           <RatingSummary
-            average={product.ratingAverage}
-            count={product.ratingCount}
+            average={product.averageRating}
+            count={product.totalReviews}
           />
         </div>
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
           <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-tint px-2.5 py-1 text-sm font-semibold text-brand-teal-hover tabular-nums">
             <ShoppingCartIcon aria-hidden="true" className="size-4" />
-            {formatCount(product.totalSales)} sales
+            {formatCount(product.totalSales)}{" "}
+            {product.totalSales === 1 ? "sale" : "sales"}
           </span>
           <PriceTag
             pricePaisa={product.pricePaisa}
-            effectivePricePaisa={product.effectivePricePaisa}
+            effectivePricePaisa={
+              product.discountPricePaisa ?? product.pricePaisa
+            }
             className="justify-end"
           />
         </div>

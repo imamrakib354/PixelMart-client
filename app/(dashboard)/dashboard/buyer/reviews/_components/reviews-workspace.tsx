@@ -1,68 +1,131 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
 import { toast } from "react-toastify"
 
 import { MyReviewsList } from "./my-reviews-list"
 import { ReviewComposer } from "./review-composer"
 import { WaitingProducts } from "./waiting-products"
 import { ConfirmDialog } from "../../../_components/confirm-dialog"
-import {
-  reviewableProductIds,
-  type DemoReview,
-} from "../../../_lib/demo-reviews"
+import { createReview, deleteReview, updateReview } from "@/lib/actions/reviews"
+import type { ListQuery } from "@/lib/types/orderTypes"
+import type {
+  BuyerReview,
+  BuyerReviewsResult,
+  EligibleProductsResult,
+} from "@/lib/types/reviewTypes"
+import { cn } from "@/lib/utils"
 
-/** The review list and the form side by side. The list's Edit button turns the form into an editor. */
-export function ReviewsWorkspace() {
-  const [editing, setEditing] = useState<DemoReview | null>(null)
-  const [productId, setProductId] = useState<string | null>(
-    reviewableProductIds[0] ?? null
+/**
+ * The buyer's paid products and reviews. Writing or editing opens the form beside the list; after
+ * a change the page loads again.
+ */
+export function ReviewsWorkspace({
+  waiting,
+  reviews,
+  params,
+}: {
+  waiting: EligibleProductsResult
+  reviews: BuyerReviewsResult
+  params: ListQuery
+}) {
+  const router = useRouter()
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [deleting, setDeleting] = useState<BuyerReview | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [refreshing, startRefresh] = useTransition()
+  const busy = saving || refreshing
+
+  // The form closes by itself when its product is not on the page any more.
+  const openReview = reviews.reviews.find(
+    (review) => review.product.id === openId && !review.removed
   )
-  const [deleting, setDeleting] = useState<DemoReview | null>(null)
+  const openProduct =
+    openReview?.product ??
+    waiting.products.find((product) => product.id === openId)
 
-  function showForm() {
-    document
-      .getElementById("write-review")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" })
+  function open(productId: string) {
+    setOpenId(productId)
+    // On a narrow screen the form sits above the list: bring it into view once it exists.
+    requestAnimationFrame(() =>
+      document
+        .getElementById("write-review")
+        ?.scrollIntoView({ behavior: "smooth", block: "nearest" })
+    )
   }
 
-  function handleWaitingSelect(id: string) {
-    setEditing(null)
-    setProductId(id)
-    showForm()
+  async function handleSave(rating: number, comment: string) {
+    if (!openProduct) return
+    setSaving(true)
+    const result = openReview
+      ? await updateReview(openReview.id, rating, comment)
+      : await createReview(openProduct.id, rating, comment)
+    setSaving(false)
+    if (result.error !== undefined) {
+      toast.error(result.error)
+      return
+    }
+    toast.success(
+      openReview ? "Your review was updated." : "Thanks for your review!"
+    )
+    startRefresh(() => {
+      setOpenId(null)
+      router.refresh()
+    })
   }
 
-  function handleEdit(review: DemoReview) {
-    setEditing(review)
-    showForm()
-  }
-
-  function handleConfirmDelete() {
+  async function handleDelete() {
+    if (!deleting) return
+    setSaving(true)
+    const result = await deleteReview(deleting.id)
+    setSaving(false)
     setDeleting(null)
-    toast.info("Deleting reviews will be available soon.")
+    if (result.error !== undefined) {
+      toast.error(result.error)
+      return
+    }
+    toast.success("Your review was deleted.")
+    startRefresh(() => {
+      setOpenId(null)
+      router.refresh()
+    })
   }
 
   return (
     <>
       <WaitingProducts
-        productIds={reviewableProductIds}
-        selectedId={editing ? null : productId}
-        onSelect={handleWaitingSelect}
+        products={waiting.products}
+        total={waiting.pagination.total}
+        selectedId={openId}
+        onSelect={open}
       />
 
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div
+        className={cn(
+          "grid grid-cols-1 items-start gap-5",
+          openProduct && "xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+        )}
+      >
         <MyReviewsList
-          editingId={editing?.id ?? null}
-          onEdit={handleEdit}
+          waiting={waiting}
+          reviews={reviews}
+          params={params}
+          openId={openId}
+          busy={busy}
+          onWrite={open}
           onDelete={setDeleting}
         />
-        <ReviewComposer
-          key={editing ? editing.id : `new-${productId}`}
-          reviewableIds={reviewableProductIds}
-          initialProductId={productId}
-          review={editing ?? undefined}
-          onCancel={() => setEditing(null)}
-        />
+        {openProduct && (
+          <ReviewComposer
+            key={openProduct.id}
+            product={openProduct}
+            review={openReview}
+            busy={busy}
+            onSave={handleSave}
+            onClose={() => setOpenId(null)}
+          />
+        )}
       </div>
 
       <ConfirmDialog
@@ -71,9 +134,9 @@ export function ReviewsWorkspace() {
         description="Your review will be removed from the product page. You can write a new one afterwards."
         confirmLabel="Delete review"
         danger
-        busy={false}
+        busy={saving}
         onCancel={() => setDeleting(null)}
-        onConfirm={handleConfirmDelete}
+        onConfirm={handleDelete}
       />
     </>
   )

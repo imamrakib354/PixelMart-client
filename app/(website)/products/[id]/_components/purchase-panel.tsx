@@ -32,7 +32,8 @@ export function PurchasePanel({
 }) {
   const price = product.discountPricePaisa ?? product.pricePaisa
   const saving = product.pricePaisa - price
-  const owned = state === "purchased" || state === "reviewed"
+  const owned =
+    state === "purchased" || state === "reviewed" || state === "removed"
 
   return (
     <section
@@ -62,7 +63,8 @@ export function PurchasePanel({
             {product.averageRating.toFixed(1)}
           </span>
           <span className="text-brand-steel underline underline-offset-4 hover:text-brand-midnight">
-            {formatCount(product.totalReviews)} reviews
+            {formatCount(product.totalReviews)}{" "}
+            {product.totalReviews === 1 ? "review" : "reviews"}
           </span>
         </a>
       ) : (
@@ -126,6 +128,8 @@ export function PurchasePanel({
         <PurchaseActions
           state={state}
           productId={product.id}
+          name={product.name}
+          fileType={product.fileType}
           purchasedAt={purchasedAt}
         />
       </div>

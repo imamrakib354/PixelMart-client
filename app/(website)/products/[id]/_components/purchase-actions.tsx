@@ -4,7 +4,6 @@ import Link from "next/link"
 import {
   ArrowRightIcon,
   CircleCheckIcon,
-  DownloadIcon,
   InfoIcon,
   LockIcon,
   PencilLineIcon,
@@ -14,6 +13,7 @@ import {
 import { toast } from "react-toastify"
 
 import type { ViewerState } from "../_lib/product-details"
+import { DownloadButton } from "@/components/product/download-button"
 import { formatDate } from "@/lib/format"
 
 const primaryClass =
@@ -23,18 +23,18 @@ const secondaryClass =
 const noteClass =
   "flex items-center justify-center gap-2 text-sm text-brand-steel"
 
-// The cart and downloads are designed but not connected yet.
-const comingSoon = (what: string) => () =>
-  toast.info(`${what} will be available soon.`)
-
 /** Buy/cart buttons, or the owner, seller and staff versions, depending on who is viewing. */
 export function PurchaseActions({
   state,
   productId,
+  name,
+  fileType,
   purchasedAt,
 }: {
   state: ViewerState
   productId: string
+  name: string
+  fileType: string
   /** ISO date of the buyer's paid order, or null when they have not bought it. */
   purchasedAt: string | null
 }) {
@@ -74,7 +74,8 @@ export function PurchaseActions({
         </Link>
         <button
           type="button"
-          onClick={comingSoon("The cart")}
+          // The cart is designed but not connected yet.
+          onClick={() => toast.info("The cart will be available soon.")}
           className={secondaryClass}
         >
           <ShoppingCartIcon aria-hidden="true" className="size-5" />
@@ -84,7 +85,7 @@ export function PurchaseActions({
     )
   }
 
-  if (state === "purchased" || state === "reviewed") {
+  if (state === "purchased" || state === "reviewed" || state === "removed") {
     return (
       <div className="space-y-3">
         <div className="flex items-center gap-3 rounded-xl bg-brand-tint px-4 py-3.5">
@@ -103,21 +104,19 @@ export function PurchaseActions({
             )}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={comingSoon("Downloads")}
+        <DownloadButton
+          productId={productId}
+          name={name}
+          fileType={fileType}
+          label="Download file"
           className={primaryClass}
-        >
-          <DownloadIcon aria-hidden="true" className="size-5" />
-          Download file
-        </button>
-        <Link
-          href={state === "purchased" ? "#write-review" : "#my-review"}
-          className={secondaryClass}
-        >
-          <PencilLineIcon aria-hidden="true" className="size-5" />
-          {state === "purchased" ? "Write a review" : "Edit your review"}
-        </Link>
+        />
+        {state !== "removed" && (
+          <Link href="#write-review" className={secondaryClass}>
+            <PencilLineIcon aria-hidden="true" className="size-5" />
+            {state === "purchased" ? "Write a review" : "Edit your review"}
+          </Link>
+        )}
       </div>
     )
   }

@@ -54,3 +54,15 @@ export function formatTime(iso: string) {
     timeZone: "Asia/Dhaka",
   })
 }
+
+/** How long ago something happened, e.g. "just now", "3 hours ago", "yesterday". */
+export function timeAgo(iso: string) {
+  const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" })
+  const minutes = Math.floor((Date.now() - Date.parse(iso)) / 60_000)
+  if (minutes < 1) return "just now"
+  if (minutes < 60) return relative.format(-minutes, "minute")
+  if (minutes < 24 * 60)
+    return relative.format(-Math.floor(minutes / 60), "hour")
+  const days = Math.floor(minutes / (24 * 60))
+  return days < 30 ? relative.format(-days, "day") : formatDate(iso)
+}

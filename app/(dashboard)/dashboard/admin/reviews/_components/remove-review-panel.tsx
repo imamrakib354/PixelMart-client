@@ -1,122 +1,193 @@
 "use client"
 
-import { useState } from "react"
-import { Trash2Icon } from "lucide-react"
+import { useState, useTransition } from "react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { ExternalLinkIcon, Trash2Icon, XIcon } from "lucide-react"
 import { toast } from "react-toastify"
 
+import { ProductThumb } from "../../../_components/product-thumb"
+import { SellerAvatar } from "@/components/product/seller-avatar"
+import { Stars } from "@/components/product/stars"
+import { VerifiedPurchase } from "@/components/product/verified-purchase"
+import { removeReview } from "@/lib/actions/reviews"
+import { formatDate } from "@/lib/format"
+import { MAX_REASON, reviewRules } from "@/lib/reviews"
+import type { AdminReview } from "@/lib/types/reviewTypes"
 import { cn } from "@/lib/utils"
 
-const MIN_REASON = 10
-const MAX_REASON = 300
+const headingClass = "text-sm font-bold text-brand-steel"
 
-const quickReasons = [
-  "Spam or advertising",
-  "Offensive language",
-  "Not about the product",
-  "Contains personal information",
-]
-
-/** Asks for the moderation reason (10-300 characters) before a review is removed. */
+/** Everything needed to decide: the full review, who wrote it, the product, and the removal form. */
 export function RemoveReviewPanel({
-  reviewerName,
-  onCancel,
+  review,
+  onClose,
 }: {
-  reviewerName: string
-  onCancel: () => void
+  review: AdminReview
+  onClose: () => void
 }) {
+  const router = useRouter()
   const [reason, setReason] = useState("")
-  const length = reason.trim().length
-  const valid = length >= MIN_REASON
+  const [saving, setSaving] = useState(false)
+  const [refreshing, startRefresh] = useTransition()
+  const busy = saving || refreshing
+  const { product, reviewer, removed } = review
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!valid) return
-    toast.info("Removing reviews will be available soon.")
-    onCancel()
+    if (!reason.trim()) return
+    setSaving(true)
+    const result = await removeReview(review.id, reason.trim())
+    setSaving(false)
+    if (result.error !== undefined) {
+      toast.error(result.error)
+      return
+    }
+    toast.success("The review was removed.")
+    startRefresh(() => {
+      onClose()
+      router.refresh()
+    })
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      aria-label={`Remove the review by ${reviewerName}`}
-      className="rounded-2xl border border-red-200 bg-red-50/70 p-4 sm:p-5"
-    >
-      <div className="flex items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-red-600 ring-1 ring-red-200">
-          <Trash2Icon aria-hidden="true" className="size-5" />
-        </span>
-        <div>
-          <h3 className="font-display text-lg font-extrabold text-red-700">
-            Remove review?
-          </h3>
-          <p className="text-[15px] text-brand-midnight">
-            The review by {reviewerName} disappears from the product page. The
-            reason is saved for the audit trail. This cannot be undone.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-2" aria-label="Common reasons">
-        {quickReasons.map((quick) => (
-          <button
-            key={quick}
-            type="button"
-            onClick={() => setReason(quick)}
-            className={cn(
-              "rounded-full border bg-white px-3.5 py-1.5 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-red-400",
-              reason === quick
-                ? "border-red-400 text-red-700"
-                : "border-brand-border text-brand-midnight hover:bg-brand-porcelain"
-            )}
-          >
-            {quick}
-          </button>
-        ))}
-      </div>
-
-      <label
-        htmlFor="removal-reason"
-        className="mt-4 block text-[15px] font-bold text-brand-midnight"
-      >
-        Moderation reason <span className="text-red-600">(required)</span>
-      </label>
-      <textarea
-        id="removal-reason"
-        value={reason}
-        onChange={(event) => setReason(event.target.value)}
-        maxLength={MAX_REASON}
-        rows={3}
-        placeholder="Explain which rule this review breaks."
-        className="mt-2 w-full resize-y rounded-xl border border-brand-border bg-white px-4 py-3 text-base text-brand-midnight outline-none placeholder:text-brand-steel focus-visible:border-red-400 focus-visible:ring-3 focus-visible:ring-red-300/40"
-      />
-      <p className="mt-1.5 flex justify-between text-sm text-brand-steel">
-        <span>
-          {valid
-            ? "The reviewer can see this reason."
-            : `At least ${MIN_REASON} characters`}
-        </span>
-        <span className="tabular-nums">
-          {reason.length}/{MAX_REASON}
-        </span>
-      </p>
-
-      <div className="mt-4 flex flex-wrap justify-end gap-3">
+    <div className="space-y-5 p-5">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="font-display text-xl font-extrabold text-brand-midnight">
+          Review details
+        </h2>
         <button
           type="button"
-          onClick={onCancel}
-          className="h-11 rounded-xl border border-brand-border bg-white px-5 text-base font-semibold text-brand-midnight transition-colors hover:bg-brand-porcelain"
+          aria-label="Close details"
+          onClick={onClose}
+          className="inline-flex size-9 items-center justify-center rounded-lg text-brand-steel outline-none hover:bg-brand-porcelain hover:text-brand-midnight focus-visible:ring-2 focus-visible:ring-brand-teal"
         >
-          Cancel
-        </button>
-        <button
-          type="submit"
-          disabled={!valid}
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-red-600 px-5 text-base font-bold text-white transition-colors outline-none hover:bg-red-700 focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-red-300"
-        >
-          <Trash2Icon aria-hidden="true" className="size-4.5" />
-          Remove review
+          <XIcon aria-hidden="true" className="size-5" />
         </button>
       </div>
-    </form>
+
+      <div className="rounded-xl bg-brand-porcelain p-4">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <Stars value={review.rating} className="size-5" />
+          <span className="text-sm font-semibold text-brand-midnight">
+            {review.rating} of 5
+          </span>
+          <span className="ml-auto text-sm text-brand-steel">
+            {formatDate(review.createdAt)}
+          </span>
+        </div>
+        <p className="mt-2 text-[15px] leading-relaxed break-words text-brand-midnight">
+          {review.comment}
+        </p>
+      </div>
+
+      <div>
+        <h3 className={headingClass}>Reviewer</h3>
+        <div className="mt-2 flex items-center gap-3">
+          <SellerAvatar name={reviewer.name} image={reviewer.image} size={48} />
+          <div className="min-w-0">
+            <p className="font-bold text-brand-midnight">{reviewer.name}</p>
+            <p className="text-sm break-all text-brand-steel">
+              {reviewer.email}
+            </p>
+          </div>
+        </div>
+        <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
+          {[
+            ["Purchases", reviewer.purchases],
+            ["Reviews", reviewer.reviews],
+            ["Removed", reviewer.removed],
+          ].map(([label, value]) => (
+            <div
+              key={label}
+              className="rounded-lg border border-brand-border py-2"
+            >
+              <dd className="font-display text-xl font-extrabold text-brand-midnight">
+                {value}
+              </dd>
+              <dt className="text-xs text-brand-steel">{label}</dt>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm text-brand-steel">
+          {reviewer.joinedAt && `Member since ${formatDate(reviewer.joinedAt)}`}
+          <VerifiedPurchase />
+        </p>
+      </div>
+
+      <div>
+        <h3 className={headingClass}>Product</h3>
+        {/* Admins can open every product, also an archived one. */}
+        <Link
+          href={`/dashboard/admin/products/${product.id}`}
+          className="mt-2 flex items-center gap-3 rounded-xl border border-brand-border p-2.5 outline-none hover:bg-brand-porcelain focus-visible:ring-2 focus-visible:ring-brand-teal"
+        >
+          <ProductThumb src={product.thumbnailUrl} className="h-12 w-16" />
+          <span className="min-w-0 flex-1 font-semibold text-brand-midnight">
+            {product.name}
+          </span>
+          <ExternalLinkIcon
+            aria-hidden="true"
+            className="size-4 text-brand-steel"
+          />
+        </Link>
+      </div>
+
+      {removed ? (
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-800">
+          <strong>Removed {formatDate(removed.at)}:</strong> {removed.reason}
+        </p>
+      ) : (
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-3 border-t border-brand-border pt-4"
+        >
+          <label
+            htmlFor="removal-reason"
+            className="block text-[15px] font-bold text-brand-midnight"
+          >
+            Moderation reason <span className="text-red-600">(required)</span>
+          </label>
+          <div className="flex flex-wrap gap-1.5">
+            {reviewRules.map((rule) => (
+              <button
+                key={rule}
+                type="button"
+                aria-pressed={reason === rule}
+                onClick={() => setReason(rule)}
+                className={cn(
+                  "rounded-full border px-3 py-1 text-xs font-semibold outline-none focus-visible:ring-2 focus-visible:ring-red-400",
+                  reason === rule
+                    ? "border-red-400 bg-red-50 text-red-700"
+                    : "border-brand-border text-brand-midnight hover:bg-brand-porcelain"
+                )}
+              >
+                {rule}
+              </button>
+            ))}
+          </div>
+          <textarea
+            id="removal-reason"
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            maxLength={MAX_REASON}
+            rows={3}
+            placeholder="Explain which rule this review breaks."
+            className="w-full resize-y rounded-xl border border-brand-border bg-white px-3.5 py-2.5 text-[15px] text-brand-midnight outline-none placeholder:text-brand-steel focus-visible:border-red-400 focus-visible:ring-3 focus-visible:ring-red-300/40"
+          />
+          <p className="text-sm text-brand-steel">
+            The reviewer can see this reason.
+          </p>
+          <button
+            type="submit"
+            disabled={busy || !reason.trim()}
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-red-600 font-bold text-white outline-none hover:bg-red-700 focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-red-300"
+          >
+            <Trash2Icon aria-hidden="true" className="size-4.5" />
+            {busy ? "Removing..." : "Remove review"}
+          </button>
+        </form>
+      )}
+    </div>
   )
 }

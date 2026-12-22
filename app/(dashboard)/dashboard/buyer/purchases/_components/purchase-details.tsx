@@ -1,13 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import { DownloadIcon, InfoIcon, LockIcon } from "lucide-react"
-import { toast } from "react-toastify"
+import { InfoIcon, LockIcon } from "lucide-react"
 
 import { CopyButton } from "../../../_components/copy-button"
 import { PaymentStatusPill } from "../../../_components/payment-status-pill"
 import { ProductThumb } from "../../../_components/product-thumb"
 import { gatewayLabels, shortOrderId } from "../../../_lib/order-status"
+import { DownloadButton } from "@/components/product/download-button"
 import { formatBdt, formatDate, formatTime } from "@/lib/format"
 import type { BuyerOrderDetail } from "@/lib/types/orderTypes"
 import { cn } from "@/lib/utils"
@@ -56,30 +56,23 @@ export function PurchaseDetails({ order }: { order: BuyerOrderDetail }) {
                     {formatBdt(line.sellingPricePaisa)}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  disabled={!unlocked}
-                  onClick={() =>
-                    toast.info("Downloads will be available soon.")
-                  }
-                  aria-label={
-                    unlocked
-                      ? `Download ${line.name}`
-                      : `${line.name} is locked until the payment is verified`
-                  }
-                  className={cn(
-                    "inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
-                    unlocked
-                      ? "bg-brand-tint text-brand-teal-hover hover:bg-brand-teal hover:text-white"
-                      : "cursor-not-allowed bg-brand-porcelain text-brand-steel"
-                  )}
-                >
-                  {unlocked ? (
-                    <DownloadIcon aria-hidden="true" className="size-5" />
-                  ) : (
+                {unlocked ? (
+                  <DownloadButton
+                    productId={line.productId}
+                    name={line.name}
+                    fileType={line.fileType}
+                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-tint text-brand-teal-hover transition-colors outline-none hover:bg-brand-teal hover:text-white focus-visible:ring-2 focus-visible:ring-brand-teal"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    aria-label={`${line.name} is locked until the payment is verified`}
+                    className="inline-flex size-11 shrink-0 cursor-not-allowed items-center justify-center rounded-full bg-brand-porcelain text-brand-steel"
+                  >
                     <LockIcon aria-hidden="true" className="size-5" />
-                  )}
-                </button>
+                  </button>
+                )}
               </li>
             ))}
           </ul>

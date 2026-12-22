@@ -1,10 +1,10 @@
 "use client"
 
-import { Fragment, useState } from "react"
-import { ShieldAlertIcon, Trash2Icon } from "lucide-react"
+import { useEffect, useState } from "react"
+import { EyeIcon } from "lucide-react"
+import { AnimatePresence, m } from "motion/react"
 
 import { RemoveReviewPanel } from "./remove-review-panel"
-import { ReviewTabs, type ReviewTab } from "./review-tabs"
 import {
   cardClass,
   tdClass,
@@ -12,42 +12,51 @@ import {
 } from "../../../_components/dashboard-styles"
 import { ProductThumb } from "../../../_components/product-thumb"
 import { TablePagination } from "../../../_components/table-pagination"
-import { findDemoProduct } from "../../../_lib/demo-catalog"
-import { demoReviews, reviewCounts } from "../../../_lib/demo-reviews"
+import { ReviewComment } from "@/components/product/review-comment"
 import { SellerAvatar } from "@/components/product/seller-avatar"
 import { Stars } from "@/components/product/stars"
 import { formatDate } from "@/lib/format"
+import { duration, ease } from "@/lib/motion"
+import type { AdminReview } from "@/lib/types/reviewTypes"
+import type { Pagination } from "@/lib/types/orderTypes"
 import { cn } from "@/lib/utils"
 
-const COLUMNS = 6
+/** The reviews table with the chosen review's full details beside it. */
+export function ReviewsWorkspace({
+  reviews,
+  pagination,
+}: {
+  reviews: AdminReview[]
+  pagination: Pagination
+}) {
+  const [openId, setOpenId] = useState<string | null>(null)
+  // The panel closes by itself when its review is not in the list any more.
+  const selected = reviews.find((review) => review.id === openId) ?? null
 
-/** Published and removed reviews. "Remove" opens a panel under the row that asks for the reason. */
-export function ReviewsWorkspace() {
-  const [tab, setTab] = useState<ReviewTab>("published")
-  const [removingId, setRemovingId] = useState<string | null>(null)
-  const rows = demoReviews.filter((review) =>
-    tab === "removed" ? review.removed : !review.removed
-  )
-
-  function handleTabChange(next: ReviewTab) {
-    setTab(next)
-    setRemovingId(null)
-  }
+  // Escape closes the details panel.
+  useEffect(() => {
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpenId(null)
+    }
+    window.addEventListener("keydown", handleKey)
+    return () => window.removeEventListener("keydown", handleKey)
+  }, [])
 
   return (
-    <>
-      <ReviewTabs
-        active={tab}
-        counts={reviewCounts}
-        onChange={handleTabChange}
-      />
-
+    <div
+      className={cn(
+        "grid grid-cols-[minmax(0,1fr)] transition-[grid-template-columns,column-gap] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        selected
+          ? "xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-x-4 2xl:grid-cols-[minmax(0,1fr)_400px]"
+          : "xl:grid-cols-[minmax(0,1fr)_0px]"
+      )}
+    >
       <section
         aria-label="Reviews"
-        className={cn(cardClass, "flex flex-col overflow-hidden")}
+        className={cn(cardClass, "self-start overflow-hidden")}
       >
-        <div className="@container overflow-x-auto">
-          <table className="w-full min-w-[900px] border-collapse">
+        <div className="@container relative overflow-x-auto">
+          <table className="w-full min-w-[640px] border-collapse">
             <thead className="border-b border-brand-border bg-brand-porcelain/60">
               <tr>
                 <th scope="col" className={thClass}>
@@ -62,119 +71,133 @@ export function ReviewsWorkspace() {
                 <th scope="col" className={thClass}>
                   Comment
                 </th>
-                <th scope="col" className={thClass}>
+                <th
+                  scope="col"
+                  className={cn(thClass, "hidden @4xl:table-cell")}
+                >
                   Review date
                 </th>
                 <th scope="col" className={cn(thClass, "text-right")}>
-                  Action
+                  View
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-brand-border">
-              {rows.map((review) => {
-                const product = findDemoProduct(review.productId)
-                const removing = review.id === removingId
+              {reviews.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={6}
+                    className="px-4 py-12 text-center text-brand-steel"
+                  >
+                    No reviews match.
+                  </td>
+                </tr>
+              )}
+              {reviews.map((review) => {
+                const { product, reviewer } = review
+                const active = review.id === selected?.id
                 return (
-                  <Fragment key={review.id}>
-                    <tr className={cn(removing && "bg-red-50/50")}>
-                      <td className={tdClass}>
-                        <div className="flex items-center gap-3">
-                          <SellerAvatar name={review.reviewer} size={40} />
-                          <span className="font-bold whitespace-nowrap">
-                            {review.reviewer}
-                          </span>
-                        </div>
-                      </td>
-                      <td className={cn(tdClass, "min-w-[200px]")}>
-                        <div className="flex items-center gap-3">
-                          <ProductThumb
-                            src={product.image}
-                            className="h-10 w-14"
-                          />
-                          <span className="font-semibold">{product.name}</span>
-                        </div>
-                      </td>
-                      <td className={cn(tdClass, "whitespace-nowrap")}>
-                        <Stars value={review.rating} className="size-4.5" />
-                      </td>
-                      <td
-                        className={cn(tdClass, "max-w-[300px] min-w-[220px]")}
-                      >
-                        <p className="line-clamp-2 break-words">
-                          {review.comment}
-                        </p>
-                        {review.removed && (
-                          <p className="mt-1.5 text-sm text-red-700">
-                            <strong>Reason:</strong> {review.removed.reason}
-                          </p>
-                        )}
-                      </td>
-                      <td className={cn(tdClass, "whitespace-nowrap")}>
-                        {formatDate(review.createdAt)}
-                      </td>
-                      <td className={cn(tdClass, "text-right")}>
-                        {review.removed ? (
-                          <div className="flex flex-col items-end gap-1">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 text-sm font-semibold text-red-600">
-                              <ShieldAlertIcon
-                                aria-hidden="true"
-                                className="size-3.5"
-                              />
-                              Removed
-                            </span>
-                            <span className="text-sm whitespace-nowrap text-brand-steel">
-                              {formatDate(review.removed.at)}
-                            </span>
-                          </div>
-                        ) : (
-                          <button
-                            type="button"
-                            aria-expanded={removing}
-                            onClick={() =>
-                              setRemovingId(removing ? null : review.id)
-                            }
-                            className={cn(
-                              "inline-flex h-10 items-center gap-2 rounded-lg border px-3.5 text-[15px] font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-red-400",
-                              removing
-                                ? "border-red-300 bg-red-50 text-red-700"
-                                : "border-brand-border bg-white text-red-600 hover:bg-red-50"
-                            )}
-                          >
-                            <Trash2Icon aria-hidden="true" className="size-4" />
-                            Remove
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                    {removing && (
-                      <tr className="bg-red-50/30">
-                        <td colSpan={COLUMNS} className="p-0">
-                          <div className="sticky left-0 w-[100cqw] p-3 sm:p-4">
-                            <RemoveReviewPanel
-                              reviewerName={review.reviewer}
-                              onCancel={() => setRemovingId(null)}
-                            />
-                          </div>
-                        </td>
-                      </tr>
+                  <tr
+                    key={review.id}
+                    onClick={() => setOpenId(active ? null : review.id)}
+                    className={cn(
+                      "cursor-pointer",
+                      active
+                        ? "bg-brand-tint/60"
+                        : "hover:bg-brand-porcelain/60"
                     )}
-                  </Fragment>
+                  >
+                    <td className={tdClass}>
+                      <div className="flex items-center gap-3">
+                        <SellerAvatar
+                          name={reviewer.name}
+                          image={reviewer.image}
+                          size={38}
+                        />
+                        <div>
+                          <p className="font-bold whitespace-nowrap">
+                            {reviewer.name}
+                          </p>
+                          <p className="text-sm whitespace-nowrap text-brand-steel @4xl:hidden">
+                            {formatDate(review.createdAt)}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className={tdClass}>
+                      <div className="flex items-center gap-3">
+                        <ProductThumb
+                          src={product.thumbnailUrl}
+                          className="hidden h-10 w-14 @5xl:block"
+                        />
+                        <span className="font-semibold">{product.name}</span>
+                      </div>
+                    </td>
+                    <td className={cn(tdClass, "whitespace-nowrap")}>
+                      <Stars value={review.rating} />
+                      <span className="sr-only">{review.rating} of 5</span>
+                    </td>
+                    <td className={cn(tdClass, "w-full max-w-0 min-w-44")}>
+                      <ReviewComment text={review.comment} lines={1} />
+                    </td>
+                    <td
+                      className={cn(
+                        tdClass,
+                        "hidden whitespace-nowrap @4xl:table-cell"
+                      )}
+                    >
+                      {formatDate(review.createdAt)}
+                    </td>
+                    <td className={cn(tdClass, "text-right")}>
+                      <button
+                        type="button"
+                        aria-expanded={active}
+                        aria-label={`Show details of the review by ${reviewer.name}`}
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          setOpenId(active ? null : review.id)
+                        }}
+                        className={cn(
+                          "inline-flex size-9 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+                          active
+                            ? "bg-brand-teal text-white"
+                            : "border border-brand-border text-brand-midnight hover:bg-white"
+                        )}
+                      >
+                        <EyeIcon aria-hidden="true" className="size-4.5" />
+                      </button>
+                    </td>
+                  </tr>
                 )
               })}
             </tbody>
           </table>
         </div>
-
-        <TablePagination
-          pagination={{
-            page: 1,
-            limit: rows.length,
-            total: reviewCounts[tab],
-            totalPages: Math.ceil(reviewCounts[tab] / rows.length),
-          }}
-          label="reviews"
-        />
+        <TablePagination pagination={pagination} label="reviews" />
       </section>
-    </>
+
+      {/* A column beside the table on wide screens, a drawer from the right on smaller ones. */}
+      <div className="min-w-0 xl:overflow-x-clip">
+        <AnimatePresence>
+          {selected && (
+            <m.aside
+              key="panel"
+              aria-label="Review details"
+              initial={{ opacity: 0, x: 48 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 48 }}
+              transition={{ duration: duration.enter, ease }}
+              className="fixed inset-y-0 right-0 z-40 w-full max-w-[420px] overflow-y-auto border-l border-brand-border bg-white shadow-2xl xl:sticky xl:inset-auto xl:top-[104px] xl:z-auto xl:max-h-[calc(100dvh-120px)] xl:w-[360px] xl:max-w-none xl:rounded-2xl xl:border xl:shadow-[0_8px_24px_-16px_rgb(16_37_53/0.25)] 2xl:w-[400px]"
+            >
+              <RemoveReviewPanel
+                key={selected.id}
+                review={selected}
+                onClose={() => setOpenId(null)}
+              />
+            </m.aside>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
   )
 }

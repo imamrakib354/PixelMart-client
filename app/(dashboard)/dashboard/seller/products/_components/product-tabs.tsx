@@ -1,3 +1,4 @@
+import Link from "next/link"
 import {
   ArchiveIcon,
   CheckCircle2Icon,
@@ -7,7 +8,9 @@ import {
 } from "lucide-react"
 
 import { cardClass } from "../../../_components/dashboard-styles"
-import { productCounts } from "../../_lib/seller-demo"
+import { toQueryString } from "@/lib/helpers/query-string"
+import type { ListQuery } from "@/lib/types/orderTypes"
+import type { SellerProductsResult } from "@/lib/types/productTypes"
 import { cn } from "@/lib/utils"
 
 const tabs = [
@@ -38,8 +41,16 @@ const tabs = [
   },
 ] as const
 
-/** Status tabs with product counts (design only: "All" is always selected). */
-export function ProductTabs() {
+/** Status tabs with product counts. Each tab is a link. */
+export function ProductTabs({
+  params,
+  counts,
+}: {
+  params: ListQuery
+  counts: SellerProductsResult["counts"]
+}) {
+  const selected = params.status || "all"
+
   return (
     <nav
       aria-label="Product status"
@@ -49,14 +60,21 @@ export function ProductTabs() {
       )}
     >
       {tabs.map(({ key, label, icon: Icon, iconClass }) => {
-        const active = key === "all"
+        const active = key === selected
+        // Keeps the other filters and goes back to page 1.
+        const query = toQueryString({
+          ...params,
+          status: key === "all" ? "" : key,
+          page: "",
+        })
         return (
-          <button
+          <Link
             key={key}
-            type="button"
-            aria-pressed={active}
+            href={`/dashboard/seller/products${query}`}
+            scroll={false}
+            aria-current={active ? "true" : undefined}
             className={cn(
-              "inline-flex h-14 items-center justify-center gap-2.5 rounded-xl px-2 text-base font-bold transition-colors sm:text-lg",
+              "inline-flex h-14 items-center justify-center gap-2.5 rounded-xl px-2 text-base font-bold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal sm:text-lg",
               active
                 ? "bg-brand-tint text-brand-midnight"
                 : "text-brand-midnight hover:bg-brand-porcelain"
@@ -77,9 +95,9 @@ export function ProductTabs() {
                     : "bg-brand-tint"
               )}
             >
-              {productCounts[key]}
+              {counts[key]}
             </span>
-          </button>
+          </Link>
         )
       })}
     </nav>

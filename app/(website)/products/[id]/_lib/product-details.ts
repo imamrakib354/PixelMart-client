@@ -8,8 +8,10 @@ export type ViewerState =
   | "buyer"
   /** Bought it, no review yet. */
   | "purchased"
-  /** Bought it and already reviewed it (can edit or delete). Used once reviews are saved. */
+  /** Bought it and already reviewed it (can edit or delete). */
   | "reviewed"
+  /** Bought it, but an admin removed their review: it cannot be changed or written again. */
+  | "removed"
   /** The seller who owns this product: cannot buy or review it. */
   | "own"
   /** Another seller or an admin: only buyer accounts can purchase. */

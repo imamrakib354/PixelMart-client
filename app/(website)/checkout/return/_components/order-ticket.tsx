@@ -2,8 +2,8 @@ import Link from "next/link"
 import { RotateCwIcon } from "lucide-react"
 
 import { CopyButton } from "./copy-button"
-import { DownloadButton } from "./download-button"
 import type { ResultState, Tone } from "../_lib/result-states"
+import { DownloadButton } from "@/components/product/download-button"
 import { ProductThumbnail } from "@/components/product/product-thumbnail"
 import { formatBdt, formatDate } from "@/lib/format"
 import type { Gateway, PaymentInfo } from "@/lib/types/paymentTypes"
@@ -138,7 +138,17 @@ export function OrderTicket({
                   </p>
                 </div>
               </div>
-              {paid ? <DownloadButton className={actionClass} /> : single && retry}
+              {paid ? (
+                <DownloadButton
+                  productId={item.productId}
+                  name={item.name}
+                  fileType={item.fileType}
+                  label="Download file"
+                  className={actionClass}
+                />
+              ) : (
+                single && retry
+              )}
             </li>
           ))}
         </ul>

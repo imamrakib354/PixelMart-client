@@ -4,7 +4,7 @@ import { Container } from "@/components/shared/container"
 import { Reveal } from "@/components/shared/reveal"
 import { listFeaturedProducts } from "../_lib/home"
 
-/** Homepage "Featured Products": six approved products in a responsive 3-column grid. */
+/** Homepage "Featured Products": the six best rated products in a responsive 3-column grid. */
 export async function FeaturedProductsSection() {
   const products = await listFeaturedProducts(6)
   if (products.length === 0) return null
@@ -18,7 +18,7 @@ export async function FeaturedProductsSection() {
         <SectionHeader
           id="featured-products-heading"
           title="Featured Products"
-          subtitle="Handpicked digital assets from talented creators on PixelMart."
+          subtitle="Top-rated digital assets from talented creators on PixelMart."
           action={{
             label: "View all products",
             href: "/products",

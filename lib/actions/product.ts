@@ -4,6 +4,8 @@ import { headers } from "next/headers"
 
 import { auth } from "@/lib/auth"
 import { apiFetch, publicFetch } from "@/lib/helpers/api-fetch"
+import { toQueryString } from "@/lib/helpers/query-string"
+import type { ListQuery } from "@/lib/types/orderTypes"
 import type {
   ActionResult,
   Category,
@@ -12,6 +14,7 @@ import type {
   ProductUploadUrl,
   PublicProductsQuery,
   PublicProductsResult,
+  SellerProductsResult,
 } from "@/lib/types/productTypes"
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"]
@@ -31,17 +34,18 @@ export async function getCategories(): Promise<Category[]> {
 }
 
 /**
- * Loads one page of approved products for the public Explore page (GET /products, no login).
+ * Loads one page of approved products for Explore and the homepage (GET /products, no login).
  * The API does all searching, filtering, sorting and paging; empty values are not sent.
  */
 export async function getPublicProducts(
-  query: PublicProductsQuery
+  query: Partial<PublicProductsQuery>,
+  limit = 9
 ): Promise<ActionResult<PublicProductsResult>> {
   const params = new URLSearchParams()
   for (const [key, value] of Object.entries(query)) {
     if (value) params.set(key, value)
   }
-  params.set("limit", "9")
+  params.set("limit", String(limit))
 
   try {
     const response = await publicFetch(`/products?${params}`)
@@ -63,8 +67,23 @@ export async function getProductDetails(
   if (response.status === 404) return null
   if (!response.ok) throw new Error("Could not load the product.")
   const { product } = await response.json()
-  // Reviews are not saved in the database yet, so the list is always empty for now.
-  return { ...product, reviews: [], ratingBreakdown: [0, 0, 0, 0, 0] }
+  return product
+}
+
+/** One page of the signed-in seller's own products with their sales and rating. */
+export async function getMyProducts(
+  query: ListQuery
+): Promise<ActionResult<SellerProductsResult>> {
+  try {
+    const response = await apiFetch(`/products/mine${toQueryString(query)}`)
+    const data = await response.json().catch(() => null)
+    if (!response.ok || !data?.products) {
+      return { error: data?.message ?? "Could not load your products." }
+    }
+    return data
+  } catch {
+    return { error: NETWORK_ERROR }
+  }
 }
 
 /** Asks the API for a one-time product file upload token (POST /products/upload-url). */

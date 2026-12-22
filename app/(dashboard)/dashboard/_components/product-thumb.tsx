@@ -23,14 +23,16 @@ export function ProductThumb({
         className
       )}
     >
-      <Image
-        src={src}
-        alt=""
-        fill
-        sizes="64px"
-        unoptimized={skipImageOptimizer(src)}
-        className="object-cover"
-      />
+      {src && (
+        <Image
+          src={src}
+          alt=""
+          fill
+          sizes="64px"
+          unoptimized={skipImageOptimizer(src)}
+          className="object-cover"
+        />
+      )}
     </span>
   )
 }

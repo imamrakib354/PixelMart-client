@@ -7,11 +7,40 @@ import { ProductFilters } from "./_components/product-filters"
 import { ProductTable } from "./_components/product-table"
 import { ProductTabs } from "./_components/product-tabs"
 import { DashboardPageHeader } from "../../_components/dashboard-page-header"
+import { LoadError } from "../../_components/load-error"
+import {
+  readParams,
+  redirectPastEnd,
+  type PageSearchParams,
+} from "../../_lib/list-params"
+import { getCategories, getMyProducts } from "@/lib/actions/product"
 
 export const metadata: Metadata = { title: "My Products" }
 
-/** My Products (design with demo data): status tabs, filters and the seller's product table. */
-export default function SellerProductsPage() {
+/**
+ * The seller's own products. The URL decides what is loaded, for example
+ * ?search=kit&category=ui-kits&status=approved&sort=sales&page=2
+ */
+export default async function SellerProductsPage({
+  searchParams,
+}: {
+  searchParams: PageSearchParams
+}) {
+  const params = await readParams(searchParams)
+  const [result, categories] = await Promise.all([
+    getMyProducts({
+      search: params.search,
+      category: params.category,
+      status: params.status,
+      sort: params.sort,
+      page: params.page,
+    }),
+    getCategories(),
+  ])
+  if (result.error === undefined) {
+    redirectPastEnd("/dashboard/seller/products", params, result.pagination)
+  }
+
   return (
     <div className="space-y-5">
       <DashboardPageHeader
@@ -27,10 +56,23 @@ export default function SellerProductsPage() {
         </Link>
       </DashboardPageHeader>
 
-      <NeedsAttention />
-      <ProductTabs />
-      <ProductFilters />
-      <ProductTable />
+      {result.error !== undefined ? (
+        <LoadError message={result.error} />
+      ) : (
+        <>
+          <NeedsAttention
+            products={result.rejected}
+            total={result.counts.rejected}
+          />
+          <ProductTabs params={params} counts={result.counts} />
+          <ProductFilters params={params} categories={categories} />
+          <ProductTable
+            products={result.products}
+            pagination={result.pagination}
+            hasProducts={result.counts.all > 0}
+          />
+        </>
+      )}
     </div>
   )
 }

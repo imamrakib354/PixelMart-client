@@ -1,29 +1,41 @@
 import { ArrowDownUpIcon, LayoutGridIcon } from "lucide-react"
 
+import { FilterBar } from "../../../_components/filter-bar"
 import { SearchBox, SelectBox } from "../../../_components/filter-fields"
+import type { ListQuery } from "@/lib/types/orderTypes"
+import type { Category } from "@/lib/types/productTypes"
 
-/** Search, category and sort (design only: the controls do not filter yet). */
-export function ProductFilters() {
+/** Search, category and sort. They read and write the URL. */
+export function ProductFilters({
+  params,
+  categories,
+}: {
+  params: ListQuery
+  categories: Category[]
+}) {
   return (
-    <div role="search" className="flex flex-wrap gap-3">
+    <FilterBar>
       <SearchBox
         label="Search your products"
         placeholder="Search your products"
+        defaultValue={params.search}
       />
       <SelectBox
+        name="category"
+        defaultValue={params.category}
         label="Filter by category"
         icon={LayoutGridIcon}
         options={[
           { value: "", label: "All categories" },
-          { value: "ui-kits", label: "UI Kits" },
-          { value: "website-templates", label: "Website Templates" },
-          { value: "source-code", label: "Source Code" },
-          { value: "graphics", label: "Graphics" },
-          { value: "e-books", label: "E-books" },
-          { value: "presentation-templates", label: "Presentation Templates" },
+          ...categories.map(({ slug, name }) => ({
+            value: slug,
+            label: name,
+          })),
         ]}
       />
       <SelectBox
+        name="sort"
+        defaultValue={params.sort}
         label="Sort products"
         icon={ArrowDownUpIcon}
         options={[
@@ -34,6 +46,6 @@ export function ProductFilters() {
           { value: "price-desc", label: "Price: high to low" },
         ]}
       />
-    </div>
+    </FilterBar>
   )
 }

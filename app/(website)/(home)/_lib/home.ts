@@ -1,36 +1,28 @@
+import { getPublicProducts } from "@/lib/actions/product"
 import { demoCreators } from "@/lib/data/demo/creators"
-import { demoProducts } from "@/lib/data/demo/products"
-import type {
-  FeaturedSellerData,
-  ProductCardData,
-  TrendingProductData,
-} from "@/lib/types/product"
+import type { FeaturedSellerData } from "@/lib/types/product"
+import type { PublicProduct } from "@/lib/types/productTypes"
 
-// Homepage data access. Named after the documented API operations and kept async so the
-// demo fixtures can be swapped for real API calls without touching the section components.
+// Homepage data. The products come from the API (approved products only); the creators are still
+// demo data. A section without products is not shown.
 
-/** listFeaturedProducts: up to 6 approved, featured products. */
+/** The best rated products. */
 export async function listFeaturedProducts(
   limit = 6
-): Promise<ProductCardData[]> {
-  return demoProducts
-    .filter((product) => product.status === "approved" && product.isFeatured)
-    .slice(0, limit)
+): Promise<PublicProduct[]> {
+  const result = await getPublicProducts({ sort: "top-rated" }, limit)
+  return result.error === undefined ? result.products : []
 }
 
-/** listTrendingProducts: approved products ranked by totalSales (then rating), highest first. */
+/** The products with the most verified sales. */
 export async function listTrendingProducts(
   limit = 4
-): Promise<TrendingProductData[]> {
-  return demoProducts
-    .filter((product) => product.status === "approved")
-    .sort(
-      (a, b) => b.totalSales - a.totalSales || b.ratingAverage - a.ratingAverage
-    )
-    .slice(0, limit)
+): Promise<PublicProduct[]> {
+  const result = await getPublicProducts({ sort: "best-selling" }, limit)
+  return result.error === undefined ? result.products : []
 }
 
-/** listFeaturedSellers: the sellers highlighted on the homepage. */
+/** The sellers highlighted on the homepage. */
 export async function listFeaturedSellers(
   limit = 4
 ): Promise<FeaturedSellerData[]> {

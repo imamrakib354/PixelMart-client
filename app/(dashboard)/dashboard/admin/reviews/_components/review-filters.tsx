@@ -1,36 +1,33 @@
 import { ArrowDownUpIcon, StarIcon } from "lucide-react"
 
+import { FilterBar } from "../../../_components/filter-bar"
 import { SearchBox, SelectBox } from "../../../_components/filter-fields"
+import { ratingFilterOptions, reviewSortOptions } from "@/lib/reviews"
+import type { ListQuery } from "@/lib/types/orderTypes"
 
-/** Search, rating and sort (design only: nothing filters yet). */
-export function ReviewFilters() {
+/** Search by reviewer or product, filter by rating, and sort. They read and write the URL. */
+export function ReviewFilters({ params }: { params: ListQuery }) {
   return (
-    <div role="search" className="flex flex-wrap gap-3">
+    <FilterBar>
       <SearchBox
         label="Search by reviewer or product"
         placeholder="Search by reviewer or product"
+        defaultValue={params.search}
       />
       <SelectBox
+        name="rating"
         label="Filter by rating"
         icon={StarIcon}
-        options={[
-          { value: "", label: "All ratings" },
-          { value: "5", label: "5 stars" },
-          { value: "4", label: "4 stars" },
-          { value: "3", label: "3 stars" },
-          { value: "2", label: "2 stars" },
-          { value: "1", label: "1 star" },
-        ]}
+        options={ratingFilterOptions}
+        defaultValue={params.rating}
       />
       <SelectBox
+        name="sort"
         label="Sort reviews"
         icon={ArrowDownUpIcon}
-        options={[
-          { value: "", label: "Newest first" },
-          { value: "oldest", label: "Oldest first" },
-          { value: "lowest", label: "Lowest rating" },
-        ]}
+        options={reviewSortOptions}
+        defaultValue={params.sort}
       />
-    </div>
+    </FilterBar>
   )
 }

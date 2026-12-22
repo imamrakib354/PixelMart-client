@@ -1,14 +1,8 @@
-import { effectivePrice } from "../../../_lib/demo-catalog"
 import { InfoIcon, StarIcon } from "lucide-react"
 
 import { ProductActions } from "./product-actions"
 import { RejectionReasonButton } from "./rejection-reason-button"
 import { ProductThumb } from "../../../_components/product-thumb"
-import {
-  productCounts,
-  sellerProducts,
-  type SellerProduct,
-} from "../../_lib/seller-demo"
 import {
   cardClass,
   tdClass,
@@ -18,12 +12,16 @@ import { statusLabels, statusTones } from "../../../_lib/product-status"
 import { StatusPill } from "../../../_components/status-pill"
 import { TablePagination } from "../../../_components/table-pagination"
 import { formatBdt, formatDate } from "@/lib/format"
+import type { Pagination } from "@/lib/types/orderTypes"
+import type { SellerProduct } from "@/lib/types/productTypes"
 import { cn } from "@/lib/utils"
 
 function PriceCell({ product }: { product: SellerProduct }) {
   return (
     <div className="whitespace-nowrap">
-      <span className="font-bold">{formatBdt(effectivePrice(product))}</span>
+      <span className="font-bold">
+        {formatBdt(product.discountPricePaisa ?? product.pricePaisa)}
+      </span>
       {product.discountPricePaisa !== null && (
         <s className="block text-sm text-brand-steel">
           {formatBdt(product.pricePaisa)}
@@ -34,7 +32,7 @@ function PriceCell({ product }: { product: SellerProduct }) {
 }
 
 function RatingCell({ product }: { product: SellerProduct }) {
-  if (product.rating === null) {
+  if (product.totalReviews === 0) {
     return (
       <span className="whitespace-nowrap text-brand-steel">No reviews</span>
     )
@@ -45,14 +43,23 @@ function RatingCell({ product }: { product: SellerProduct }) {
         aria-hidden="true"
         className="size-4 fill-brand-rating text-brand-rating"
       />
-      <span className="font-semibold">{product.rating.toFixed(1)}</span>
-      <span className="text-brand-steel">({product.reviews})</span>
+      <span className="font-semibold">{product.averageRating.toFixed(1)}</span>
+      <span className="text-brand-steel">({product.totalReviews})</span>
     </span>
   )
 }
 
-/** The seller's products table with status, sales, rating and the row menu (demo data). */
-export function ProductTable() {
+/** The seller's products table with status, sales, rating and the row menu. */
+export function ProductTable({
+  products,
+  pagination,
+  hasProducts,
+}: {
+  products: SellerProduct[]
+  pagination: Pagination
+  /** The seller has at least one product, whatever the filters. */
+  hasProducts: boolean
+}) {
   return (
     <section
       aria-label="Your products"
@@ -89,7 +96,19 @@ export function ProductTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-brand-border">
-            {sellerProducts.map((product) => (
+            {products.length === 0 && (
+              <tr>
+                <td
+                  colSpan={8}
+                  className="px-4 py-12 text-center text-brand-steel"
+                >
+                  {hasProducts
+                    ? "No products match these filters."
+                    : "You have not added a product yet."}
+                </td>
+              </tr>
+            )}
+            {products.map((product) => (
               <tr
                 key={product.id}
                 className={cn(
@@ -101,7 +120,7 @@ export function ProductTable() {
                 <td className={cn(tdClass, "min-w-[230px]")}>
                   <div className="flex items-center gap-4">
                     <ProductThumb
-                      src={product.image}
+                      src={product.thumbnailUrl}
                       className={cn(
                         "h-[54px] w-[72px]",
                         product.status === "archived" && "grayscale"
@@ -116,7 +135,7 @@ export function ProductTable() {
                   </div>
                 </td>
                 <td className={cn(tdClass, "whitespace-nowrap")}>
-                  {product.category}
+                  {product.categoryName}
                 </td>
                 <td className={tdClass}>
                   <PriceCell product={product} />
@@ -127,7 +146,7 @@ export function ProductTable() {
                     "text-right font-semibold tabular-nums"
                   )}
                 >
-                  {product.sales}
+                  {product.totalSales}
                 </td>
                 <td className={tdClass}>
                   <RatingCell product={product} />
@@ -171,15 +190,7 @@ export function ProductTable() {
         </p>
       </div>
 
-      <TablePagination
-        pagination={{
-          page: 1,
-          limit: sellerProducts.length,
-          total: productCounts.all,
-          totalPages: Math.ceil(productCounts.all / sellerProducts.length),
-        }}
-        label="products"
-      />
+      <TablePagination pagination={pagination} label="products" />
     </section>
   )
 }

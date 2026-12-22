@@ -5,7 +5,6 @@ import { MessageSquareWarningIcon, PencilLineIcon, XIcon } from "lucide-react"
 import { toast } from "react-toastify"
 
 import { ProductThumb } from "../../../_components/product-thumb"
-import type { SellerProduct } from "../../_lib/seller-demo"
 import {
   Dialog,
   DialogClose,
@@ -14,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import type { SellerProduct } from "@/lib/types/productTypes"
 import { cn } from "@/lib/utils"
 
 /** "View reason" button that opens the admin's feedback for a rejected product. */
@@ -71,12 +71,14 @@ export function RejectionReasonButton({
           </DialogHeader>
 
           <div className="flex items-center gap-4 rounded-xl border border-brand-border bg-brand-porcelain/60 p-3">
-            <ProductThumb src={product.image} />
+            <ProductThumb src={product.thumbnailUrl} />
             <div className="min-w-0">
               <p className="truncate font-bold text-brand-midnight">
                 {product.name}
               </p>
-              <p className="text-[15px] text-brand-steel">{product.category}</p>
+              <p className="text-[15px] text-brand-steel">
+                {product.categoryName}
+              </p>
             </div>
           </div>
 

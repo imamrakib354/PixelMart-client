@@ -92,6 +92,7 @@ export const allCategoriesIcon = LayoutGridIcon
 export const exploreSortOptions = [
   { value: "newest", label: "Recently added" },
   { value: "best-selling", label: "Best selling" },
+  { value: "top-rated", label: "Top rated" },
   { value: "price-asc", label: "Price: Low to High" },
   { value: "price-desc", label: "Price: High to Low" },
 ]

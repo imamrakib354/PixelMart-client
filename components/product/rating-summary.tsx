@@ -9,16 +9,24 @@ type RatingSummaryProps = {
   className?: string
 }
 
-/** Star, average and review count. Announced as one phrase to screen readers. */
+/** Star, average and review count, or "No reviews". Announced as one phrase to screen readers. */
 export function RatingSummary({
   average,
   count,
   className,
 }: RatingSummaryProps) {
+  if (count === 0) {
+    return (
+      <span className={cn("shrink-0 text-sm text-brand-steel", className)}>
+        No reviews
+      </span>
+    )
+  }
+
   return (
     <span
       role="img"
-      aria-label={`Rated ${average.toFixed(1)} out of 5 from ${count} reviews`}
+      aria-label={`Rated ${average.toFixed(1)} out of 5 from ${count} ${count === 1 ? "review" : "reviews"}`}
       className={cn(
         "inline-flex shrink-0 items-center gap-1 text-sm tabular-nums",
         className

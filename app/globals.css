@@ -87,6 +87,19 @@
         #007c79 100%
     );
 
+    /* Chart colours in a fixed order (checked for colour blindness, light and dark). */
+    --series-1: #008f8a;
+    --series-2: #f47230;
+    --series-3: #257de0;
+    --series-4: #f2a600;
+    --series-5: #ee7fac;
+    --series-6: #008a17;
+    --series-7: #6a4ce2;
+    --series-8: #ec4647;
+    --series-text: #536d79;
+    --series-grid: #e3ebee;
+    --series-gap: #ffffff;
+
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
@@ -122,6 +135,18 @@
 }
 
 .dark {
+    --series-1: #12a69f;
+    --series-2: #e76624;
+    --series-3: #338ced;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --series-7: #9887ef;
+    --series-8: #eb6263;
+    --series-text: #b4c8d0;
+    --series-grid: #27414f;
+    --series-gap: #132b3b;
+
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.205 0 0);

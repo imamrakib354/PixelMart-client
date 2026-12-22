@@ -1,38 +1,46 @@
+import Link from "next/link"
+
+import { toQueryString } from "@/lib/helpers/query-string"
+import type { ListQuery } from "@/lib/types/orderTypes"
+import type { ReviewStatus } from "@/lib/types/reviewTypes"
 import { cn } from "@/lib/utils"
 
-export type ReviewTab = "published" | "removed"
+const tabs: { value: ReviewStatus; label: string }[] = [
+  { value: "published", label: "Published" },
+  { value: "removed", label: "Removed" },
+]
 
-/** Published and Removed tabs with the number of reviews in each. */
+/** Published and Removed, with the number of reviews in each. Each tab is a link. */
 export function ReviewTabs({
-  active,
+  params,
   counts,
-  onChange,
 }: {
-  active: ReviewTab
-  counts: Record<ReviewTab, number>
-  onChange: (tab: ReviewTab) => void
+  params: ListQuery
+  counts: Record<ReviewStatus, number>
 }) {
-  const tabs: { value: ReviewTab; label: string }[] = [
-    { value: "published", label: "Published" },
-    { value: "removed", label: "Removed" },
-  ]
+  const active = params.status === "removed" ? "removed" : "published"
 
   return (
-    <div
-      role="group"
+    <nav
       aria-label="Review status"
-      className="inline-flex gap-1 rounded-xl border border-brand-border bg-white p-1"
+      className="flex w-fit max-w-full flex-wrap gap-1 rounded-xl border border-brand-border bg-white p-1"
     >
       {tabs.map((tab) => {
         const selected = tab.value === active
+        // Keeps the other filters and goes back to page 1.
+        const query = toQueryString({
+          ...params,
+          status: tab.value === "published" ? "" : tab.value,
+          page: "",
+        })
         return (
-          <button
+          <Link
             key={tab.value}
-            type="button"
-            aria-pressed={selected}
-            onClick={() => onChange(tab.value)}
+            href={`/dashboard/admin/reviews${query}`}
+            scroll={false}
+            aria-current={selected ? "true" : undefined}
             className={cn(
-              "inline-flex h-10 items-center gap-2.5 rounded-lg px-4 text-base font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+              "inline-flex h-10 items-center gap-2.5 rounded-lg px-4 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
               selected
                 ? "bg-brand-teal text-white"
                 : "text-brand-midnight hover:bg-brand-porcelain"
@@ -47,9 +55,9 @@ export function ReviewTabs({
             >
               {counts[tab.value]}
             </span>
-          </button>
+          </Link>
         )
       })}
-    </div>
+    </nav>
   )
 }

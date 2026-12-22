@@ -1,20 +1,25 @@
 import { SparklesIcon } from "lucide-react"
 
 import { ProductThumb } from "../../../_components/product-thumb"
-import { findDemoProduct } from "../../../_lib/demo-catalog"
+import type { EligibleProduct } from "@/lib/types/reviewTypes"
 import { cn } from "@/lib/utils"
 
-/** Purchased products that have no review yet. Choosing one fills the product field of the form. */
+const MAX_SHOWN = 4
+
+/** Purchased products that have no review yet. Choosing one opens the review form. */
 export function WaitingProducts({
-  productIds,
+  products,
+  total,
   selectedId,
   onSelect,
 }: {
-  productIds: string[]
+  products: EligibleProduct[]
+  /** All waiting products, not only the ones given. */
+  total: number
   selectedId: string | null
   onSelect: (productId: string) => void
 }) {
-  if (productIds.length === 0) return null
+  if (total === 0) return null
 
   return (
     <section
@@ -26,33 +31,32 @@ export function WaitingProducts({
       </span>
       <div className="min-w-0 flex-1 basis-56">
         <p className="font-display text-lg font-extrabold text-brand-midnight">
-          {productIds.length === 1
+          {total === 1
             ? "1 product is waiting for your review"
-            : `${productIds.length} products are waiting for your review`}
+            : `${total} products are waiting for your review`}
         </p>
         <p className="text-[15px] text-brand-steel">
           Your honest feedback helps other buyers and the seller.
         </p>
       </div>
       <ul className="flex flex-wrap gap-2">
-        {productIds.map((id) => {
-          const product = findDemoProduct(id)
-          const active = id === selectedId
+        {products.slice(0, MAX_SHOWN).map((product) => {
+          const active = product.id === selectedId
           return (
-            <li key={id}>
+            <li key={product.id}>
               <button
                 type="button"
                 aria-pressed={active}
-                onClick={() => onSelect(id)}
+                onClick={() => onSelect(product.id)}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-xl border bg-white py-1.5 pr-4 pl-1.5 text-[15px] font-semibold text-brand-midnight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+                  "flex items-center gap-2.5 rounded-xl border bg-white py-1.5 pr-4 pl-1.5 text-[15px] font-semibold text-brand-midnight outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
                   active
                     ? "border-brand-teal bg-brand-tint"
                     : "border-brand-border hover:bg-brand-porcelain"
                 )}
               >
                 <ProductThumb
-                  src={product.image}
+                  src={product.thumbnailUrl}
                   className="h-9 w-12 rounded-lg"
                 />
                 {product.name}

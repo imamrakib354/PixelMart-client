@@ -1,86 +1,76 @@
-import { LockIcon, StarIcon } from "lucide-react"
+import Link from "next/link"
+import { ExternalLinkIcon } from "lucide-react"
 
 import { cardClass } from "../../../_components/dashboard-styles"
-import { ratingBreakdown } from "../../_lib/seller-demo"
+import { ProductThumb } from "../../../_components/product-thumb"
+import { RatingBars } from "@/components/product/rating-bars"
 import { Stars } from "@/components/product/stars"
-import { formatCount } from "@/lib/format"
+import { toQueryString } from "@/lib/helpers/query-string"
+import type { ListQuery } from "@/lib/types/orderTypes"
+import type { RatingTotals, SellerReviewProduct } from "@/lib/types/reviewTypes"
 import { cn } from "@/lib/utils"
 
-/** Average rating and how many reviews gave 5, 4, 3, 2 and 1 stars (demo figures). */
-export function RatingSummary() {
-  const total = ratingBreakdown.reduce((sum, count) => sum + count, 0)
-  const weighted = ratingBreakdown.reduce(
-    (sum, count, index) => sum + count * (5 - index),
-    0
-  )
-  const average = weighted / total
+/** The chosen product with its average rating and the 5 to 1 star bars. */
+export function RatingSummary({
+  product,
+  summary,
+  params,
+}: {
+  product: SellerReviewProduct
+  summary: RatingTotals
+  params: ListQuery
+}) {
+  const { total, average, counts } = summary
 
   return (
     <section
-      aria-label="Rating summary"
+      aria-label={`Rating of ${product.name}`}
       className={cn(
         cardClass,
-        "grid gap-6 p-5 sm:p-6 md:grid-cols-[auto_1fr] md:items-center xl:grid-cols-[auto_1fr_auto]"
+        "grid grid-cols-[112px_minmax(0,1fr)] items-start gap-4 bg-gradient-to-br from-brand-tint to-white p-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-5 sm:p-5 xl:grid-cols-[200px_minmax(0,1fr)_minmax(200px,260px)] xl:items-center"
       )}
     >
-      <div className="flex items-center gap-5">
-        <span className="flex size-24 shrink-0 flex-col items-center justify-center rounded-2xl bg-brand-tint">
-          <span className="font-display text-4xl leading-none font-extrabold text-brand-midnight">
-            {average.toFixed(1)}
-          </span>
-          <StarIcon
-            aria-hidden="true"
-            className="mt-1 size-5 fill-brand-rating text-brand-rating"
-          />
-        </span>
-        <div>
-          <Stars value={average} className="size-6" />
-          <p className="mt-1 font-bold text-brand-midnight">
-            {formatCount(total)} reviews
-          </p>
-          <p className="text-[15px] text-brand-steel">
-            Across all your products
-          </p>
+      <ProductThumb
+        src={product.thumbnailUrl}
+        className="aspect-[4/3] h-auto w-full rounded-xl"
+      />
+      <div className="min-w-0">
+        <h2 className="font-display text-xl leading-snug font-extrabold text-brand-midnight">
+          {product.name}
+        </h2>
+        <p className="mt-2 font-display text-5xl leading-none font-extrabold text-brand-midnight tabular-nums">
+          {total === 0 ? "–" : average.toFixed(1)}
+        </p>
+        <div className="mt-2">
+          <Stars value={average} className="size-5" />
         </div>
+        <p className="mt-1 text-brand-steel">
+          {total} {total === 1 ? "review" : "reviews"}
+        </p>
+        {product.isPublic && (
+          <Link
+            href={`/products/${product.id}`}
+            className="mt-2 inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-brand-teal underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-teal"
+          >
+            View product page
+            <ExternalLinkIcon aria-hidden="true" className="size-4" />
+          </Link>
+        )}
       </div>
-
-      <ul className="space-y-2" aria-label="Reviews by rating">
-        {ratingBreakdown.map((count, index) => {
-          const stars = 5 - index
-          return (
-            <li key={stars} className="flex items-center gap-3 text-[15px]">
-              <span className="flex w-9 shrink-0 items-center gap-1 font-semibold text-brand-midnight">
-                {stars}
-                <StarIcon
-                  aria-hidden="true"
-                  className="size-4 fill-brand-rating text-brand-rating"
-                />
-              </span>
-              <span
-                aria-hidden="true"
-                className="h-2.5 flex-1 overflow-hidden rounded-full bg-brand-border/60"
-              >
-                <span
-                  className="block h-full rounded-full bg-brand-rating"
-                  style={{ width: `${(count / total) * 100}%` }}
-                />
-              </span>
-              <span className="w-8 shrink-0 text-right text-brand-steel tabular-nums">
-                {count}
-              </span>
-            </li>
-          )
-        })}
-      </ul>
-
-      <p className="flex items-start gap-3 rounded-xl bg-brand-porcelain px-4 py-3 text-[15px] text-brand-midnight md:col-span-2 xl:col-span-1 xl:max-w-64">
-        <LockIcon
-          aria-hidden="true"
-          className="mt-0.5 size-5 shrink-0 text-brand-steel"
+      <div className="col-span-2 xl:col-span-1 xl:border-l xl:border-brand-border xl:pl-4">
+        <RatingBars
+          counts={counts}
+          active={params.rating ?? ""}
+          // Keeps the product and the sorting, and goes back to page 1.
+          hrefFor={(rating) =>
+            `/dashboard/seller/reviews${toQueryString({
+              productId: product.id,
+              sort: params.sort,
+              rating,
+            })}`
+          }
         />
-        Reviews are read-only. Only buyers can write them and only admins can
-        remove them.
-      </p>
+      </div>
     </section>
   )
 }

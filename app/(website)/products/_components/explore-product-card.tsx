@@ -44,16 +44,10 @@ export function ExploreProductCard({ product }: { product: PublicProduct }) {
           <p className="truncate text-sm font-semibold text-brand-teal">
             {product.category.name}
           </p>
-          {product.totalReviews > 0 ? (
-            <RatingSummary
-              average={product.averageRating}
-              count={product.totalReviews}
-            />
-          ) : (
-            <span className="shrink-0 text-sm text-brand-steel">
-              No reviews
-            </span>
-          )}
+          <RatingSummary
+            average={product.averageRating}
+            count={product.totalReviews}
+          />
         </div>
 
         <h3

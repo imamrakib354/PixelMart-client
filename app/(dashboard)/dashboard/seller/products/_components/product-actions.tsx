@@ -12,7 +12,6 @@ import {
 import { toast } from "react-toastify"
 
 import { ConfirmDialog } from "../../../_components/confirm-dialog"
-import type { SellerProduct } from "../../_lib/seller-demo"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +19,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import type { SellerProduct } from "@/lib/types/productTypes"
 
 // Explicit colours: the shared menu turns light-on-dark when the system theme is dark.
 const itemClass =
@@ -42,13 +42,16 @@ export function ProductActions({ product }: { product: SellerProduct }) {
           align="end"
           className="w-52 rounded-xl border border-brand-border bg-white p-2 text-brand-midnight shadow-[0_12px_32px_rgba(15,23,42,0.12)] ring-0"
         >
-          <DropdownMenuItem
-            render={<Link href={`/products/${product.id}`} />}
-            className={itemClass}
-          >
-            <EyeIcon aria-hidden="true" />
-            View details
-          </DropdownMenuItem>
+          {/* Only approved products have a public page. */}
+          {product.status === "approved" && (
+            <DropdownMenuItem
+              render={<Link href={`/products/${product.id}`} />}
+              className={itemClass}
+            >
+              <EyeIcon aria-hidden="true" />
+              View details
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem
             onClick={() => toast.info("Editing will be available soon.")}
             className={itemClass}
