@@ -1,39 +1,29 @@
 import { SectionHeader } from "./section-header"
-import { CompactProductCard } from "@/components/product/compact-product-card"
+import { TrendingShowcase } from "./trending-showcase"
 import { Container } from "@/components/shared/container"
-import { Reveal } from "@/components/shared/reveal"
-import { listTrendingProducts } from "../_lib/home"
+import { getHome } from "../_lib/home"
 
-/** Homepage "Trending Products": approved products ranked by total sales, in a 2-column list. */
+/** Homepage "Trending now": the five most bought products this month, one of them shown in detail. */
 export async function TrendingProductsSection() {
-  const products = await listTrendingProducts(4)
+  const { trending: products } = await getHome()
   if (products.length === 0) return null
 
   return (
     <section
       aria-labelledby="trending-products-heading"
-      className="py-8 lg:py-10"
+      className="bg-brand-tint/60 py-12 lg:py-16"
     >
       <Container>
         <SectionHeader
           id="trending-products-heading"
-          title="Trending Products"
-          subtitle="Popular digital products that creators are loving right now."
-          action={{ label: "View all", href: "/products?sort=best-selling" }}
+          title="Trending now"
+          subtitle="The most bought products this month, updated after every paid order."
+          action={{
+            label: "See best sellers",
+            href: "/products?sort=best-selling",
+          }}
         />
-        <ol className="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-5">
-          {products.map((product, index) => (
-            <Reveal
-              as="li"
-              key={product.id}
-              index={index}
-              columns={2}
-              className="h-full"
-            >
-              <CompactProductCard product={product} rank={index + 1} />
-            </Reveal>
-          ))}
-        </ol>
+        <TrendingShowcase products={products} />
       </Container>
     </section>
   )
