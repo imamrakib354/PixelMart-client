@@ -32,6 +32,7 @@ export async function apiFetch(path: string, init: RequestInit = {}) {
     cache: "no-store",
     headers: {
       ...(init.body ? { "Content-Type": "application/json" } : {}),
+      ...init.headers,
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
   })

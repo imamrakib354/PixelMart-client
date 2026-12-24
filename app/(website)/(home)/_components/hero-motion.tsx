@@ -2,7 +2,7 @@
 
 import { m } from "motion/react"
 
-import { heroFade, heroGroup, heroItem } from "@/lib/motion"
+import { heroCard, heroGroup, heroItem } from "@/lib/motion"
 
 // Small client wrappers so the hero itself stays a Server Component.
 // Variants and timing live in lib/motion.ts; the provider (reduced motion, lazy features)
@@ -46,34 +46,23 @@ export function HeroItem({
   )
 }
 
-/** Artwork that fades and rises gently after the headline starts. */
-export function HeroArtwork({ className, children }: ClassProps) {
+/** One banner product: slides in from its side of the screen, one after another. */
+export function HeroCard({
+  index,
+  fromLeft,
+  className,
+  children,
+}: ClassProps & { index: number; fromLeft: boolean }) {
   return (
-    <m.div
+    <m.li
       data-reveal=""
       className={className}
-      variants={heroFade}
-      custom={0.14}
+      variants={heroCard}
+      custom={{ index, fromLeft }}
       initial="hidden"
       animate="visible"
     >
       {children}
-    </m.div>
-  )
-}
-
-/** Search panel that reveals last, after the hero text and artwork. */
-export function SearchReveal({ className, children }: ClassProps) {
-  return (
-    <m.div
-      data-reveal=""
-      className={className}
-      variants={heroFade}
-      custom={0.3}
-      initial="hidden"
-      animate="visible"
-    >
-      {children}
-    </m.div>
+    </m.li>
   )
 }

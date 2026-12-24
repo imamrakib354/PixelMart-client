@@ -54,6 +54,13 @@ export type PublicProduct = {
   createdAt: string
 }
 
+/** A public product with the extra fields the large homepage cards show. */
+export type HomeProduct = PublicProduct & {
+  previewImages: string[]
+  shortDescription: string
+  fileSize: number | null
+}
+
 /** A page of public products with the matching total. */
 export type PublicProductsResult = {
   products: PublicProduct[]

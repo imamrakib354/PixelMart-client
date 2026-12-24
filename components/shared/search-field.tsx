@@ -5,149 +5,209 @@ import { useRouter } from "next/navigation"
 import { m } from "motion/react"
 import {
   ArrowRightIcon,
+  CodeXmlIcon,
   LoaderCircleIcon,
-  SearchIcon,
+  PresentationIcon,
+  ShapesIcon,
+  SparklesIcon,
   XIcon,
 } from "lucide-react"
 
+import { getRecommendations } from "@/lib/actions/ai"
+import { saveAiSearch } from "@/lib/ai-search"
 import { pressTransition } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
-type SearchFieldProps = {
-  /** `hero` is the large overlapping panel; `page` is the Explore header field. */
-  variant?: "hero" | "page"
-  /** Pre-fills the input (e.g. the `search` param on Explore). Pass `key={initialQuery}` to resync on URL change. */
-  initialQuery?: string
-  placeholder?: string
-  /** Route that receives `?search=<keyword>`. */
-  action?: string
-  /** Current query string to keep (Explore filters and sort); the page number is always reset. */
-  keepParams?: string
-  className?: string
-}
+const suggestions = [
+  { label: "Figma UI kits", icon: ShapesIcon },
+  { label: "React dashboards", icon: CodeXmlIcon },
+  { label: "Pitch decks", icon: PresentationIcon },
+]
 
+// `dark` is the large field on the homepage banner, `light` the one on Explore.
 const variants = {
-  hero: {
-    form: "rounded-2xl bg-white p-3 shadow-[0_6px_0_-1px_var(--brand-border),0_24px_48px_-16px_rgb(16_37_53/0.28)]",
-    field: "h-14 md:h-[60px]",
-    button: "h-14 w-14 md:h-[60px] md:w-auto md:px-8 text-base",
+  dark: {
+    form: "h-16 shadow-[0_0_0_2px_rgb(84_225_208/0.55),0_0_44px_2px_rgb(84_225_208/0.4)] sm:h-20",
+    input: "text-base sm:text-xl",
+    button: "size-12 sm:size-14",
+    chips: "mt-7 justify-center",
+    chip: "border-brand-turquoise/45 bg-white/[0.04] px-5 py-2.5 text-white hover:border-brand-turquoise hover:bg-white/10",
+    icon: "text-brand-turquoise",
+    status: "mt-4 text-center text-white",
+    retry: "text-brand-turquoise",
   },
-  page: {
-    form: "rounded-xl border border-brand-border bg-white p-1.5 shadow-[0_1px_2px_rgb(16_37_53/0.06)]",
-    field: "h-12",
-    button: "h-12 w-12 md:w-auto md:px-6 text-[15px]",
+  light: {
+    form: "h-15 border border-brand-border shadow-[0_14px_30px_-14px_rgb(16_37_53/0.25)]",
+    input: "text-base",
+    button: "size-11",
+    chips: "mt-4",
+    chip: "border-brand-border bg-white/80 px-3.5 py-1.5 text-brand-midnight hover:border-brand-teal hover:text-brand-teal",
+    icon: "text-brand-teal",
+    status: "mt-3 text-brand-midnight",
+    retry: "text-brand-teal",
   },
 } as const
 
 /**
- * Reusable product search: trims, then navigates to `/products?search=<keyword>`, keeping
- * `keepParams`. An empty submit removes the current search, or just focuses the field.
+ * The only product search of the public site. The text goes to the AI and its suggestions open on
+ * Explore (`?ai=<id>`). An empty search opens the recommended products instead.
  */
 export function SearchField({
-  variant = "hero",
-  initialQuery = "",
-  placeholder = "Search products, creators, Figma, React, or asset types...",
-  action = "/products",
-  keepParams = "",
+  variant,
   className,
-}: SearchFieldProps) {
+}: {
+  variant: keyof typeof variants
+  className?: string
+}) {
   const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
   const inputId = useId()
-  const [query, setQuery] = useState(initialQuery)
-  const [isPending, startTransition] = useTransition()
+  const [query, setQuery] = useState("")
+  const [error, setError] = useState("")
+  const [isAsking, startAsking] = useTransition()
   const styles = variants[variant]
+
+  function search(text: string) {
+    const message = text.trim()
+    setError("")
+    startAsking(async () => {
+      if (!message) {
+        router.push("/products?for=you")
+        return
+      }
+      const result = await getRecommendations(message).catch(() => ({
+        error: "Could not reach the server. Please try again.",
+      }))
+      if (result.error !== undefined) {
+        setError(result.error)
+        return
+      }
+      const id = String(Date.now())
+      saveAiSearch({ id, message, ...result })
+      router.push(`/products?ai=${id}`)
+    })
+  }
 
   function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault()
-    const keyword = query.trim()
-    const params = new URLSearchParams(keepParams)
+    if (!isAsking) search(query)
+  }
 
-    // Empty submit with no search to remove keeps the user here and returns focus to the field.
-    if (!keyword && !params.has("search")) {
-      inputRef.current?.focus()
-      return
-    }
-
-    if (keyword) params.set("search", keyword)
-    else params.delete("search")
-    params.delete("page")
-    const queryString = params.toString()
-
-    startTransition(() => {
-      router.push(queryString ? `${action}?${queryString}` : action)
-    })
+  function handleSuggestion(label: string) {
+    setQuery(label)
+    search(label)
   }
 
   function handleClear() {
     setQuery("")
+    setError("")
     inputRef.current?.focus()
   }
 
   return (
-    <form
-      role="search"
-      onSubmit={handleSubmit}
-      className={cn(
-        "flex items-center gap-2 transition-shadow duration-150 focus-within:ring-2 focus-within:ring-brand-teal focus-within:ring-offset-0",
-        styles.form,
-        className
-      )}
-    >
-      <div className="relative min-w-0 flex-1">
-        <label htmlFor={inputId} className="sr-only">
-          Search products
-        </label>
-        <SearchIcon
+    <div className={className}>
+      <form
+        role="search"
+        onSubmit={handleSubmit}
+        className={cn(
+          "flex items-center gap-2 rounded-full bg-white pr-2 pl-5 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-brand-turquoise sm:pr-3 sm:pl-7",
+          styles.form
+        )}
+      >
+        <SparklesIcon
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-brand-steel"
+          className="size-6 shrink-0 text-brand-teal"
         />
+        <label htmlFor={inputId} className="sr-only">
+          Search products with AI
+        </label>
         <input
           ref={inputRef}
           id={inputId}
           type="text"
-          inputMode="search"
           enterKeyHint="search"
           autoComplete="off"
+          maxLength={300}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder={placeholder}
+          placeholder="Find a minimal portfolio template for a designer"
           className={cn(
-            "w-full truncate rounded-lg bg-transparent pr-11 pl-12 text-base text-brand-midnight outline-none placeholder:text-brand-steel",
-            styles.field
+            "h-full min-w-0 flex-1 truncate bg-transparent pl-1 font-medium text-brand-midnight outline-none placeholder:font-normal placeholder:text-brand-steel sm:pl-2",
+            styles.input
           )}
         />
-        {query && (
+        {query && !isAsking && (
           <button
             type="button"
             onClick={handleClear}
             aria-label="Clear search"
-            className="absolute top-1/2 right-2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-brand-steel transition-colors duration-150 outline-none hover:bg-brand-tint hover:text-brand-midnight focus-visible:ring-2 focus-visible:ring-brand-teal"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-brand-steel transition-colors duration-150 outline-none hover:bg-brand-tint hover:text-brand-midnight focus-visible:ring-2 focus-visible:ring-brand-teal"
           >
             <XIcon aria-hidden="true" className="size-4" />
           </button>
         )}
-      </div>
+        <m.button
+          type="submit"
+          disabled={isAsking}
+          aria-label="Search"
+          whileTap={{ scale: 0.95, transition: pressTransition }}
+          className={cn(
+            "inline-flex shrink-0 items-center justify-center rounded-full bg-brand-teal text-white transition-colors duration-150 outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 disabled:opacity-80",
+            styles.button
+          )}
+        >
+          {isAsking ? (
+            <LoaderCircleIcon
+              aria-hidden="true"
+              className="size-6 animate-spin motion-reduce:animate-none"
+            />
+          ) : (
+            <ArrowRightIcon aria-hidden="true" className="size-6" />
+          )}
+        </m.button>
+      </form>
 
-      <m.button
-        type="submit"
-        disabled={isPending}
-        whileTap={{ scale: 0.97, transition: pressTransition }}
-        className={cn(
-          "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-teal font-semibold text-white transition-colors duration-150 outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-white active:bg-brand-teal-active disabled:opacity-80",
-          styles.button
+      <p aria-live="polite" className="text-sm font-medium">
+        {isAsking && (
+          <span className={cn("block", styles.status)}>
+            Finding products for you…
+          </span>
         )}
-      >
-        <span className="sr-only md:not-sr-only">Search</span>
-        {isPending ? (
-          <LoaderCircleIcon
-            aria-hidden="true"
-            className="size-5 animate-spin motion-reduce:animate-none"
-          />
-        ) : (
-          <ArrowRightIcon aria-hidden="true" className="size-5" />
+        {error && !isAsking && (
+          <span className={cn("block", styles.status)}>
+            {error}{" "}
+            <button
+              type="button"
+              onClick={() => search(query)}
+              className={cn(
+                "rounded-sm font-semibold underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-current",
+                styles.retry
+              )}
+            >
+              Try again
+            </button>
+          </span>
         )}
-      </m.button>
-    </form>
+      </p>
+
+      <ul className={cn("flex flex-wrap gap-2.5 sm:gap-3", styles.chips)}>
+        {suggestions.map(({ label, icon: Icon }) => (
+          <li key={label}>
+            <button
+              type="button"
+              disabled={isAsking}
+              onClick={() => handleSuggestion(label)}
+              className={cn(
+                "inline-flex items-center gap-2.5 rounded-full border text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise disabled:opacity-70 sm:text-base",
+                styles.chip
+              )}
+            >
+              <Icon aria-hidden="true" className={cn("size-5", styles.icon)} />
+              {label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

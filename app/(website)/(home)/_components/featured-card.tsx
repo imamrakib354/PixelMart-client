@@ -6,7 +6,7 @@ import { SellerAvatar } from "@/components/product/seller-avatar"
 import { HoverCard } from "@/components/shared/hover-card"
 import { formatBdt } from "@/lib/format"
 import { skipImageOptimizer } from "@/lib/image"
-import type { HomeProduct } from "../_lib/home"
+import type { HomeProduct } from "@/lib/types/productTypes"
 
 const imageSizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
 

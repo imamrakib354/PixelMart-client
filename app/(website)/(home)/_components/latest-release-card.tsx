@@ -8,7 +8,7 @@ import { HoverCard } from "@/components/shared/hover-card"
 import { MotionArrow, MotionLink } from "@/components/shared/motion-link"
 import { formatBdt, formatDate, formatFileSize } from "@/lib/format"
 import { skipImageOptimizer } from "@/lib/image"
-import type { HomeProduct } from "../_lib/home"
+import type { HomeProduct } from "@/lib/types/productTypes"
 
 // The two small previews lie on the picture and spread apart on hover.
 const previewPlaces = [

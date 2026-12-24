@@ -72,6 +72,23 @@ export const heroItem: Variants = {
   },
 }
 
+/** Banner product cards: they slide in from their own side of the screen. */
+export const heroCard: Variants = {
+  hidden: ({ fromLeft }: { fromLeft: boolean }) => ({
+    opacity: 0,
+    x: fromLeft ? -60 : 60,
+  }),
+  visible: ({ index }: { index: number }) => ({
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: duration.hero,
+      ease,
+      delay: 0.15 + index * stagger.hero,
+    },
+  }),
+}
+
 /** Card elevation on hover (`px` upward). Used with `whileHover="hover"` on the card. */
 export const liftVariants = (px: number): Variants => ({
   hover: { y: -px, transition: hoverTransition },

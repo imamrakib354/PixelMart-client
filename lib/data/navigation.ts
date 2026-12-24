@@ -1,9 +1,12 @@
 // Public navigation data shared by the navbar, mobile drawer and footer.
+import { HeadphonesIcon, type LucideIcon } from "lucide-react"
 
 /** A single internal link. */
 export type NavLink = {
   label: string
   href: string
+  /** Shown before the label in the navbar and the drawer. */
+  Icon?: LucideIcon
 }
 
 /** Primary links shown in the navbar and the mobile drawer. */
@@ -11,6 +14,7 @@ export const mainNavLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Explore Products", href: "/products" },
   { label: "Become a Seller", href: "/become-a-seller" },
+  { label: "Help Center", href: "/help", Icon: HeadphonesIcon },
 ]
 
 /** Guest authentication links (login is the outline action, register the solid one). */

@@ -1,21 +1,8 @@
-import Link from "next/link"
-
 import { ExploreHeroArt } from "./explore-hero-art"
-import { exploreHref } from "../_lib/explore"
 import { SearchField } from "@/components/shared/search-field"
 
-const popularSearches = ["Figma", "React", "Dashboard", "Icons", "Landing page"]
-
-/** Explore header: mint banner with the title, the search field, quick searches and 3D artwork. */
-export function ExploreHero({
-  search,
-  params,
-}: {
-  /** Current `search` param. */
-  search: string
-  /** Current query string; the search keeps the other filters and the sort. */
-  params: string
-}) {
+/** Explore header: mint banner with the title, the AI search and 3D artwork. */
+export function ExploreHero() {
   return (
     <section
       aria-labelledby="explore-heading"
@@ -44,27 +31,7 @@ export function ExploreHero({
             download and use in your next project.
           </p>
 
-          <SearchField
-            key={search}
-            variant="page"
-            initialQuery={search}
-            keepParams={params}
-            placeholder="Search products, sellers or tags"
-            className="mt-6 max-w-2xl shadow-[0_14px_30px_-14px_rgb(16_37_53/0.25)]"
-          />
-
-          <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-brand-steel">
-            <span>Popular:</span>
-            {popularSearches.map((term) => (
-              <Link
-                key={term}
-                href={exploreHref(params, { search: term })}
-                className="rounded-full bg-white/80 px-3 py-1 font-medium text-brand-midnight ring-1 ring-brand-border transition-colors outline-none hover:bg-white hover:text-brand-teal focus-visible:ring-2 focus-visible:ring-brand-teal"
-              >
-                {term}
-              </Link>
-            ))}
-          </p>
+          <SearchField variant="light" className="mt-6 max-w-2xl" />
         </div>
 
         <ExploreHeroArt />

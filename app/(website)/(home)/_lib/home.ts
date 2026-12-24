@@ -2,16 +2,10 @@ import { cache } from "react"
 
 import { sampleReviews } from "@/lib/data/demo/reviews"
 import { publicFetch } from "@/lib/helpers/api-fetch"
-import type { PublicProduct } from "@/lib/types/productTypes"
+import { getRecommended } from "@/lib/helpers/recommended"
+import type { HomeProduct, PublicProduct } from "@/lib/types/productTypes"
 
 // Homepage data. The API ranks everything (GET /home), so the sections only show what they get.
-
-/** A public product with the extra fields the large homepage cards show. */
-export type HomeProduct = PublicProduct & {
-  previewImages: string[]
-  shortDescription: string
-  fileSize: number | null
-}
 
 /** `monthSales`: how many times it was bought this month. */
 export type TrendingProduct = HomeProduct & { monthSales: number }
@@ -74,4 +68,16 @@ export async function getHomeReviews() {
       review: { ...sampleReviews[index], createdAt: null },
     }))
   return { products, isSample: true }
+}
+
+/** The four products around the banner: the buyer's best picks, or this month's popular products. */
+export async function getHeroProducts() {
+  const { personal, products } = await getRecommended()
+  if (personal) return products.slice(0, 4)
+
+  const { trending, featured } = await getHome()
+  const others = featured.filter(
+    (product) => !trending.some((item) => item.id === product.id)
+  )
+  return [...trending, ...others].slice(0, 4)
 }

@@ -1,92 +1,89 @@
-import Image from "next/image"
+import { Suspense } from "react"
 import { ArrowRightIcon } from "lucide-react"
 
-import { HeroArtwork, HeroItem, HeroStagger, SearchReveal } from "./hero-motion"
+import { HeroProducts } from "./hero-products"
+import { HeroItem, HeroStagger } from "./hero-motion"
 import { MotionArrow, MotionLink } from "@/components/shared/motion-link"
 import { SearchField } from "@/components/shared/search-field"
 
-const container = "mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8"
-
-/** Homepage hero: midnight-to-teal banner with product artwork and the overlapping search panel. */
+/** Homepage banner: the AI search in the middle with four products around it. */
 export function HeroSection() {
   return (
-    <>
-      <section
-        aria-labelledby="hero-heading"
-        className="relative isolate overflow-hidden bg-[image:var(--brand-hero-gradient)]"
+    <section
+      aria-labelledby="hero-heading"
+      className="relative isolate overflow-hidden bg-[#031a2a] lg:flex lg:min-h-[clamp(600px,46vw,820px)] lg:items-center"
+    >
+      <HeroBackground />
+
+      <HeroStagger className="relative z-10 mx-auto flex w-full max-w-[1000px] flex-col items-center px-4 pt-14 text-center sm:px-6 lg:w-[56%] lg:px-0 lg:py-16">
+        <HeroItem
+          as="h1"
+          id="hero-heading"
+          className="font-display text-[42px] leading-[1.05] font-extrabold tracking-[-0.035em] text-white sm:text-6xl lg:text-[clamp(48px,5.1vw,88px)]"
+        >
+          What will you <span className="text-brand-turquoise">create?</span>
+        </HeroItem>
+        <HeroItem
+          as="p"
+          className="mt-4 text-lg text-white/85 lg:text-[clamp(17px,1.5vw,24px)]"
+        >
+          Find the right templates, UI kits and code for your next build.
+        </HeroItem>
+
+        <HeroItem className="mt-9 w-full">
+          <SearchField variant="dark" />
+        </HeroItem>
+
+        <HeroItem className="mt-9">
+          <MotionLink
+            href="/products"
+            className="inline-flex items-center gap-2.5 rounded-sm text-lg font-semibold text-brand-turquoise underline-offset-8 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-turquoise"
+          >
+            Explore all products
+            <MotionArrow>
+              <ArrowRightIcon className="size-5" />
+            </MotionArrow>
+          </MotionLink>
+        </HeroItem>
+      </HeroStagger>
+
+      {/* The banner shows at once; the products join as soon as they are loaded. */}
+      <Suspense fallback={<div className="h-30 sm:h-49 lg:hidden" />}>
+        <HeroProducts />
+      </Suspense>
+    </section>
+  )
+}
+
+/** Decoration only: dots in the corners and a turquoise light rising from the bottom edge. */
+function HeroBackground() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_75%_at_50%_45%,#06384a_0%,transparent_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle,rgb(84_225_208/0.22)_1px,transparent_1.4px)] [mask-image:radial-gradient(ellipse_48%_85%_at_50%_50%,transparent_55%,#000)] bg-[length:18px_18px]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_42%_at_50%_108%,rgb(27_214_184/0.85)_0%,rgb(9_140_132/0.45)_45%,transparent_100%)]" />
+      <svg
+        viewBox="0 0 1600 400"
+        preserveAspectRatio="none"
+        className="absolute inset-x-0 bottom-0 h-1/2 w-full"
       >
-        {/* Decorative geometry (aria-hidden, non-interactive). */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+        <defs>
+          <filter id="hero-glow" x="-10%" y="-50%" width="120%" height="200%">
+            <feGaussianBlur stdDeviation="13" />
+          </filter>
+        </defs>
+        <g
+          fill="none"
+          stroke="#2ff0d0"
+          strokeWidth="9"
+          filter="url(#hero-glow)"
         >
-          <div className="absolute top-0 right-[24%] hidden h-full w-[26%] bg-white/[0.04] [clip-path:polygon(45%_0,100%_0,55%_100%,0_100%)] md:block" />
-          <div className="absolute top-0 right-[6%] hidden h-[70%] w-[14%] bg-brand-turquoise/[0.06] [clip-path:polygon(50%_0,100%_0,50%_100%,0_100%)] md:block" />
-          <div className="absolute top-12 right-[12%] size-2.5 bg-brand-turquoise/60" />
-          <div className="absolute bottom-24 left-[46%] hidden size-2 bg-brand-turquoise/40 md:block" />
-          <div className="absolute top-1/3 left-[3%] hidden size-1.5 bg-brand-turquoise/40 lg:block" />
-        </div>
-
-        <div
-          className={`${container} relative grid items-center gap-6 pt-12 pb-10 md:pb-24 lg:grid-cols-[5fr_6fr] lg:gap-2 lg:pt-14 lg:pb-24`}
-        >
-          <HeroStagger className="relative z-10 flex flex-col items-start">
-            <HeroItem
-              as="h1"
-              id="hero-heading"
-              className="font-display text-[40px] leading-[1.05] font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:text-[clamp(44px,4.4vw,64px)]"
-            >
-              Find your next{" "}
-              <span className="block text-brand-turquoise">
-                creative advantage.
-              </span>
-            </HeroItem>
-
-            <HeroItem
-              as="p"
-              className="mt-6 max-w-[34rem] text-lg leading-relaxed text-white/85 sm:text-[19px]"
-            >
-              Discover premium website templates, UI kits, source code,
-              graphics, and e-books from independent creators.
-              <br className="hidden sm:block" /> Find the right asset for your
-              next project.
-            </HeroItem>
-
-            <HeroItem className="mt-8 w-full sm:w-auto">
-              <MotionLink
-                href="/products"
-                pressScale={0.98}
-                className="inline-flex h-14 w-full items-center justify-center gap-4 rounded-lg bg-brand-turquoise px-7 text-base font-semibold text-brand-midnight transition-colors duration-150 outline-none hover:bg-brand-turquoise-hover focus-visible:ring-2 focus-visible:ring-brand-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-brand-midnight active:bg-brand-turquoise-hover sm:w-auto sm:justify-between"
-              >
-                Explore Products
-                <MotionArrow>
-                  <ArrowRightIcon className="size-5" />
-                </MotionArrow>
-              </MotionLink>
-            </HeroItem>
-          </HeroStagger>
-
-          {/* Lightened + edge-masked so the artwork's dark backdrop melts into the gradient. */}
-          <HeroArtwork className="relative mx-auto w-full max-w-[600px] [mask-image:radial-gradient(ellipse_72%_72%_at_50%_50%,#000_58%,transparent_100%)] mix-blend-lighten lg:mx-0 lg:-my-10 lg:-mr-10 lg:max-w-none xl:-mr-16">
-            <Image
-              src="/assets/Banner-Image.png"
-              alt="Examples of PixelMart products: a website template, a UI kit, source code and an e-book"
-              width={1536}
-              height={1024}
-              priority
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="h-auto w-full"
-            />
-          </HeroArtwork>
-        </div>
-      </section>
-
-      {/* Search sits in normal flow; it overlaps the hero edge from md up via negative margin. */}
-      <div className={`${container} relative z-10 mt-6 pb-16 md:-mt-[42px]`}>
-        <SearchReveal className="mx-auto w-full max-w-[1040px]">
-          <SearchField variant="hero" />
-        </SearchReveal>
-      </div>
-    </>
+          <path d="M360 170C520 330 660 380 800 430" opacity="0.6" />
+          <path d="M1240 170C1080 330 940 380 800 430" opacity="0.6" />
+          <path d="M180 330C420 350 620 390 800 460" opacity="0.4" />
+          <path d="M1420 330C1180 350 980 390 800 460" opacity="0.4" />
+        </g>
+      </svg>
+    </div>
   )
 }

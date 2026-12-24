@@ -31,12 +31,12 @@ const focusRing =
   "outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
 
 const loginButton = cn(
-  "inline-flex h-10 items-center justify-center rounded-lg border-[1.5px] border-brand-teal bg-white px-6 text-[15px] font-semibold text-brand-midnight transition-colors duration-150 hover:bg-brand-tint hover:text-brand-teal-hover active:bg-brand-tint-hover",
+  "inline-flex h-10 items-center justify-center rounded-lg border-[1.5px] border-brand-teal bg-white px-4 text-[15px] font-semibold text-brand-midnight transition-colors duration-150 hover:bg-brand-tint hover:text-brand-teal-hover active:bg-brand-tint-hover xl:px-6",
   focusRing
 )
 
 const registerButton = cn(
-  "inline-flex h-10 items-center justify-center rounded-lg border-[1.5px] border-brand-teal bg-brand-teal px-6 text-[15px] font-semibold text-white transition-[background-color,border-color] duration-150 hover:border-brand-teal-hover hover:bg-brand-teal-hover active:border-brand-teal-active active:bg-brand-teal-active",
+  "inline-flex h-10 items-center justify-center rounded-lg border-[1.5px] border-brand-teal bg-brand-teal px-4 text-[15px] font-semibold text-white transition-[background-color,border-color] duration-150 hover:border-brand-teal-hover hover:bg-brand-teal-hover active:border-brand-teal-active active:bg-brand-teal-active xl:px-6",
   focusRing
 )
 
@@ -57,7 +57,7 @@ export function Navbar() {
         <BrandLogo className="justify-self-start" />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-10">
+          <ul className="flex items-center gap-5 xl:gap-10">
             {mainNavLinks.map((link) => {
               const active = isActivePath(pathname, link.href)
               return (
@@ -66,11 +66,17 @@ export function Navbar() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex h-10 items-center rounded-md px-0.5 text-[16px] font-semibold text-brand-midnight transition-colors duration-150 hover:text-brand-teal-hover",
+                      "relative inline-flex h-10 items-center rounded-md px-0.5 text-[15px] font-semibold whitespace-nowrap text-brand-midnight transition-colors duration-150 hover:text-brand-teal-hover xl:text-[16px]",
                       "after:absolute after:inset-x-0.5 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-brand-teal after:transition-transform after:duration-200 hover:after:scale-x-50 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none",
                       focusRing
                     )}
                   >
+                    {link.Icon && (
+                      <link.Icon
+                        aria-hidden="true"
+                        className="mr-2 size-5 text-brand-teal"
+                      />
+                    )}
                     {link.label}
                   </Link>
                 </li>
@@ -154,6 +160,12 @@ export function Navbar() {
                           focusRing
                         )}
                       >
+                        {link.Icon && (
+                          <link.Icon
+                            aria-hidden="true"
+                            className="mr-2.5 size-5 text-brand-teal"
+                          />
+                        )}
                         {link.label}
                       </SheetClose>
                     </li>
