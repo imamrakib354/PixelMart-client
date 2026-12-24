@@ -1,89 +1,85 @@
-import { Suspense } from "react"
-import { ArrowRightIcon } from "lucide-react"
+import Link from "next/link"
 
-import { HeroProducts } from "./hero-products"
+import { HeroArtwork } from "./hero-artwork"
 import { HeroItem, HeroStagger } from "./hero-motion"
-import { MotionArrow, MotionLink } from "@/components/shared/motion-link"
-import { SearchField } from "@/components/shared/search-field"
+import { HeroPrompt } from "./hero-prompt"
 
-/** Homepage banner: the AI search in the middle with four products around it. */
+/** Homepage hero: the AI prompt in the middle, with product artwork around it. */
 export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-[#031a2a] lg:flex lg:min-h-[clamp(600px,46vw,820px)] lg:items-center"
+      className="group/hero relative isolate overflow-hidden bg-background text-foreground"
     >
       <HeroBackground />
 
-      <HeroStagger className="relative z-10 mx-auto flex w-full max-w-[1000px] flex-col items-center px-4 pt-14 text-center sm:px-6 lg:w-[56%] lg:px-0 lg:py-16">
-        <HeroItem
-          as="h1"
-          id="hero-heading"
-          className="font-display text-[42px] leading-[1.05] font-extrabold tracking-[-0.035em] text-white sm:text-6xl lg:text-[clamp(48px,5.1vw,88px)]"
-        >
-          What will you <span className="text-brand-turquoise">create?</span>
-        </HeroItem>
-        <HeroItem
-          as="p"
-          className="mt-4 text-lg text-white/85 lg:text-[clamp(17px,1.5vw,24px)]"
-        >
-          Find the right templates, UI kits and code for your next build.
-        </HeroItem>
-
-        <HeroItem className="mt-9 w-full">
-          <SearchField variant="dark" />
-        </HeroItem>
-
-        <HeroItem className="mt-9">
-          <MotionLink
-            href="/products"
-            className="inline-flex items-center gap-2.5 rounded-sm text-lg font-semibold text-brand-turquoise underline-offset-8 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-turquoise"
+      <div className="relative mx-auto flex w-full max-w-[1600px] flex-col items-center justify-center gap-10 px-4 pt-12 pb-12 sm:px-6 sm:pt-16 xl:min-h-[720px] xl:py-14">
+        <HeroStagger className="relative z-10 w-full max-w-[640px] text-center">
+          <HeroItem
+            as="h1"
+            id="hero-heading"
+            className="font-display text-[44px] leading-[0.98] font-extrabold tracking-[-0.045em] text-balance sm:text-7xl xl:text-[80px]"
           >
-            Explore all products
-            <MotionArrow>
-              <ArrowRightIcon className="size-5" />
-            </MotionArrow>
-          </MotionLink>
-        </HeroItem>
-      </HeroStagger>
+            What are you building{" "}
+            <span className="dark:text-primary">next?</span>
+          </HeroItem>
+          <HeroItem
+            as="p"
+            className="mx-auto mt-5 max-w-[31em] text-lg text-balance text-muted-foreground"
+          >
+            Describe it in your own words. PixelMart AI finds the templates, UI
+            kits, code and graphics that fit.
+          </HeroItem>
+          <HeroItem className="mt-8 text-left">
+            <HeroPrompt />
+          </HeroItem>
+          <HeroItem className="mt-6 text-muted-foreground">
+            Just looking?{" "}
+            <Link
+              href="/products"
+              className="rounded-sm font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Browse all products
+            </Link>
+          </HeroItem>
+        </HeroStagger>
 
-      {/* The banner shows at once; the products join as soon as they are loaded. */}
-      <Suspense fallback={<div className="h-30 sm:h-49 lg:hidden" />}>
-        <HeroProducts />
-      </Suspense>
+        <HeroArtwork className="w-full max-w-[620px] xl:max-w-none" />
+      </div>
     </section>
   )
 }
 
-/** Decoration only: dots in the corners and a turquoise light rising from the bottom edge. */
+// Coloured squares of the 48px grid, counted from the middle and the top: [column, row, colour].
+const pixels = [
+  [-14, 6, "bg-primary/10"],
+  [-13, 7, "bg-brand-turquoise/35"],
+  [-9, 1, "bg-brand-turquoise/25"],
+  [-8, 7, "bg-primary/8"],
+  [-8, 8, "bg-brand-turquoise/30"],
+  [7, 2, "bg-primary/8"],
+  [8, 1, "bg-brand-turquoise/35"],
+  [8, 11, "bg-brand-turquoise/25"],
+  [12, 6, "bg-brand-turquoise/30"],
+  [13, 7, "bg-primary/10"],
+] as const
+
+/** Decoration only: soft mint light, a fine grid and a few pixels, like the logo. */
 function HeroBackground() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_75%_at_50%_45%,#06384a_0%,transparent_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle,rgb(84_225_208/0.22)_1px,transparent_1.4px)] [mask-image:radial-gradient(ellipse_48%_85%_at_50%_50%,transparent_55%,#000)] bg-[length:18px_18px]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_42%_at_50%_108%,rgb(27_214_184/0.85)_0%,rgb(9_140_132/0.45)_45%,transparent_100%)]" />
-      <svg
-        viewBox="0 0 1600 400"
-        preserveAspectRatio="none"
-        className="absolute inset-x-0 bottom-0 h-1/2 w-full"
-      >
-        <defs>
-          <filter id="hero-glow" x="-10%" y="-50%" width="120%" height="200%">
-            <feGaussianBlur stdDeviation="13" />
-          </filter>
-        </defs>
-        <g
-          fill="none"
-          stroke="#2ff0d0"
-          strokeWidth="9"
-          filter="url(#hero-glow)"
-        >
-          <path d="M360 170C520 330 660 380 800 430" opacity="0.6" />
-          <path d="M1240 170C1080 330 940 380 800 430" opacity="0.6" />
-          <path d="M180 330C420 350 620 390 800 460" opacity="0.4" />
-          <path d="M1420 330C1180 350 980 390 800 460" opacity="0.4" />
-        </g>
-      </svg>
+    <div aria-hidden="true" className="absolute inset-0 -z-10">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_60%_at_12%_30%,#c9f1ea,transparent),radial-gradient(ellipse_40%_60%_at_90%_60%,#cdeef3,transparent),radial-gradient(ellipse_40%_45%_at_80%_5%,#e2f6ee,transparent)] dark:bg-[radial-gradient(ellipse_45%_60%_at_12%_30%,#0b3f45,transparent),radial-gradient(ellipse_40%_60%_at_90%_60%,#0a3546,transparent)]" />
+      <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_46%_60%_at_50%_45%,transparent_35%,#000)]">
+        <div className="absolute inset-0 bg-[linear-gradient(rgb(0_124_121/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(0_124_121/0.06)_1px,transparent_1px)] bg-[length:48px_48px] bg-[position:50%_0] dark:bg-[linear-gradient(rgb(84_225_208/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(84_225_208/0.07)_1px,transparent_1px)]" />
+        {pixels.map(([column, row, color]) => (
+          <span
+            key={`${column} ${row}`}
+            className={`absolute left-1/2 size-12 ${color}`}
+            style={{ marginLeft: column * 48 - 24, top: row * 48 }}
+          />
+        ))}
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-b from-transparent to-background" />
     </div>
   )
 }

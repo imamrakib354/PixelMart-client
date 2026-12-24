@@ -23,7 +23,7 @@ export function ProductCard({
     <HoverCard
       aria-labelledby={titleId}
       lift={4}
-      className="relative flex h-full flex-col rounded-xl border border-brand-border bg-white p-2.5 transition-[box-shadow,border-color] duration-200 ease-out focus-within:border-brand-teal/40 hover:border-brand-teal/40 hover:shadow-[0_8px_20px_-8px_rgb(16_37_53/0.16)]"
+      className="relative flex h-full flex-col rounded-xl border border-border bg-card p-2.5 transition-[box-shadow,border-color] duration-200 ease-out focus-within:border-primary/40 hover:border-primary/40 hover:shadow-[0_8px_20px_-8px_rgb(var(--shadow-ink)/0.16)]"
     >
       <ProductThumbnail
         image={{ url: product.thumbnailUrl }}
@@ -34,16 +34,16 @@ export function ProductCard({
       />
 
       <div className="flex flex-1 flex-col gap-2.5 px-2 pt-3.5 pb-1.5">
-        <p className="text-sm text-brand-steel">{product.category.name}</p>
+        <p className="text-sm text-muted-foreground">{product.category.name}</p>
 
         <h3
           id={titleId}
-          className="line-clamp-2 min-h-[3.1rem] font-display text-lg leading-snug font-bold tracking-tight text-brand-midnight"
+          className="line-clamp-2 min-h-[3.1rem] font-display text-lg leading-snug font-bold tracking-tight text-foreground"
         >
           {/* The ::after overlay makes the whole card clickable; the button below stays above it. */}
           <Link
             href={href}
-            className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-brand-teal"
+            className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring"
           >
             {product.name}
           </Link>
@@ -56,7 +56,7 @@ export function ProductCard({
               image={product.seller.image}
               size={28}
             />
-            <span className="truncate text-sm text-brand-midnight">
+            <span className="truncate text-sm text-foreground">
               {product.seller.name}
             </span>
           </span>
@@ -76,7 +76,7 @@ export function ProductCard({
           href={href}
           aria-label={`View details: ${product.name}`}
           pressScale={0.98}
-          className="relative z-10 mt-auto inline-flex h-11 w-full items-center justify-center rounded-lg border-[1.5px] border-brand-teal bg-white text-[15px] font-semibold text-brand-teal transition-colors duration-150 outline-none hover:bg-brand-tint hover:text-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-white active:bg-brand-tint-hover"
+          className="relative z-10 mt-auto inline-flex h-11 w-full items-center justify-center rounded-lg border-[1.5px] border-primary bg-card text-[15px] font-semibold text-primary transition-colors duration-150 outline-none hover:bg-accent hover:text-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card active:bg-accent-hover"
         >
           View details
         </MotionLink>

@@ -28,7 +28,7 @@ export function ApplicationTable({
     >
       <div className="overflow-x-auto">
         <table className="w-full min-w-[600px] border-collapse">
-          <thead className="border-b border-brand-border bg-brand-porcelain/60">
+          <thead className="border-b border-border bg-surface/60">
             <tr>
               <th scope="col" className={thClass}>
                 Applicant
@@ -44,12 +44,12 @@ export function ApplicationTable({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-brand-border">
+          <tbody className="divide-y divide-border">
             {applications.length === 0 && (
               <tr>
                 <td
                   colSpan={4}
-                  className={`${tdClass} py-10 text-center text-brand-steel`}
+                  className={`${tdClass} py-10 text-center text-muted-foreground`}
                 >
                   No applications here yet.
                 </td>
@@ -61,8 +61,8 @@ export function ApplicationTable({
                 onClick={() => onSelect(application.id)}
                 className={`cursor-pointer ${
                   application.id === selectedId
-                    ? "bg-brand-tint/60"
-                    : "hover:bg-brand-porcelain/60"
+                    ? "bg-accent/60"
+                    : "hover:bg-hover/60"
                 }`}
               >
                 <td className={tdClass}>
@@ -80,7 +80,7 @@ export function ApplicationTable({
                       <span className="block font-bold">
                         {application.applicantName}
                       </span>
-                      <span className="block text-brand-steel">
+                      <span className="block text-muted-foreground">
                         {application.applicantEmail}
                       </span>
                     </span>

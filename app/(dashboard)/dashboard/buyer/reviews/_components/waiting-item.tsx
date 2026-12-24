@@ -21,7 +21,7 @@ export function WaitingItem({
     <article
       className={cn(
         "flex gap-4 border-l-4 px-4 py-5 sm:px-5",
-        open ? "border-brand-teal bg-brand-tint/50" : "border-transparent"
+        open ? "border-primary bg-accent/50" : "border-transparent"
       )}
     >
       <ProductThumb
@@ -31,11 +31,11 @@ export function WaitingItem({
       <div className="min-w-0 flex-1">
         <Link
           href={`/products/${product.id}`}
-          className="font-display text-xl font-extrabold text-brand-midnight underline-offset-4 outline-none hover:underline focus-visible:underline"
+          className="font-display text-xl font-extrabold text-foreground underline-offset-4 outline-none hover:underline focus-visible:underline"
         >
           {product.name}
         </Link>
-        <p className="mt-1 text-[15px] text-brand-steel">
+        <p className="mt-1 text-[15px] text-muted-foreground">
           Bought {formatDate(product.purchasedAt)} · You have not reviewed it
           yet.
         </p>
@@ -43,7 +43,7 @@ export function WaitingItem({
           type="button"
           aria-expanded={open}
           onClick={onWrite}
-          className="mt-3 inline-flex h-11 items-center gap-2 rounded-xl bg-brand-teal px-4 text-[15px] font-semibold text-white outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+          className="mt-3 inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 text-[15px] font-semibold text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <PencilLineIcon aria-hidden="true" className="size-4.5" />
           Write a review

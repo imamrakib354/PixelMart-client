@@ -40,12 +40,12 @@ export function RecentPurchases({
           No purchases yet. Paid orders appear here.
         </p>
       ) : (
-        <ul className="mt-3 divide-y divide-brand-border dark:divide-white/10">
+        <ul className="mt-3 divide-y divide-border">
           {purchases.map((purchase) => (
             <li key={purchase.id}>
               <Link
                 href={`/dashboard/buyer/purchases?search=${purchase.id}`}
-                className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-3.5 transition-colors outline-none hover:bg-brand-tint/50 focus-visible:ring-2 focus-visible:ring-brand-teal sm:gap-4 dark:hover:bg-white/5"
+                className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-3.5 transition-colors outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring sm:gap-4"
               >
                 <ProductThumb
                   src={purchase.items[0].thumbnailUrl}

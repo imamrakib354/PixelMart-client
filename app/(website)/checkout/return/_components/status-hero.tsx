@@ -82,11 +82,11 @@ export function StatusHero({
           )}
         />
         {waiting && (
-          <span className="absolute inset-4 rounded-full border-2 border-dashed border-brand-teal/50 motion-safe:animate-[spin_9s_linear_infinite]" />
+          <span className="absolute inset-4 rounded-full border-2 border-dashed border-primary/50 motion-safe:animate-[spin_9s_linear_infinite]" />
         )}
         <span
           className={cn(
-            "absolute inset-6 flex items-center justify-center rounded-full bg-linear-to-br text-white shadow-[0_18px_30px_-12px] ring-4 ring-white/70 motion-safe:animate-in motion-safe:duration-500 motion-safe:zoom-in-50",
+            "absolute inset-6 flex items-center justify-center rounded-full bg-linear-to-br text-white shadow-[0_18px_30px_-12px] ring-4 ring-white/70 dark:ring-white/15 motion-safe:animate-in motion-safe:duration-500 motion-safe:zoom-in-50",
             tone.orb
           )}
         >
@@ -105,16 +105,16 @@ export function StatusHero({
         ))}
         {celebrate && (
           <>
-            <Sparkle className="top-10 -left-6 size-5 text-amber-400 motion-safe:animate-pulse" />
-            <Sparkle className="top-20 -right-7 size-5 text-amber-400 motion-safe:animate-pulse" />
+            <Sparkle className="top-10 -left-6 size-5 text-warning motion-safe:animate-pulse" />
+            <Sparkle className="top-20 -right-7 size-5 text-warning motion-safe:animate-pulse" />
           </>
         )}
       </div>
 
-      <h1 className="relative mt-2 font-display text-4xl font-extrabold tracking-tight text-brand-midnight sm:text-5xl">
+      <h1 className="relative mt-2 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
         {state.title}
       </h1>
-      <p className="relative mx-auto mt-2 max-w-xl text-lg text-brand-steel">
+      <p className="relative mx-auto mt-2 max-w-xl text-lg text-muted-foreground">
         {state.message}
       </p>
     </header>

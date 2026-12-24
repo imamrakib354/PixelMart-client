@@ -22,7 +22,7 @@ export function RevenuePanel({
   return (
     <section
       aria-labelledby="revenue-heading"
-      className="h-full rounded-2xl p-5 text-white shadow-[0_24px_48px_-28px_rgb(16_37_53/0.8)] sm:p-6"
+      className="h-full rounded-2xl p-5 text-white shadow-[0_24px_48px_-28px_rgb(var(--shadow-ink)/0.8)] sm:p-6"
       style={{ background: "var(--brand-hero-gradient)" }}
     >
       <div className="flex flex-wrap gap-x-10 gap-y-4">

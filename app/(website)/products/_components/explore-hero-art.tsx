@@ -8,7 +8,7 @@ export function ExploreHeroArt() {
       className="pointer-events-none relative hidden h-full min-h-[220px] w-full md:block"
     >
       {/* Soft glow behind the tiles. */}
-      <div className="absolute top-1/2 left-1/2 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/60 blur-3xl" />
+      <div className="absolute top-1/2 left-1/2 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/60 blur-3xl dark:bg-brand-turquoise/20" />
 
       {/* Yellow code tile. */}
       <div className="absolute top-3 left-[6%] flex size-24 -rotate-12 items-center justify-center rounded-3xl bg-gradient-to-br from-amber-200 to-amber-400 shadow-[0_18px_30px_-10px_rgb(180_120_10/0.55),inset_0_2px_0_rgb(255_255_255/0.6),inset_0_-6px_0_rgb(217_150_20/0.35)]">
@@ -32,11 +32,11 @@ export function ExploreHeroArt() {
       </div>
 
       <PlusIcon
-        className="absolute top-2 right-[22%] size-6 text-brand-teal"
+        className="absolute top-2 right-[22%] size-6 text-primary"
         strokeWidth={3}
       />
       <PlusIcon
-        className="absolute bottom-10 left-[22%] size-5 text-brand-teal"
+        className="absolute bottom-10 left-[22%] size-5 text-primary"
         strokeWidth={3}
       />
       <PlusIcon

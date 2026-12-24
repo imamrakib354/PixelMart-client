@@ -12,22 +12,22 @@ const tabs = [
     status: "pending",
     label: "Pending",
     icon: ClockIcon,
-    iconClass: "text-brand-teal",
-    countClass: "bg-white text-brand-midnight",
+    iconClass: "text-primary",
+    countClass: "bg-card text-foreground",
   },
   {
     status: "approved",
     label: "Approved",
     icon: CheckCircle2Icon,
-    iconClass: "text-brand-teal",
-    countClass: "bg-brand-tint text-brand-midnight",
+    iconClass: "text-primary",
+    countClass: "bg-accent text-foreground",
   },
   {
     status: "rejected",
     label: "Rejected",
     icon: XCircleIcon,
-    iconClass: "text-red-500",
-    countClass: "bg-red-50 text-red-600",
+    iconClass: "text-destructive",
+    countClass: "bg-destructive-surface text-destructive",
   },
 ] as const
 
@@ -54,8 +54,8 @@ export function ApplicationTabs({
             aria-current={active ? "page" : undefined}
             className={`inline-flex h-14 items-center justify-center gap-3 rounded-xl px-5 text-lg font-bold transition-colors ${
               active
-                ? "bg-brand-tint text-brand-midnight"
-                : "text-brand-midnight hover:bg-brand-porcelain"
+                ? "bg-accent text-foreground"
+                : "text-foreground hover:bg-hover"
             }`}
           >
             <Icon aria-hidden="true" className={`size-6 ${tab.iconClass}`} />

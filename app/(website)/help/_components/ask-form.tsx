@@ -72,13 +72,13 @@ export function AskForm({
 
           <form
             onSubmit={handleSubmit}
-            className="mt-8 flex flex-col gap-2 rounded-[28px] bg-white p-2.5 shadow-[0_0_0_2px_var(--brand-turquoise),0_0_44px_rgb(84_225_208/0.4)] focus-within:shadow-[0_0_0_4px_var(--brand-turquoise),0_0_54px_rgb(84_225_208/0.55)] sm:flex-row sm:items-center sm:rounded-full"
+            className="mt-8 flex flex-col gap-2 rounded-[28px] bg-card p-2.5 shadow-[0_0_0_2px_var(--brand-turquoise),0_0_44px_rgb(84_225_208/0.4)] focus-within:shadow-[0_0_0_4px_var(--brand-turquoise),0_0_54px_rgb(84_225_208/0.55)] sm:flex-row sm:items-center sm:rounded-full"
           >
             <label className="flex h-14 min-w-0 items-center gap-3.5 pl-4 sm:flex-1 sm:pl-5">
               <span className="sr-only">Your question</span>
               <SearchIcon
                 aria-hidden="true"
-                className="size-6 shrink-0 text-brand-midnight"
+                className="size-6 shrink-0 text-foreground"
               />
               <input
                 name="question"
@@ -86,13 +86,13 @@ export function AskForm({
                 maxLength={300}
                 autoComplete="off"
                 placeholder={example}
-                className="h-full w-full min-w-0 bg-transparent text-base text-ellipsis text-brand-midnight outline-none placeholder:text-brand-steel sm:text-lg"
+                className="h-full w-full min-w-0 bg-transparent text-base text-ellipsis text-foreground outline-none placeholder:text-muted-foreground sm:text-lg"
               />
             </label>
             <button
               type="submit"
               disabled={pending !== ""}
-              className="inline-flex h-14 shrink-0 items-center justify-center gap-2.5 rounded-[20px] bg-brand-teal px-7 text-lg font-semibold text-white transition-colors outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 active:bg-brand-teal-active disabled:opacity-80 sm:rounded-full"
+              className="inline-flex h-14 shrink-0 items-center justify-center gap-2.5 rounded-[20px] bg-primary px-7 text-lg font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active disabled:opacity-80 sm:rounded-full"
             >
               {pending ? (
                 <LoaderCircleIcon
@@ -112,9 +112,9 @@ export function AskForm({
 
       <div
         aria-live="polite"
-        className="rounded-3xl border-[1.5px] border-brand-teal bg-white p-6 shadow-[0_24px_44px_-24px_rgb(16_37_53/0.45)] sm:px-10 sm:py-7"
+        className="rounded-3xl border-[1.5px] border-primary bg-card p-6 shadow-[0_24px_44px_-24px_rgb(var(--shadow-ink)/0.45)] sm:px-10 sm:py-7"
       >
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-brand-steel">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground">
           <Image
             src="/assets/pixelmart-footer-mark.svg"
             alt=""
@@ -122,7 +122,7 @@ export function AskForm({
             height={33}
             unoptimized
           />
-          <span className="border-l border-brand-teal/40 pl-4 font-display text-xl font-bold text-brand-midnight">
+          <span className="border-l border-primary/40 pl-4 font-display text-xl font-bold text-foreground">
             PixelMart AI
           </span>
           {isExample && (
@@ -134,7 +134,7 @@ export function AskForm({
             <button
               type="button"
               onClick={handleClear}
-              className="ml-auto rounded-sm font-semibold text-brand-teal outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-brand-teal"
+              className="ml-auto rounded-sm font-semibold text-primary outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring"
             >
               Clear conversation
             </button>
@@ -142,31 +142,31 @@ export function AskForm({
         </p>
 
         {isExample && (
-          <p className="mt-3 text-lg text-pretty text-brand-midnight">
+          <p className="mt-3 text-lg text-pretty text-foreground">
             Once your payment is confirmed, open My Purchases in your dashboard
             and select Download next to the product.
           </p>
         )}
         {pending && (
           <div className="mt-4">
-            <p className="font-semibold break-words text-brand-teal">
+            <p className="font-semibold break-words text-primary">
               {pending}
             </p>
-            <p className="mt-1.5 text-lg text-brand-steel">
+            <p className="mt-1.5 text-lg text-muted-foreground">
               Finding your answer…
             </p>
           </div>
         )}
-        {error && <p className="mt-4 text-lg text-brand-midnight">{error}</p>}
+        {error && <p className="mt-4 text-lg text-foreground">{error}</p>}
         {chat.length > 0 && (
           <ul className="mt-4 space-y-5">
             {chat.map((item, index) => (
               // Older answers keep their number when a new one is added on top.
               <li key={chat.length - index}>
-                <p className="font-semibold break-words text-brand-teal">
+                <p className="font-semibold break-words text-primary">
                   {item.question}
                 </p>
-                <p className="mt-1.5 text-lg break-words whitespace-pre-line text-brand-midnight">
+                <p className="mt-1.5 text-lg break-words whitespace-pre-line text-foreground">
                   {item.answer}
                 </p>
               </li>
@@ -175,12 +175,12 @@ export function AskForm({
         )}
 
         {isExample ? (
-          <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3 border-t border-brand-border pt-4">
+          <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-4">
             {sources.map(({ label, topic }) => (
               <li key={topic}>
                 <Link
                   href={`/help?topic=${topic}#questions`}
-                  className="inline-flex items-center gap-2.5 rounded-sm font-semibold text-brand-teal outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-brand-teal"
+                  className="inline-flex items-center gap-2.5 rounded-sm font-semibold text-primary outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <FileTextIcon aria-hidden="true" className="size-5" />
                   {label}
@@ -189,7 +189,7 @@ export function AskForm({
             ))}
           </ul>
         ) : (
-          <p className="mt-5 border-t border-brand-border pt-4 text-sm text-brand-steel">
+          <p className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">
             AI answers can be wrong. Do not share personal, payment or password
             information here.
           </p>

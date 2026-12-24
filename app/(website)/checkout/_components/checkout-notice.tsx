@@ -17,17 +17,17 @@ export function CheckoutNotice({
 }) {
   return (
     <Container className="flex justify-center py-16">
-      <div className="w-full max-w-lg rounded-2xl border border-brand-border bg-white p-8 text-center">
-        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-brand-tint text-brand-teal">
+      <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-8 text-center">
+        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-accent text-primary">
           <ShoppingBagIcon aria-hidden="true" className="size-7" />
         </span>
-        <h1 className="mt-4 font-display text-2xl font-extrabold text-brand-midnight">
+        <h1 className="mt-4 font-display text-2xl font-extrabold text-foreground">
           {title}
         </h1>
-        <p className="mt-2 text-brand-steel">{message}</p>
+        <p className="mt-2 text-muted-foreground">{message}</p>
         <Link
           href={href}
-          className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-brand-teal px-6 font-bold text-white transition-colors outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+          className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 font-bold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           {linkLabel}
           <ArrowRightIcon aria-hidden="true" className="size-5" />

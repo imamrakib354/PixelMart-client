@@ -3,7 +3,7 @@ import Link from "next/link"
 import { exploreHref, priceRanges } from "../_lib/explore"
 
 const inputClass =
-  "h-11 w-full rounded-lg border border-brand-border bg-white pr-3 pl-8 text-[15px] text-brand-midnight tabular-nums outline-none [color-scheme:light] placeholder:text-brand-steel focus-visible:border-brand-teal focus-visible:ring-2 focus-visible:ring-brand-teal/30"
+  "h-11 w-full rounded-lg border border-input bg-field pr-3 pl-8 text-[15px] text-foreground tabular-nums outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30"
 
 /** Min and max price inputs in BDT (fields `minPrice` / `maxPrice`) plus quick-range links. */
 export function PriceFields({
@@ -22,7 +22,7 @@ export function PriceFields({
           <span className="sr-only">Minimum price (BDT)</span>
           <span
             aria-hidden="true"
-            className="absolute top-1/2 left-3 -translate-y-1/2 text-brand-steel"
+            className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
           >
             ৳
           </span>
@@ -38,14 +38,14 @@ export function PriceFields({
             className={inputClass}
           />
         </label>
-        <span aria-hidden="true" className="text-brand-steel">
+        <span aria-hidden="true" className="text-muted-foreground">
           –
         </span>
         <label className="relative flex-1">
           <span className="sr-only">Maximum price (BDT)</span>
           <span
             aria-hidden="true"
-            className="absolute top-1/2 left-3 -translate-y-1/2 text-brand-steel"
+            className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
           >
             ৳
           </span>
@@ -75,8 +75,8 @@ export function PriceFields({
                 aria-current={active ? "true" : undefined}
                 className={
                   active
-                    ? "inline-block rounded-full border border-brand-teal bg-brand-tint px-3 py-1.5 text-sm font-semibold text-brand-teal-hover outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
-                    : "inline-block rounded-full border border-brand-border bg-brand-porcelain px-3 py-1.5 text-sm font-medium text-brand-midnight transition-colors outline-none hover:border-brand-teal/50 hover:bg-brand-tint focus-visible:ring-2 focus-visible:ring-brand-teal"
+                    ? "inline-block rounded-full border border-primary bg-accent px-3 py-1.5 text-sm font-semibold text-accent-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    : "inline-block rounded-full border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground transition-colors outline-none hover:border-primary/50 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
                 }
               >
                 {range.label}

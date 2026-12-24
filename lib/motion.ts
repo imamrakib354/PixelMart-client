@@ -72,20 +72,14 @@ export const heroItem: Variants = {
   },
 }
 
-/** Banner product cards: they slide in from their own side of the screen. */
-export const heroCard: Variants = {
-  hidden: ({ fromLeft }: { fromLeft: boolean }) => ({
-    opacity: 0,
-    x: fromLeft ? -60 : 60,
-  }),
-  visible: ({ index }: { index: number }) => ({
+/** Hero artwork: each piece settles into place, one after another (`custom` is its index). */
+export const heroPiece: Variants = {
+  hidden: { opacity: 0, y: 36, scale: 0.94 },
+  visible: (index: number) => ({
     opacity: 1,
-    x: 0,
-    transition: {
-      duration: duration.hero,
-      ease,
-      delay: 0.15 + index * stagger.hero,
-    },
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.7, ease, delay: 0.15 + index * 0.09 },
   }),
 }
 

@@ -21,15 +21,15 @@ import type { AdminPayment, AdminPaymentDetail } from "@/lib/types/orderTypes"
 import type { ActionResult } from "@/lib/types/productTypes"
 import { cn } from "@/lib/utils"
 
-const headingClass = "font-display text-lg font-extrabold text-brand-midnight"
+const headingClass = "font-display text-lg font-extrabold text-foreground"
 
 const dots = {
-  done: { icon: CheckIcon, className: "bg-brand-teal text-white" },
-  waiting: { icon: ClockIcon, className: "bg-amber-100 text-amber-700" },
-  failed: { icon: XIcon, className: "bg-red-100 text-red-600" },
+  done: { icon: CheckIcon, className: "bg-primary text-primary-foreground" },
+  waiting: { icon: ClockIcon, className: "bg-warning-surface text-warning" },
+  failed: { icon: XIcon, className: "bg-destructive-surface-hover text-destructive" },
   upcoming: {
     icon: null,
-    className: "border-2 border-dashed border-brand-border bg-white",
+    className: "border-2 border-dashed border-border bg-card",
   },
 } as const
 
@@ -43,7 +43,7 @@ function Step({ step, last }: { step: ActivityStep; last: boolean }) {
           aria-hidden="true"
           className={cn(
             "absolute top-7 bottom-0 left-[13px] w-0.5",
-            step.state === "done" ? "bg-brand-teal" : "bg-brand-border"
+            step.state === "done" ? "bg-primary" : "bg-border"
           )}
         />
       )}
@@ -61,20 +61,20 @@ function Step({ step, last }: { step: ActivityStep; last: boolean }) {
           className={cn(
             "text-[15px] font-semibold",
             step.state === "upcoming"
-              ? "text-brand-steel"
-              : "text-brand-midnight"
+              ? "text-muted-foreground"
+              : "text-foreground"
           )}
         >
           {step.label}
         </p>
         {step.note && (
-          <p className="text-sm text-brand-steel tabular-nums">{step.note}</p>
+          <p className="text-sm text-muted-foreground tabular-nums">{step.note}</p>
         )}
       </div>
       {step.at && (
         <time
           dateTime={step.at}
-          className="shrink-0 pt-1 text-sm text-brand-steel tabular-nums"
+          className="shrink-0 pt-1 text-sm text-muted-foreground tabular-nums"
         >
           {formatTime(step.at)}
         </time>
@@ -91,10 +91,10 @@ function Check({ ok, label }: { ok: boolean | null; label: string }) {
       className={cn(
         "flex items-center gap-2 text-[15px] font-semibold",
         ok === null
-          ? "text-brand-steel"
+          ? "text-muted-foreground"
           : ok
-            ? "text-emerald-700"
-            : "text-red-700"
+            ? "text-success"
+            : "text-destructive-strong"
       )}
     >
       <Icon aria-hidden="true" className="size-4 shrink-0" />
@@ -108,7 +108,7 @@ function Audit({ payment }: { payment: AdminPaymentDetail }) {
   const { order } = payment
   if (!order) {
     return (
-      <p className="text-[15px] text-brand-steel">
+      <p className="text-[15px] text-muted-foreground">
         The order of this payment was not found.
       </p>
     )
@@ -132,15 +132,15 @@ function Audit({ payment }: { payment: AdminPaymentDetail }) {
   ]
 
   return (
-    <div className="divide-y divide-brand-border [&>*]:py-4 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+    <div className="divide-y divide-border [&>*]:py-4 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
       <ul className="space-y-2.5">
         {order.items.map((line) => (
           <li key={line.productId} className="flex items-center gap-3">
             <ProductThumb src={line.thumbnailUrl} className="h-14 w-[88px]" />
-            <p className="min-w-0 flex-1 text-[15px] font-bold text-brand-midnight">
+            <p className="min-w-0 flex-1 text-[15px] font-bold text-foreground">
               {line.name}
             </p>
-            <p className="text-[15px] font-semibold text-brand-midnight tabular-nums">
+            <p className="text-[15px] font-semibold text-foreground tabular-nums">
               {formatBdt(line.sellingPricePaisa)}
             </p>
           </li>
@@ -148,8 +148,8 @@ function Audit({ payment }: { payment: AdminPaymentDetail }) {
       </ul>
 
       <p className="flex items-baseline justify-between">
-        <span className="text-lg font-bold text-brand-midnight">Total</span>
-        <span className="font-display text-2xl font-extrabold text-brand-midnight">
+        <span className="text-lg font-bold text-foreground">Total</span>
+        <span className="font-display text-2xl font-extrabold text-foreground">
           {formatBdt(order.totalPaisa)}
         </span>
       </p>
@@ -169,11 +169,11 @@ function Audit({ payment }: { payment: AdminPaymentDetail }) {
 
       <section aria-label="Gateway check">
         <h3 className={cn(headingClass, "mb-3")}>Gateway check</h3>
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl bg-brand-porcelain/70 p-4">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl bg-surface/70 p-4">
           {gatewayFacts.map((fact) => (
             <div key={fact.label} className="min-w-0">
-              <dt className="text-sm text-brand-steel">{fact.label}</dt>
-              <dd className="text-[15px] font-semibold break-all text-brand-midnight">
+              <dt className="text-sm text-muted-foreground">{fact.label}</dt>
+              <dd className="text-[15px] font-semibold break-all text-foreground">
                 {fact.value}
               </dd>
             </div>
@@ -211,17 +211,17 @@ export function ValidationDetails({
   onClose: () => void
 }) {
   return (
-    <div className="divide-y divide-brand-border px-5 py-5 [&>*]:py-4 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+    <div className="divide-y divide-border px-5 py-5 [&>*]:py-4 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
       <div>
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-display text-2xl font-extrabold text-brand-midnight">
+          <h2 className="font-display text-2xl font-extrabold text-foreground">
             Payment details
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close payment details"
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-brand-steel transition-colors outline-none hover:bg-brand-porcelain hover:text-brand-midnight focus-visible:ring-2 focus-visible:ring-brand-teal"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors outline-none hover:bg-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <XIcon aria-hidden="true" className="size-5" />
           </button>
@@ -231,45 +231,45 @@ export function ValidationDetails({
           <PaymentStatusPill status={payment.status} />
           <span
             aria-hidden="true"
-            className="h-5 border-l border-brand-border"
+            className="h-5 border-l border-border"
           />
-          <span className="flex items-center gap-1 font-bold text-brand-midnight tabular-nums">
+          <span className="flex items-center gap-1 font-bold text-foreground tabular-nums">
             {payment.transactionId}
             <CopyButton value={payment.transactionId} label="Transaction ID" />
           </span>
         </div>
 
         <div className="mt-3 flex flex-wrap items-start gap-x-5 gap-y-3 text-[15px]">
-          <p className="flex items-center gap-2 text-brand-midnight">
+          <p className="flex items-center gap-2 text-foreground">
             <CalendarDaysIcon
               aria-hidden="true"
-              className="size-5 text-brand-steel"
+              className="size-5 text-muted-foreground"
             />
             {formatDate(payment.createdAt)}
           </p>
           <div className="flex min-w-0 items-start gap-2">
             <UserRoundIcon
               aria-hidden="true"
-              className="mt-0.5 size-5 shrink-0 text-brand-steel"
+              className="mt-0.5 size-5 shrink-0 text-muted-foreground"
             />
             <p className="min-w-0">
-              <span className="block font-bold text-brand-midnight">
+              <span className="block font-bold text-foreground">
                 {payment.buyer.name}
               </span>
-              <span className="block text-sm break-all text-brand-steel">
+              <span className="block text-sm break-all text-muted-foreground">
                 {payment.buyer.email}
               </span>
             </p>
           </div>
         </div>
 
-        <p className="mt-3 flex items-center gap-1 text-sm text-brand-steel">
+        <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
           Order {shortOrderId(payment.orderId)}
           <CopyButton value={payment.orderId} label="Order ID" />
         </p>
 
         {payment.status === "review" && (
-          <p className="mt-3 flex items-start gap-2.5 rounded-xl bg-violet-50 px-3.5 py-2.5 text-sm text-violet-900">
+          <p className="mt-3 flex items-start gap-2.5 rounded-xl bg-highlight-surface px-3.5 py-2.5 text-sm text-highlight">
             <CircleAlertIcon
               aria-hidden="true"
               className="mt-0.5 size-4 shrink-0"
@@ -287,7 +287,7 @@ export function ValidationDetails({
           <Skeleton className="h-64 w-full rounded-xl" />
         </div>
       ) : result.error !== undefined ? (
-        <p role="alert" className="text-red-600">
+        <p role="alert" className="text-destructive">
           {result.error}
         </p>
       ) : (

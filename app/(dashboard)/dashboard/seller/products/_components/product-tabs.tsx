@@ -14,30 +14,30 @@ import type { SellerProductsResult } from "@/lib/types/productTypes"
 import { cn } from "@/lib/utils"
 
 const tabs = [
-  { key: "all", label: "All", icon: LayersIcon, iconClass: "text-brand-teal" },
+  { key: "all", label: "All", icon: LayersIcon, iconClass: "text-primary" },
   {
     key: "approved",
     label: "Approved",
     icon: CheckCircle2Icon,
-    iconClass: "text-emerald-600",
+    iconClass: "text-success",
   },
   {
     key: "pending",
     label: "Pending",
     icon: ClockIcon,
-    iconClass: "text-amber-600",
+    iconClass: "text-warning",
   },
   {
     key: "rejected",
     label: "Rejected",
     icon: XCircleIcon,
-    iconClass: "text-red-500",
+    iconClass: "text-destructive",
   },
   {
     key: "archived",
     label: "Archived",
     icon: ArchiveIcon,
-    iconClass: "text-brand-steel",
+    iconClass: "text-muted-foreground",
   },
 ] as const
 
@@ -74,10 +74,10 @@ export function ProductTabs({
             scroll={false}
             aria-current={active ? "true" : undefined}
             className={cn(
-              "inline-flex h-14 items-center justify-center gap-2.5 rounded-xl px-2 text-base font-bold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal sm:text-lg",
+              "inline-flex h-14 items-center justify-center gap-2.5 rounded-xl px-2 text-base font-bold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-lg",
               active
-                ? "bg-brand-tint text-brand-midnight"
-                : "text-brand-midnight hover:bg-brand-porcelain"
+                ? "bg-accent text-foreground"
+                : "text-foreground hover:bg-hover"
             )}
           >
             <Icon
@@ -89,10 +89,10 @@ export function ProductTabs({
               className={cn(
                 "rounded-full px-2.5 py-0.5 text-[15px]",
                 active
-                  ? "bg-white"
+                  ? "bg-card"
                   : key === "rejected"
-                    ? "bg-red-50 text-red-600"
-                    : "bg-brand-tint"
+                    ? "bg-destructive-surface text-destructive"
+                    : "bg-accent"
               )}
             >
               {counts[key]}

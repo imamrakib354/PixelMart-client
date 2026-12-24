@@ -15,10 +15,10 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           {"[data-reveal]{opacity:1!important;transform:none!important}"}
         </style>
       </noscript>
-      <div className="flex min-h-dvh flex-col bg-brand-porcelain text-brand-midnight">
+      <div className="flex min-h-dvh flex-col bg-background text-foreground">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-teal focus:px-4 focus:py-2 focus:font-semibold focus:text-white focus:ring-2 focus:ring-brand-turquoise focus:ring-offset-2 focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-primary-foreground focus:ring-2 focus:ring-brand-turquoise focus:ring-offset-2 focus:outline-none"
         >
           Skip to content
         </a>

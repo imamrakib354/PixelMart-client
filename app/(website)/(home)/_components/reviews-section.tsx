@@ -12,7 +12,7 @@ export async function ReviewsSection() {
       <Container>
         <ReviewsSlider products={products} />
         {isSample && (
-          <p className="mt-3 text-right text-xs text-brand-steel">
+          <p className="mt-3 text-right text-xs text-muted-foreground">
             Sample reviews. Real ones appear here once buyers publish them.
           </p>
         )}

@@ -18,36 +18,36 @@ const tabs = [
     status: "all",
     label: "All",
     icon: LayersIcon,
-    iconClass: "text-brand-teal",
-    countClass: "bg-brand-tint text-brand-midnight",
+    iconClass: "text-primary",
+    countClass: "bg-accent text-foreground",
   },
   {
     status: "pending",
     label: "Pending",
     icon: ClockIcon,
-    iconClass: "text-brand-teal",
-    countClass: "bg-brand-tint text-brand-midnight",
+    iconClass: "text-primary",
+    countClass: "bg-accent text-foreground",
   },
   {
     status: "approved",
     label: "Approved",
     icon: CheckCircle2Icon,
-    iconClass: "text-brand-teal",
-    countClass: "bg-brand-tint text-brand-midnight",
+    iconClass: "text-primary",
+    countClass: "bg-accent text-foreground",
   },
   {
     status: "rejected",
     label: "Rejected",
     icon: XCircleIcon,
-    iconClass: "text-red-500",
-    countClass: "bg-red-50 text-red-600",
+    iconClass: "text-destructive",
+    countClass: "bg-destructive-surface text-destructive",
   },
   {
     status: "archived",
     label: "Archived",
     icon: ArchiveIcon,
-    iconClass: "text-brand-steel",
-    countClass: "bg-brand-tint text-brand-midnight",
+    iconClass: "text-muted-foreground",
+    countClass: "bg-accent text-foreground",
   },
 ] as const
 
@@ -89,8 +89,8 @@ export function ProductTabs({
               aria-current={active ? "page" : undefined}
               className={`inline-flex h-14 items-center justify-center gap-2 rounded-xl px-2 text-base font-bold transition-colors sm:gap-3 sm:px-5 sm:text-lg ${
                 active
-                  ? "bg-brand-tint text-brand-midnight"
-                  : "text-brand-midnight hover:bg-brand-porcelain"
+                  ? "bg-accent text-foreground"
+                  : "text-foreground hover:bg-hover"
               }`}
             >
               <Icon
@@ -100,7 +100,7 @@ export function ProductTabs({
               {label}
               <span
                 className={`rounded-full px-2.5 py-0.5 text-[15px] sm:px-3 sm:text-base ${
-                  active ? "bg-white text-brand-midnight" : countClass
+                  active ? "bg-card text-foreground" : countClass
                 }`}
               >
                 {stats[tabStatus]}

@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Product details" }
 const backLink = (
   <Link
     href="/dashboard/admin/products"
-    className="inline-flex items-center gap-2 font-semibold text-brand-teal hover:text-brand-teal-hover"
+    className="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary-hover"
   >
     <ArrowLeftIcon aria-hidden="true" className="size-4" />
     Back to Product Management
@@ -35,7 +35,7 @@ export default async function AdminProductDetailsPage({
     return (
       <div className="space-y-5">
         {backLink}
-        <p className={`${cardClass} p-6 text-red-600`}>{result.error}</p>
+        <p className={`${cardClass} p-6 text-destructive`}>{result.error}</p>
       </div>
     )
   }
@@ -47,13 +47,13 @@ export default async function AdminProductDetailsPage({
       ? {
           title: "Rejection reason",
           text: product.rejectionReason,
-          box: "bg-red-50",
+          box: "bg-destructive-surface",
         }
       : product.status === "archived"
         ? {
             title: "Archive reason",
             text: product.archiveReason,
-            box: "bg-slate-100",
+            box: "bg-neutral-surface",
           }
         : null
 
@@ -95,7 +95,7 @@ export default async function AdminProductDetailsPage({
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className={`relative block aspect-[16/10] overflow-hidden rounded-xl bg-brand-tint ${
+                className={`relative block aspect-[16/10] overflow-hidden rounded-xl bg-accent ${
                   index === 0 ? "col-span-2 sm:col-span-3" : ""
                 }`}
               >
@@ -112,32 +112,32 @@ export default async function AdminProductDetailsPage({
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-extrabold text-brand-midnight">
+            <h2 className="font-display text-xl font-extrabold text-foreground">
               Short description
             </h2>
-            <p className="mt-2 text-base text-brand-steel">
+            <p className="mt-2 text-base text-muted-foreground">
               {product.shortDescription}
             </p>
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-extrabold text-brand-midnight">
+            <h2 className="font-display text-xl font-extrabold text-foreground">
               Full description
             </h2>
-            <p className="mt-2 text-base whitespace-pre-line text-brand-steel">
+            <p className="mt-2 text-base whitespace-pre-line text-muted-foreground">
               {product.fullDescription}
             </p>
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-extrabold text-brand-midnight">
+            <h2 className="font-display text-xl font-extrabold text-foreground">
               Tags
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {product.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-full bg-brand-tint px-3 py-1 text-sm font-semibold text-brand-midnight"
+                  className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-foreground"
                 >
                   {tag}
                 </li>
@@ -149,20 +149,20 @@ export default async function AdminProductDetailsPage({
         <aside className={`${cardClass} space-y-5 p-5 sm:p-6`}>
           {reason && (
             <div className={`rounded-lg px-4 py-3 ${reason.box}`}>
-              <p className="font-bold text-brand-midnight">{reason.title}</p>
-              <p className="mt-1 text-[15px] break-words text-brand-steel">
+              <p className="font-bold text-foreground">{reason.title}</p>
+              <p className="mt-1 text-[15px] break-words text-muted-foreground">
                 {reason.text ?? "No reason recorded."}
               </p>
             </div>
           )}
-          <dl className="divide-y divide-brand-border">
+          <dl className="divide-y divide-border">
             {details.map(([label, value]) => (
               <div
                 key={label}
                 className="flex justify-between gap-4 py-3 text-[15px]"
               >
-                <dt className="text-brand-steel">{label}</dt>
-                <dd className="text-right font-semibold break-all text-brand-midnight">
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="text-right font-semibold break-all text-foreground">
                   {value}
                 </dd>
               </div>

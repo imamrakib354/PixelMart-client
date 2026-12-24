@@ -7,10 +7,10 @@ export function SellerApplyView({ email }: { email: string }) {
   return (
     <div className="mx-auto w-full max-w-[1100px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <Reveal className="text-center">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-brand-midnight sm:text-4xl">
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           Create your seller store
         </h1>
-        <p className="mt-3 text-base text-brand-steel">
+        <p className="mt-3 text-base text-muted-foreground">
           Apply to become a seller on PixelMart. Fill in the details below to
           submit your application.
         </p>

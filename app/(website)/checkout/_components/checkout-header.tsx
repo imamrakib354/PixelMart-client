@@ -4,7 +4,7 @@ import { CheckIcon, ChevronRightIcon, LockIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const linkClass =
-  "rounded-sm font-medium text-brand-teal outline-none hover:text-brand-teal-hover hover:underline focus-visible:ring-2 focus-visible:ring-brand-teal"
+  "rounded-sm font-medium text-primary outline-none hover:text-primary-hover hover:underline focus-visible:ring-2 focus-visible:ring-ring"
 
 const steps = ["Product", "Payment", "Download"]
 
@@ -25,7 +25,7 @@ export function CheckoutHeader({
           </li>
           <ChevronRightIcon
             aria-hidden="true"
-            className="hidden size-4 shrink-0 text-brand-steel sm:block"
+            className="hidden size-4 shrink-0 text-muted-foreground sm:block"
           />
           {items.length === 1 && (
             <>
@@ -39,18 +39,18 @@ export function CheckoutHeader({
               </li>
               <ChevronRightIcon
                 aria-hidden="true"
-                className="size-4 shrink-0 text-brand-steel"
+                className="size-4 shrink-0 text-muted-foreground"
               />
             </>
           )}
-          <li aria-current="page" className="shrink-0 text-brand-midnight">
+          <li aria-current="page" className="shrink-0 text-foreground">
             Checkout
           </li>
         </ol>
       </nav>
 
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <h1 className="font-display text-4xl font-extrabold tracking-tight text-brand-midnight">
+        <h1 className="font-display text-4xl font-extrabold tracking-tight text-foreground">
           Checkout
         </h1>
 
@@ -64,17 +64,17 @@ export function CheckoutHeader({
               {index > 0 && (
                 <span
                   aria-hidden="true"
-                  className="h-px w-5 bg-brand-border sm:w-8"
+                  className="h-px w-5 bg-border sm:w-8"
                 />
               )}
               <span
                 aria-hidden="true"
                 className={cn(
                   "flex size-6 items-center justify-center rounded-full text-xs font-bold",
-                  index === 0 && "bg-brand-tint text-brand-teal-hover",
-                  index === 1 && "bg-brand-teal text-white",
+                  index === 0 && "bg-accent text-accent-foreground",
+                  index === 1 && "bg-primary text-primary-foreground",
                   index === 2 &&
-                    "border border-brand-border bg-white text-brand-steel"
+                    "border border-border bg-card text-muted-foreground"
                 )}
               >
                 {index === 0 ? <CheckIcon className="size-3.5" /> : index + 1}
@@ -82,7 +82,7 @@ export function CheckoutHeader({
               <span
                 className={cn(
                   "font-semibold",
-                  index === 1 ? "text-brand-midnight" : "text-brand-steel"
+                  index === 1 ? "text-foreground" : "text-muted-foreground"
                 )}
               >
                 {step}
@@ -91,7 +91,7 @@ export function CheckoutHeader({
           ))}
         </ol>
 
-        <span className="inline-flex items-center gap-2 rounded-xl bg-brand-tint px-3.5 py-2 text-sm font-bold text-brand-teal-hover">
+        <span className="inline-flex items-center gap-2 rounded-xl bg-accent px-3.5 py-2 text-sm font-bold text-accent-foreground">
           <LockIcon aria-hidden="true" className="size-4" />
           Secure checkout
         </span>

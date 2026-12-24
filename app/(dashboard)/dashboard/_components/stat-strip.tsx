@@ -4,11 +4,11 @@ import { cardClass } from "./dashboard-styles"
 import { cn } from "@/lib/utils"
 
 const tones = {
-  teal: "bg-brand-tint text-brand-teal",
-  violet: "bg-violet-50 text-violet-600",
-  orange: "bg-orange-50 text-orange-600",
-  green: "bg-emerald-50 text-emerald-600",
-  red: "bg-red-50 text-red-600",
+  teal: "bg-accent text-primary",
+  violet: "bg-highlight-surface text-highlight",
+  orange: "bg-orange-50 text-orange-600 dark:bg-orange-400/15 dark:text-orange-300",
+  green: "bg-success-surface text-success",
+  red: "bg-destructive-surface text-destructive",
 } as const
 
 export type Stat = {
@@ -37,7 +37,7 @@ export function StatStrip({
     <dl
       className={cn(
         cardClass,
-        "grid grid-cols-1 gap-px overflow-hidden bg-brand-border",
+        "grid grid-cols-1 gap-px overflow-hidden bg-border",
         className
       )}
     >
@@ -45,7 +45,7 @@ export function StatStrip({
         ({ label, value, icon: Icon, tone, trend, note, highlight }) => (
           <div
             key={label}
-            className="flex items-center gap-4 bg-white px-5 py-5"
+            className="flex items-center gap-4 bg-card px-5 py-5"
           >
             <span
               className={cn(
@@ -56,23 +56,23 @@ export function StatStrip({
               <Icon aria-hidden="true" className="size-7" />
             </span>
             <div className="min-w-0 flex-1">
-              <dt className="text-[15px] text-brand-steel">{label}</dt>
+              <dt className="text-[15px] text-muted-foreground">{label}</dt>
               <dd
                 className={cn(
                   "font-display text-[28px] leading-tight font-extrabold tracking-tight tabular-nums",
-                  highlight ? "text-brand-teal-hover" : "text-brand-midnight"
+                  highlight ? "text-accent-foreground" : "text-foreground"
                 )}
               >
                 {value}
               </dd>
               {trend && (
-                <p className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-emerald-600">
+                <p className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-success">
                   <ArrowUpRightIcon aria-hidden="true" className="size-4" />
                   {trend}
                 </p>
               )}
               {note && (
-                <p className="mt-0.5 text-sm text-brand-steel">{note}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">{note}</p>
               )}
             </div>
           </div>

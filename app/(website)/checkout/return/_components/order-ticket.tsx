@@ -10,11 +10,11 @@ import type { Gateway, PaymentInfo } from "@/lib/types/paymentTypes"
 import { cn } from "@/lib/utils"
 
 const pillTones: Record<Tone, string> = {
-  success: "bg-emerald-50 text-emerald-700",
-  danger: "bg-red-50 text-red-700",
-  warning: "bg-amber-50 text-amber-800",
-  info: "bg-brand-tint text-brand-teal-hover",
-  neutral: "bg-slate-100 text-slate-700",
+  success: "bg-success-surface text-success",
+  danger: "bg-destructive-surface text-destructive-strong",
+  warning: "bg-warning-surface/50 text-warning-strong",
+  info: "bg-accent text-accent-foreground",
+  neutral: "bg-neutral-surface text-neutral",
 }
 
 const gateways: Record<Gateway, { name: string; mark: string; badge: string }> =
@@ -24,15 +24,15 @@ const gateways: Record<Gateway, { name: string; mark: string; badge: string }> =
   }
 
 const actionClass =
-  "inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-brand-teal px-6 font-bold text-white shadow-[0_10px_22px_-10px_rgb(0_124_121/0.8)] transition-colors outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 sm:w-auto"
+  "inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-primary px-6 font-bold text-primary-foreground shadow-[0_10px_22px_-10px_rgb(0_124_121/0.8)] transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
 
 /** A half circle cut into each side of the card, like a torn ticket. */
 function Perforation() {
   return (
     <div aria-hidden="true" className="relative h-6">
-      <span className="absolute top-0 -left-3 size-6 rounded-full border border-brand-border bg-brand-porcelain" />
-      <span className="absolute inset-x-6 top-1/2 border-t-2 border-dashed border-brand-border" />
-      <span className="absolute top-0 -right-3 size-6 rounded-full border border-brand-border bg-brand-porcelain" />
+      <span className="absolute top-0 -left-3 size-6 rounded-full border border-border bg-surface" />
+      <span className="absolute inset-x-6 top-1/2 border-t-2 border-dashed border-border" />
+      <span className="absolute top-0 -right-3 size-6 rounded-full border border-border bg-surface" />
     </div>
   )
 }
@@ -46,8 +46,8 @@ function Row({
 }) {
   return (
     <div className="flex min-h-8 items-center justify-between gap-4">
-      <dt className="text-brand-steel">{label}</dt>
-      <dd className="flex min-w-0 items-center justify-end gap-1.5 font-semibold text-brand-midnight tabular-nums">
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="flex min-w-0 items-center justify-end gap-1.5 font-semibold text-foreground tabular-nums">
         {children}
       </dd>
     </div>
@@ -91,13 +91,13 @@ export function OrderTicket({
   return (
     <section
       aria-labelledby="ticket-heading"
-      className="rounded-2xl border border-brand-border bg-white shadow-[0_22px_45px_-30px_rgb(16_37_53/0.45)] motion-safe:animate-in motion-safe:duration-700 motion-safe:fade-in motion-safe:slide-in-from-bottom-4"
+      className="rounded-2xl border border-border bg-card shadow-[0_22px_45px_-30px_rgb(var(--shadow-ink)/0.45)] motion-safe:animate-in motion-safe:duration-700 motion-safe:fade-in motion-safe:slide-in-from-bottom-4"
     >
       <div className="px-5 pt-5 pb-3 sm:px-8 sm:pt-6">
-        <div className="flex items-center justify-between gap-3 border-b border-brand-border pb-4">
+        <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
           <h2
             id="ticket-heading"
-            className="font-display text-2xl font-extrabold text-brand-midnight"
+            className="font-display text-2xl font-extrabold text-foreground"
           >
             {paid ? "Your purchase" : "Your order"}
           </h2>
@@ -112,7 +112,7 @@ export function OrderTicket({
           </span>
         </div>
 
-        <ul className="divide-y divide-brand-border">
+        <ul className="divide-y divide-border">
           {payment.items.map((item) => (
             <li
               key={item.productId}
@@ -128,11 +128,11 @@ export function OrderTicket({
                 <div className="min-w-0">
                   <Link
                     href={`/products/${item.productId}`}
-                    className="font-display text-xl font-extrabold text-brand-midnight underline-offset-4 outline-none hover:underline focus-visible:underline"
+                    className="font-display text-xl font-extrabold text-foreground underline-offset-4 outline-none hover:underline focus-visible:underline"
                   >
                     {item.name}
                   </Link>
-                  <p className="text-sm text-brand-steel">
+                  <p className="text-sm text-muted-foreground">
                     {item.fileType.toUpperCase()} · Digital download
                     {!single && ` · ${formatBdt(item.sellingPricePaisa)}`}
                   </p>
@@ -159,9 +159,9 @@ export function OrderTicket({
 
       <Perforation />
 
-      <div className="grid gap-6 px-5 pt-3 pb-6 sm:px-8 md:grid-cols-2 md:gap-0 md:divide-x md:divide-brand-border">
+      <div className="grid gap-6 px-5 pt-3 pb-6 sm:px-8 md:grid-cols-2 md:gap-0 md:divide-x md:divide-border">
         <div className="md:pr-8">
-          <h3 className="mb-2 font-display text-lg font-extrabold text-brand-midnight">
+          <h3 className="mb-2 font-display text-lg font-extrabold text-foreground">
             Payment details
           </h3>
           <dl className="space-y-1 text-[15px]">
@@ -193,23 +193,23 @@ export function OrderTicket({
         </div>
 
         <div className="md:pl-8">
-          <h3 className="mb-2 font-display text-lg font-extrabold text-brand-midnight">
+          <h3 className="mb-2 font-display text-lg font-extrabold text-foreground">
             Order summary
           </h3>
           <dl className="space-y-1 text-[15px]">
             <Row label="Subtotal">{formatBdt(payment.subtotalPaisa)}</Row>
             {payment.discountPaisa > 0 && (
               <Row label="Discount">
-                <span className="text-emerald-700">
+                <span className="text-success">
                   −{formatBdt(payment.discountPaisa)}
                 </span>
               </Row>
             )}
-            <div className="flex items-baseline justify-between gap-4 border-t border-brand-border pt-3">
-              <dt className="font-display text-lg font-extrabold text-brand-midnight">
+            <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3">
+              <dt className="font-display text-lg font-extrabold text-foreground">
                 {paid ? "Total paid" : "Order total"}
               </dt>
-              <dd className="font-display text-3xl font-extrabold tracking-tight text-brand-midnight tabular-nums">
+              <dd className="font-display text-3xl font-extrabold tracking-tight text-foreground tabular-nums">
                 {formatBdt(payment.amountPaisa)}
               </dd>
             </div>

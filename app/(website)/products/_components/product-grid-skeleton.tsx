@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton"
 
-const block = "bg-brand-border/50"
+const block = "bg-border/50"
 
 /** Loading placeholder shown while a new page of products is fetched. */
 export function ProductGridSkeleton() {
@@ -11,7 +11,7 @@ export function ProductGridSkeleton() {
         {Array.from({ length: 9 }, (_, index) => (
           <li
             key={index}
-            className="rounded-2xl border border-brand-border bg-white p-2.5"
+            className="rounded-2xl border border-border bg-card p-2.5"
           >
             <Skeleton className={`aspect-[4/3] w-full rounded-xl ${block}`} />
             <div className="space-y-3 px-2 pt-4 pb-2">
@@ -24,7 +24,7 @@ export function ProductGridSkeleton() {
                 <Skeleton className={`size-[30px] rounded-full ${block}`} />
                 <Skeleton className={`h-4 w-28 ${block}`} />
               </div>
-              <div className="flex items-center justify-between border-t border-brand-border/70 pt-4">
+              <div className="flex items-center justify-between border-t border-border/70 pt-4">
                 <Skeleton className={`h-7 w-24 ${block}`} />
                 <Skeleton className={`h-11 w-32 rounded-xl ${block}`} />
               </div>

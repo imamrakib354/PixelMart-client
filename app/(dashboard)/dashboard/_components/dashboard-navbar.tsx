@@ -9,7 +9,7 @@ import { DashboardUserMenu } from "./dashboard-user"
 import type { NavUser } from "@/components/shared/user-menu"
 
 const menuButtonClass =
-  "size-11 shrink-0 items-center justify-center rounded-xl text-brand-midnight transition-colors duration-150 outline-none hover:bg-brand-tint/60 focus-visible:ring-2 focus-visible:ring-brand-teal"
+  "size-11 shrink-0 items-center justify-center rounded-xl text-foreground transition-colors duration-150 outline-none hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring"
 
 /**
  * Floating top bar that stays visible while the page scrolls: sidebar button (collapses the
@@ -29,7 +29,7 @@ export function DashboardNavbar({
   onOpenDrawer: () => void
 }) {
   return (
-    <header className="sticky top-3 z-30 flex h-[72px] items-center justify-between gap-3 rounded-2xl border border-brand-border bg-white px-3 shadow-[0_8px_24px_-16px_rgb(16_37_53/0.25)] sm:top-4 sm:px-4">
+    <header className="sticky top-3 z-30 flex h-[72px] items-center justify-between gap-3 rounded-2xl border border-border bg-card px-3 shadow-[0_8px_24px_-16px_rgb(var(--shadow-ink)/0.25)] sm:top-4 sm:px-4">
       <div className="flex min-w-0 items-center gap-2 sm:gap-4">
         <button
           type="button"
@@ -54,7 +54,7 @@ export function DashboardNavbar({
       <div className="flex shrink-0 items-center gap-1 sm:gap-4">
         <DashboardThemeToggle />
         <div
-          className="hidden h-9 border-l border-brand-border sm:block"
+          className="hidden h-9 border-l border-border sm:block"
           aria-hidden="true"
         />
         <DashboardUserMenu user={user} role={role} />

@@ -24,7 +24,7 @@ export function EarningsWorkspace({
           pagination={earnings.pagination}
         />
       ) : (
-        <p className={cn(cardClass, "px-6 py-12 text-center text-brand-steel")}>
+        <p className={cn(cardClass, "px-6 py-12 text-center text-muted-foreground")}>
           No verified sales in {earnings.year}.
         </p>
       )}

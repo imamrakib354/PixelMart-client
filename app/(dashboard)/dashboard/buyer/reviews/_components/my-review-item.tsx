@@ -8,7 +8,7 @@ import { formatDate } from "@/lib/format"
 import type { BuyerReview } from "@/lib/types/reviewTypes"
 import { cn } from "@/lib/utils"
 
-const nameClass = "font-display text-xl font-extrabold text-brand-midnight"
+const nameClass = "font-display text-xl font-extrabold text-foreground"
 
 /**
  * One review with Edit and Delete. A review removed by an admin shows the reason instead and
@@ -34,7 +34,7 @@ export function MyReviewItem({
     <article
       className={cn(
         "flex gap-4 border-l-4 px-4 py-5 sm:px-5",
-        open ? "border-brand-teal bg-brand-tint/50" : "border-transparent"
+        open ? "border-primary bg-accent/50" : "border-transparent"
       )}
     >
       <ProductThumb
@@ -60,7 +60,7 @@ export function MyReviewItem({
             <p className={nameClass}>{product.name}</p>
           )}
           {removed && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-bold text-red-600">
+            <span className="inline-flex items-center gap-1 rounded-full bg-destructive-surface px-2.5 py-0.5 text-xs font-bold text-destructive">
               <ShieldAlertIcon aria-hidden="true" className="size-3.5" />
               Removed by admin
             </span>
@@ -70,7 +70,7 @@ export function MyReviewItem({
         <div className="mt-1 flex flex-wrap items-center gap-2.5">
           <Stars value={review.rating} className="size-4.5" />
           <span className="sr-only">Rated {review.rating} out of 5.</span>
-          <span className="text-sm text-brand-steel">
+          <span className="text-sm text-muted-foreground">
             Reviewed {formatDate(review.createdAt)}
           </span>
         </div>
@@ -78,14 +78,14 @@ export function MyReviewItem({
           text={review.comment}
           className={cn(
             "mt-2",
-            removed ? "text-brand-steel" : "text-brand-midnight"
+            removed ? "text-muted-foreground" : "text-foreground"
           )}
         />
 
         {removed ? (
-          <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-[15px] break-words text-red-800">
+          <p className="mt-3 rounded-xl bg-destructive-surface px-4 py-3 text-[15px] break-words text-destructive-strong">
             <strong>Reason:</strong> {removed.reason}
-            <span className="mt-0.5 block text-sm text-red-700/80">
+            <span className="mt-0.5 block text-sm text-destructive-strong/80">
               Removed on {formatDate(removed.at)}. A removed review cannot be
               edited or written again.
             </span>
@@ -96,17 +96,17 @@ export function MyReviewItem({
               type="button"
               disabled={busy}
               onClick={onEdit}
-              className="inline-flex h-10 items-center gap-2 rounded-lg px-3 text-[15px] font-semibold text-brand-teal-hover outline-none hover:bg-brand-tint focus-visible:ring-2 focus-visible:ring-brand-teal disabled:opacity-60"
+              className="inline-flex h-10 items-center gap-2 rounded-lg px-3 text-[15px] font-semibold text-accent-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
             >
               <PencilIcon aria-hidden="true" className="size-4.5" />
               Edit
             </button>
-            <span aria-hidden="true" className="h-5 w-px bg-brand-border" />
+            <span aria-hidden="true" className="h-5 w-px bg-border" />
             <button
               type="button"
               disabled={busy}
               onClick={onDelete}
-              className="inline-flex h-10 items-center gap-2 rounded-lg px-3 text-[15px] font-semibold text-red-600 outline-none hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-red-400 disabled:opacity-60"
+              className="inline-flex h-10 items-center gap-2 rounded-lg px-3 text-[15px] font-semibold text-destructive outline-none hover:bg-destructive-surface focus-visible:ring-2 focus-visible:ring-destructive disabled:opacity-60"
             >
               <Trash2Icon aria-hidden="true" className="size-4.5" />
               Delete

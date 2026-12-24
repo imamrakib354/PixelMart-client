@@ -4,9 +4,8 @@ import * as React from "react"
 import { ThemeProvider as NextThemesProvider } from "next-themes"
 
 /**
- * The site is light only for now: its surfaces and brand colours have no dark versions, so
- * following a dark browser or system setting turned some text and icons white on white.
- * Remove `forcedTheme` when dark mode is built.
+ * New visitors get the theme of their device until they use the switch. next-themes saves the choice and puts the
+ * `dark` class on <html> before the first paint.
  */
 function ThemeProvider({
   children,
@@ -15,7 +14,8 @@ function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      forcedTheme="light"
+      defaultTheme="system"
+      enableSystem
       disableTransitionOnChange
       {...props}
     >

@@ -23,9 +23,9 @@ export function FeaturedCard({ product }: { product: HomeProduct }) {
     <HoverCard
       aria-labelledby={titleId}
       lift={6}
-      className="group relative flex h-full flex-col rounded-2xl border border-brand-border bg-white p-2.5 transition-[box-shadow,border-color] duration-200 ease-out focus-within:border-brand-teal hover:border-brand-teal hover:shadow-[0_24px_40px_-26px_rgb(16_37_53/0.45)]"
+      className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-2.5 transition-[box-shadow,border-color] duration-200 ease-out focus-within:border-primary hover:border-primary hover:shadow-[0_24px_40px_-26px_rgb(var(--shadow-ink)/0.45)]"
     >
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-brand-tint">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-accent">
         <Image
           src={product.thumbnailUrl}
           alt={`${product.name} preview`}
@@ -44,13 +44,13 @@ export function FeaturedCard({ product }: { product: HomeProduct }) {
             className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
         )}
-        <span className="absolute bottom-0 left-0 rounded-tr-xl bg-white py-1.5 pr-3.5 pl-2.5 font-mono text-xs font-bold text-brand-teal">
+        <span className="absolute bottom-0 left-0 rounded-tr-xl bg-card py-1.5 pr-3.5 pl-2.5 font-mono text-xs font-bold text-primary">
           .{product.fileType}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col px-2 pt-3.5 pb-1">
-        <div className="flex items-center justify-between gap-3 text-sm text-brand-steel">
+        <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
           <span className="truncate">{product.category.name}</span>
           <RatingSummary
             average={product.averageRating}
@@ -60,12 +60,12 @@ export function FeaturedCard({ product }: { product: HomeProduct }) {
 
         <h3
           id={titleId}
-          className="mt-2 line-clamp-2 font-display text-xl leading-snug font-bold tracking-tight text-brand-midnight"
+          className="mt-2 line-clamp-2 font-display text-xl leading-snug font-bold tracking-tight text-foreground"
         >
           {product.name}
         </h3>
 
-        <p className="mt-2.5 mb-3.5 flex items-center gap-2 text-sm text-brand-steel">
+        <p className="mt-2.5 mb-3.5 flex items-center gap-2 text-sm text-muted-foreground">
           <SellerAvatar
             name={product.seller.name}
             image={product.seller.image}
@@ -74,28 +74,28 @@ export function FeaturedCard({ product }: { product: HomeProduct }) {
           <span className="truncate">{product.seller.name}</span>
         </p>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-dashed border-brand-border pt-3">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-dashed border-border pt-3">
           <div className="min-h-12">
             <p className="flex flex-wrap items-baseline gap-x-2 tabular-nums">
-              <span className="font-display text-2xl font-extrabold tracking-tight text-brand-midnight">
+              <span className="font-display text-2xl font-extrabold tracking-tight text-foreground">
                 {formatBdt(price)}
               </span>
               {saved > 0 && (
-                <s className="text-sm text-brand-steel">
+                <s className="text-sm text-muted-foreground">
                   <span className="sr-only">Was </span>
                   {formatBdt(product.pricePaisa)}
                 </s>
               )}
             </p>
             {saved > 0 && (
-              <p className="text-xs font-semibold text-brand-teal">
+              <p className="text-xs font-semibold text-primary">
                 You save {formatBdt(saved)}
               </p>
             )}
           </div>
           <Link
             href={`/products/${product.id}`}
-            className="shrink-0 rounded-lg border-[1.5px] border-brand-teal/40 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-brand-teal transition-colors duration-150 outline-none hover:border-brand-teal hover:bg-brand-teal hover:text-white focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+            className="shrink-0 rounded-lg border-[1.5px] border-primary/40 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-primary transition-colors duration-150 outline-none hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             View details
             <span className="sr-only">: {product.name}</span>

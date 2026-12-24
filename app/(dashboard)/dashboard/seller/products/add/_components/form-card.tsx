@@ -9,8 +9,8 @@ export function FormCard({
   children: React.ReactNode
 }) {
   return (
-    <section className="rounded-2xl border border-brand-border bg-white p-5 shadow-[0_8px_24px_-16px_rgb(16_37_53/0.25)] sm:p-6">
-      <h2 className="flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-brand-midnight">
+    <section className="rounded-2xl border border-border bg-card p-5 shadow-[0_8px_24px_-16px_rgb(var(--shadow-ink)/0.25)] sm:p-6">
+      <h2 className="flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-foreground">
         {icon}
         {title}
       </h2>

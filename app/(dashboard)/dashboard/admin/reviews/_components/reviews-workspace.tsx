@@ -57,7 +57,7 @@ export function ReviewsWorkspace({
       >
         <div className="@container relative overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse">
-            <thead className="border-b border-brand-border bg-brand-porcelain/60">
+            <thead className="border-b border-border bg-surface/60">
               <tr>
                 <th scope="col" className={thClass}>
                   Reviewer
@@ -82,12 +82,12 @@ export function ReviewsWorkspace({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-brand-border">
+            <tbody className="divide-y divide-border">
               {reviews.length === 0 && (
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-4 py-12 text-center text-brand-steel"
+                    className="px-4 py-12 text-center text-muted-foreground"
                   >
                     No reviews match.
                   </td>
@@ -103,8 +103,8 @@ export function ReviewsWorkspace({
                     className={cn(
                       "cursor-pointer",
                       active
-                        ? "bg-brand-tint/60"
-                        : "hover:bg-brand-porcelain/60"
+                        ? "bg-accent/60"
+                        : "hover:bg-hover/60"
                     )}
                   >
                     <td className={tdClass}>
@@ -118,7 +118,7 @@ export function ReviewsWorkspace({
                           <p className="font-bold whitespace-nowrap">
                             {reviewer.name}
                           </p>
-                          <p className="text-sm whitespace-nowrap text-brand-steel @4xl:hidden">
+                          <p className="text-sm whitespace-nowrap text-muted-foreground @4xl:hidden">
                             {formatDate(review.createdAt)}
                           </p>
                         </div>
@@ -158,10 +158,10 @@ export function ReviewsWorkspace({
                           setOpenId(active ? null : review.id)
                         }}
                         className={cn(
-                          "inline-flex size-9 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+                          "inline-flex size-9 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           active
-                            ? "bg-brand-teal text-white"
-                            : "border border-brand-border text-brand-midnight hover:bg-white"
+                            ? "bg-primary text-primary-foreground"
+                            : "border border-border text-foreground hover:bg-card"
                         )}
                       >
                         <EyeIcon aria-hidden="true" className="size-4.5" />
@@ -187,7 +187,7 @@ export function ReviewsWorkspace({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 48 }}
               transition={{ duration: duration.enter, ease }}
-              className="fixed inset-y-0 right-0 z-40 w-full max-w-[420px] overflow-y-auto border-l border-brand-border bg-white shadow-2xl xl:sticky xl:inset-auto xl:top-[104px] xl:z-auto xl:max-h-[calc(100dvh-120px)] xl:w-[360px] xl:max-w-none xl:rounded-2xl xl:border xl:shadow-[0_8px_24px_-16px_rgb(16_37_53/0.25)] 2xl:w-[400px]"
+              className="fixed inset-y-0 right-0 z-40 w-full max-w-[420px] overflow-y-auto border-l border-border bg-card shadow-2xl xl:sticky xl:inset-auto xl:top-[104px] xl:z-auto xl:max-h-[calc(100dvh-120px)] xl:w-[360px] xl:max-w-none xl:rounded-2xl xl:border xl:shadow-[0_8px_24px_-16px_rgb(var(--shadow-ink)/0.25)] 2xl:w-[400px]"
             >
               <RemoveReviewPanel
                 key={selected.id}

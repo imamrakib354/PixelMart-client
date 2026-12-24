@@ -30,7 +30,7 @@ export default async function BecomeASellerPage() {
       content = <SellerApprovedView application={application} />
     } else if (application?.status === "approved") {
       content = (
-        <p className="mx-auto max-w-[560px] px-4 py-20 text-center text-lg text-brand-steel">
+        <p className="mx-auto max-w-[560px] px-4 py-20 text-center text-lg text-muted-foreground">
           Your seller access has been removed by an admin. Contact support if
           you think this is a mistake.
         </p>
@@ -42,7 +42,7 @@ export default async function BecomeASellerPage() {
     } else {
       // Admin accounts cannot apply.
       content = (
-        <p className="mx-auto max-w-[560px] px-4 py-20 text-center text-lg text-brand-steel">
+        <p className="mx-auto max-w-[560px] px-4 py-20 text-center text-lg text-muted-foreground">
           Admin accounts cannot apply to become a seller.
         </p>
       )
@@ -50,7 +50,7 @@ export default async function BecomeASellerPage() {
   }
 
   return (
-    <div className="bg-gradient-to-b from-[#eaf6f8] via-[#f3fafa] to-white">
+    <div className="bg-gradient-to-b from-[#eaf6f8] via-[#f3fafa] to-card dark:from-[#0c2430] dark:via-[#0a1922] dark:to-background">
       {content}
     </div>
   )

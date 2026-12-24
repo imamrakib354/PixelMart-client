@@ -74,21 +74,21 @@ export function ManagedAreas({
             <Link
               href={href}
               className={cn(
-                "flex items-center gap-3 rounded-xl border px-3.5 py-3.5 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+                "flex items-center gap-3 rounded-xl border px-3.5 py-3.5 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 waiting > 0
-                  ? "border-amber-300 bg-amber-50 text-amber-800 hover:border-amber-500"
-                  : "border-brand-border bg-white text-brand-teal hover:border-brand-teal"
+                  ? "border-warning-border bg-warning-surface/50 text-warning-strong hover:border-warning"
+                  : "border-border bg-card text-primary hover:border-primary"
               )}
             >
               <Icon aria-hidden="true" className="size-6 shrink-0" />
               <span className="min-w-0">
-                <span className="block font-bold text-brand-midnight">
+                <span className="block font-bold text-foreground">
                   {label}
                 </span>
                 <span
                   className={cn(
                     "block text-sm",
-                    waiting > 0 ? "font-semibold" : "text-brand-steel"
+                    waiting > 0 ? "font-semibold" : "text-muted-foreground"
                   )}
                 >
                   {waiting > 0 ? `${formatCount(waiting)} waiting` : note}

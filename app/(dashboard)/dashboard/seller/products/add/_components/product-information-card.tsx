@@ -55,7 +55,7 @@ export function ProductInformationCard({
           id="product-category"
           name="category"
           defaultValue=""
-          className="w-full [&_select]:h-12 [&_select]:rounded-lg [&_select]:border-brand-border [&_select]:bg-white [&_select]:px-3.5 [&_select]:text-base [&_select]:text-brand-midnight dark:[&_select]:bg-white [&_svg]:size-5 [&_svg]:text-brand-midnight"
+          className="w-full [&_select]:h-12 [&_select]:rounded-lg [&_select]:border-input [&_select]:bg-field [&_select]:px-3.5 [&_select]:text-base [&_select]:text-foreground [&_svg]:size-5 [&_svg]:text-foreground"
         >
           <option value="" disabled>
             Select a category
@@ -97,11 +97,11 @@ export function ProductInformationCard({
         <Label htmlFor="product-tags" className={labelClass}>
           Tags <RequiredMark />
         </Label>
-        <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-lg border border-brand-border bg-white px-3 py-2">
+        <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-3 py-2">
           {tags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-tint px-3 py-1 text-sm font-medium text-brand-midnight"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1 text-sm font-medium text-foreground"
             >
               {tag}
               <button
@@ -125,7 +125,7 @@ export function ProductInformationCard({
             }}
             onBlur={addTag}
             placeholder="Type a tag and press Enter"
-            className="min-w-24 flex-1 bg-transparent text-base text-brand-midnight outline-none placeholder:text-brand-steel/80"
+            className="min-w-24 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground/80"
           />
         </div>
       </div>

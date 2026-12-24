@@ -11,25 +11,25 @@ export function UserStats({ stats }: { stats: AdminUsersResult["stats"] }) {
       label: "Total users",
       value: stats.totalUsers,
       icon: UsersIcon,
-      tone: "bg-brand-tint text-brand-teal",
+      tone: "bg-accent text-primary",
     },
     {
       label: "Active",
       value: stats.activeUsers,
       icon: UsersIcon,
-      tone: "bg-emerald-50 text-emerald-600",
+      tone: "bg-success-surface text-success",
     },
     {
       label: "Blocked",
       value: stats.blockedUsers,
       icon: BanIcon,
-      tone: "bg-red-50 text-red-500",
+      tone: "bg-destructive-surface text-destructive",
     },
   ]
 
   return (
     <dl
-      className={`${cardClass} grid divide-brand-border sm:grid-cols-3 sm:divide-x`}
+      className={`${cardClass} grid divide-border sm:grid-cols-3 sm:divide-x`}
     >
       {items.map(({ label, value, icon: Icon, tone }) => (
         <div key={label} className="flex items-center gap-4 px-6 py-5">
@@ -39,8 +39,8 @@ export function UserStats({ stats }: { stats: AdminUsersResult["stats"] }) {
             <Icon aria-hidden="true" className="size-7" />
           </span>
           <div>
-            <dt className="text-base text-brand-midnight">{label}</dt>
-            <dd className="font-display text-4xl font-extrabold text-brand-midnight">
+            <dt className="text-base text-foreground">{label}</dt>
+            <dd className="font-display text-4xl font-extrabold text-foreground">
               {formatCount(value)}
             </dd>
           </div>

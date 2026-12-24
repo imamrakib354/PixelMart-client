@@ -43,20 +43,20 @@ export function FileDetails({ product }: { product: ProductDetails }) {
   return (
     <section
       aria-labelledby="file-heading"
-      className="rounded-3xl border border-brand-border bg-white p-5 sm:p-7"
+      className="rounded-3xl border border-border bg-card p-5 sm:p-7"
     >
       <h2
         id="file-heading"
-        className="font-display text-2xl font-extrabold tracking-tight text-brand-midnight"
+        className="font-display text-2xl font-extrabold tracking-tight text-foreground"
       >
         File details
       </h2>
-      <dl className="mt-3 divide-y divide-brand-border/70">
+      <dl className="mt-3 divide-y divide-border/70">
         {rows.map(({ icon: Icon, label, value }) => (
           <div key={label} className="flex items-center gap-3 py-3">
-            <Icon aria-hidden="true" className="size-5 text-brand-steel" />
-            <dt className="text-[15px] text-brand-steel">{label}</dt>
-            <dd className="ml-auto text-right text-[15px] font-semibold text-brand-midnight">
+            <Icon aria-hidden="true" className="size-5 text-muted-foreground" />
+            <dt className="text-[15px] text-muted-foreground">{label}</dt>
+            <dd className="ml-auto text-right text-[15px] font-semibold text-foreground">
               {value}
             </dd>
           </div>

@@ -22,13 +22,10 @@ export function AiResults({ id }: { id: string }) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-brand-border bg-white p-5 sm:p-6">
+      <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-brand-midnight">
-            <SparklesIcon
-              aria-hidden="true"
-              className="size-5 text-brand-teal"
-            />
+          <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-foreground">
+            <SparklesIcon aria-hidden="true" className="size-5 text-primary" />
             {found?.products.length === 0
               ? "No matching products"
               : found?.products.some((product) => product.reason)
@@ -37,17 +34,17 @@ export function AiResults({ id }: { id: string }) {
           </h2>
           <Link
             href="/products"
-            className="rounded-sm font-semibold text-brand-teal underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-teal"
+            className="rounded-sm font-semibold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
           >
             Browse all products
           </Link>
         </div>
         {found && (
-          <p className="mt-3 text-sm break-words text-brand-steel">
+          <p className="mt-3 text-sm break-words text-muted-foreground">
             You asked: {found.message}
           </p>
         )}
-        <p className="mt-1.5 text-base text-brand-midnight">
+        <p className="mt-1.5 text-base text-foreground">
           {found
             ? found.answer
             : "These suggestions are no longer saved. Describe what you need in the search box again."}
@@ -63,10 +60,10 @@ export function AiResults({ id }: { id: string }) {
               </div>
               {/* No reason when the simple search answered instead of the AI. */}
               {reason && (
-                <p className="flex gap-2 rounded-xl bg-brand-tint px-4 py-3 text-sm text-brand-midnight">
+                <p className="flex gap-2 rounded-xl bg-accent px-4 py-3 text-sm text-foreground">
                   <SparklesIcon
                     aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                    className="mt-0.5 size-4 shrink-0 text-primary"
                   />
                   {reason}
                 </p>

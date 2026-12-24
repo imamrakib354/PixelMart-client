@@ -64,17 +64,17 @@ export function FilterPopover({
       <PopoverTrigger
         aria-label={activeLabel ? `${label}: ${activeLabel}` : label}
         className={cn(
-          "inline-flex h-12 shrink-0 items-center gap-2.5 rounded-xl border px-4 text-[15px] font-medium whitespace-nowrap transition-colors outline-none hover:border-brand-teal/50 hover:bg-brand-tint focus-visible:ring-2 focus-visible:ring-brand-teal data-[popup-open]:border-brand-teal data-[popup-open]:bg-brand-tint",
+          "inline-flex h-12 shrink-0 items-center gap-2.5 rounded-xl border px-4 text-[15px] font-medium whitespace-nowrap transition-colors outline-none hover:border-primary/50 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:border-primary data-[popup-open]:bg-accent",
           activeLabel
-            ? "border-brand-teal bg-brand-tint text-brand-teal-hover"
-            : "border-brand-border bg-white text-brand-midnight"
+            ? "border-primary bg-accent text-accent-foreground"
+            : "border-border bg-card text-foreground"
         )}
       >
         <span
           aria-hidden="true"
           className={cn(
             "[&>svg]:size-5",
-            activeLabel ? "text-brand-teal" : "text-brand-steel"
+            activeLabel ? "text-primary" : "text-muted-foreground"
           )}
         >
           {icon}
@@ -82,30 +82,30 @@ export function FilterPopover({
         {activeLabel ?? label}
         <ChevronDownIcon
           aria-hidden="true"
-          className="size-4 text-brand-steel"
+          className="size-4 text-muted-foreground"
         />
       </PopoverTrigger>
       <PopoverContent
         align="start"
         sideOffset={8}
-        className="w-80 gap-0 rounded-2xl border border-brand-border bg-white p-0 text-brand-midnight shadow-[0_20px_40px_-12px_rgb(16_37_53/0.25)] ring-0"
+        className="w-80 gap-0 rounded-2xl border border-border bg-popover p-0 text-foreground shadow-popover ring-0"
       >
         <form onSubmit={handleSubmit}>
           <div className="p-4">
             <p className="mb-3 font-display text-base font-bold">{label}</p>
             {children}
           </div>
-          <div className="flex items-center justify-between border-t border-brand-border px-4 py-3">
+          <div className="flex items-center justify-between border-t border-border px-4 py-3">
             <button
               type="button"
               onClick={handleClear}
-              className="rounded-md px-1 text-sm font-semibold text-brand-steel outline-none hover:text-brand-midnight focus-visible:ring-2 focus-visible:ring-brand-teal"
+              className="rounded-md px-1 text-sm font-semibold text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               Clear
             </button>
             <button
               type="submit"
-              className="h-10 rounded-lg bg-brand-teal px-5 text-sm font-semibold text-white transition-colors outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+              className="h-10 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Apply
             </button>

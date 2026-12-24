@@ -20,7 +20,7 @@ export function ProductWorkspace({
     products.find((product) => product.id === selectedId) ?? products[0] ?? null
 
   return (
-    <div className="grid items-stretch gap-5 xl:grid-cols-[1fr_440px]">
+    <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-[1fr_440px]">
       <ProductTable
         products={products}
         pagination={pagination}

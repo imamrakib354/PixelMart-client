@@ -7,7 +7,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import type { Pagination } from "@/lib/types/adminTypes"
 
 const buttonClass =
-  "inline-flex size-10 items-center justify-center rounded-lg border border-brand-border bg-white text-brand-midnight"
+  "inline-flex size-10 items-center justify-center rounded-lg border border-border bg-card text-foreground"
 const disabledClass = `${buttonClass} cursor-not-allowed opacity-40`
 
 /**
@@ -35,8 +35,8 @@ export function TablePagination({
   }
 
   return (
-    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-brand-border px-4 py-4">
-      <p className="text-[15px] text-brand-steel">
+    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-4">
+      <p className="text-[15px] text-muted-foreground">
         {total === 0
           ? `No ${label} found`
           : `Showing ${from}–${to} of ${total} ${label}`}
@@ -57,7 +57,7 @@ export function TablePagination({
         )}
         <span
           aria-current="page"
-          className="inline-flex h-10 min-w-10 items-center justify-center rounded-lg bg-brand-teal px-3 font-semibold text-white"
+          className="inline-flex h-10 min-w-10 items-center justify-center rounded-lg bg-primary px-3 font-semibold text-primary-foreground"
         >
           {page}
         </span>

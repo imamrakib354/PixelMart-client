@@ -120,9 +120,9 @@ export function DonutChart({
               onFocus={() => setActive(index)}
               onBlur={() => setActive(null)}
               className={cn(
-                "flex min-h-10 items-center gap-3 rounded-lg px-3 text-[15px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+                "flex min-h-10 items-center gap-3 rounded-lg px-3 text-[15px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 strongClass,
-                active === index && "bg-brand-tint dark:bg-white/10"
+                active === index && "bg-accent"
               )}
             >
               <span

@@ -67,27 +67,27 @@ export function MobileFilters({
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="inline-flex h-12 flex-1 items-center justify-center gap-2.5 rounded-xl border border-brand-border bg-white px-4 text-[15px] font-semibold text-brand-midnight outline-none hover:bg-brand-tint focus-visible:ring-2 focus-visible:ring-brand-teal">
+      <SheetTrigger className="inline-flex h-12 flex-1 items-center justify-center gap-2.5 rounded-xl border border-border bg-card px-4 text-[15px] font-semibold text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
         <SlidersHorizontalIcon
           aria-hidden="true"
-          className="size-5 text-brand-steel"
+          className="size-5 text-muted-foreground"
         />
         Filters
         {activeCount > 0 && (
-          <span className="inline-flex size-6 items-center justify-center rounded-full bg-brand-teal text-xs font-bold text-white">
+          <span className="inline-flex size-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
             {activeCount}
           </span>
         )}
       </SheetTrigger>
       <SheetContent
         side="bottom"
-        className="max-h-[88dvh] gap-0 rounded-t-3xl bg-white text-brand-midnight"
+        className="max-h-[88dvh] gap-0 rounded-t-3xl bg-popover text-foreground"
       >
-        <SheetHeader className="border-b border-brand-border px-5 pt-5 pb-4">
-          <SheetTitle className="font-display text-xl font-bold text-brand-midnight">
+        <SheetHeader className="border-b border-border px-5 pt-5 pb-4">
+          <SheetTitle className="font-display text-xl font-bold text-foreground">
             Filters
           </SheetTitle>
-          <SheetDescription className="text-brand-steel">
+          <SheetDescription className="text-muted-foreground">
             Narrow the products by price, rating and file type.
           </SheetDescription>
         </SheetHeader>
@@ -110,17 +110,17 @@ export function MobileFilters({
               <FileTypeFields value={fileType} />
             </section>
           </div>
-          <div className="flex gap-3 border-t border-brand-border px-5 py-4">
+          <div className="flex gap-3 border-t border-border px-5 py-4">
             <button
               type="button"
               onClick={handleClear}
-              className="h-12 flex-1 rounded-xl border border-brand-border text-[15px] font-semibold text-brand-midnight outline-none hover:bg-brand-tint focus-visible:ring-2 focus-visible:ring-brand-teal"
+              className="h-12 flex-1 rounded-xl border border-border text-[15px] font-semibold text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
             >
               Clear all
             </button>
             <button
               type="submit"
-              className="h-12 flex-1 rounded-xl bg-brand-teal text-[15px] font-semibold text-white outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+              className="h-12 flex-1 rounded-xl bg-primary text-[15px] font-semibold text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Show results
             </button>

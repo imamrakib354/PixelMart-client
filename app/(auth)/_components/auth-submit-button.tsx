@@ -22,7 +22,7 @@ export function AuthSubmitButton({
         type="submit"
         disabled={loading}
         aria-busy={loading}
-        className="h-12 w-full gap-2 rounded-lg bg-brand-teal text-base font-semibold text-white transition-colors duration-150 hover:bg-brand-teal-hover focus-visible:border-brand-teal-hover focus-visible:ring-brand-teal/30 active:bg-brand-teal-active disabled:opacity-80"
+        className="h-12 w-full gap-2 rounded-lg bg-primary text-base font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary-hover focus-visible:border-primary-hover focus-visible:ring-ring/30 active:bg-primary-active disabled:opacity-80"
       >
         {loading && (
           <Loader2Icon

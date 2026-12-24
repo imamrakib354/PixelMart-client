@@ -19,7 +19,7 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
       type="button"
       onClick={handleCopy}
       aria-label={`Copy ${label.toLowerCase()}`}
-      className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-brand-steel transition-colors outline-none hover:bg-brand-tint hover:text-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal"
+      className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-primary-hover focus-visible:ring-2 focus-visible:ring-ring"
     >
       <CopyIcon aria-hidden="true" className="size-4" />
     </button>

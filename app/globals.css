@@ -5,189 +5,314 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 
-    /* PixelMart "Signal Market" brand colours and display font (additive). */
-    --font-display: var(--font-display);
-    --color-brand-teal: var(--brand-teal);
-    --color-brand-teal-hover: var(--brand-teal-hover);
-    --color-brand-teal-active: var(--brand-teal-active);
-    --color-brand-tint: var(--brand-tint);
-    --color-brand-tint-hover: var(--brand-tint-hover);
-    --color-brand-midnight: var(--brand-midnight);
-    --color-brand-steel: var(--brand-steel);
-    --color-brand-border: var(--brand-border);
-    --color-brand-turquoise: var(--brand-turquoise);
-    --color-brand-on-dark-muted: var(--brand-on-dark-muted);
-    --color-brand-turquoise-hover: var(--brand-turquoise-hover);
-    --color-brand-porcelain: var(--brand-porcelain);
-    --color-brand-rating: var(--brand-rating);
+  /* Display font and fixed brand colours: these look the same in both themes. */
+  --font-display: var(--font-display);
+  --color-brand-midnight: var(--brand-midnight);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-turquoise: var(--brand-turquoise);
+  --color-brand-on-dark-muted: var(--brand-on-dark-muted);
+
+  /* PixelMart colours that change with the theme (values below). */
+  --color-section: var(--section);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-field: var(--field);
+  --color-header: var(--header);
+  --color-footer: var(--footer);
+  --color-tooltip: var(--tooltip);
+  --color-border-strong: var(--border-strong);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-accent-hover: var(--accent-hover);
+  --color-rating: var(--rating);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-surface: var(--warning-surface);
+  --color-warning-border: var(--warning-border);
+  --color-destructive-strong: var(--destructive-strong);
+  --color-destructive-surface: var(--destructive-surface);
+  --color-destructive-surface-hover: var(--destructive-surface-hover);
+  --color-destructive-border: var(--destructive-border);
+  --color-destructive-solid: var(--destructive-solid);
+  --color-destructive-solid-hover: var(--destructive-solid-hover);
+  --color-info: var(--info);
+  --color-info-surface: var(--info-surface);
+  --color-highlight: var(--highlight);
+  --color-highlight-surface: var(--highlight-surface);
+  --color-neutral: var(--neutral);
+  --color-neutral-surface: var(--neutral-surface);
+  --shadow-popover: var(--popover-shadow);
 }
 
+/* Light theme: Signal Market. */
 :root {
-    /* Brand tokens are fixed (light-only MVP) and are not overridden in .dark. */
-    --brand-teal: #007c79;
-    --brand-teal-hover: #00696a;
-    --brand-teal-active: #005558;
-    --brand-tint: #e3f3f1;
-    --brand-tint-hover: #d2ece9;
-    --brand-midnight: #102535;
-    --brand-steel: #536d79;
-    --brand-border: #d5e1e6;
-    --brand-turquoise: #54e1d0;
-    --brand-on-dark-muted: #b4c8d0;
-    --brand-turquoise-hover: #3fd3c1;
-    --brand-porcelain: #f4f8fa;
-    --brand-rating: #b7791f;
-    /* Hero background: midnight navy to deep teal. */
-    --brand-hero-gradient: linear-gradient(
-        112deg,
-        #102535 0%,
-        #0f3141 38%,
-        #0a5254 72%,
-        #007c79 100%
-    );
+  --radius: 0.625rem;
 
-    /* Chart colours in a fixed order (checked for colour blindness, light and dark). */
-    --series-1: #008f8a;
-    --series-2: #f47230;
-    --series-3: #257de0;
-    --series-4: #f2a600;
-    --series-5: #ee7fac;
-    --series-6: #008a17;
-    --series-7: #6a4ce2;
-    --series-8: #ec4647;
-    --series-text: #536d79;
-    --series-grid: #e3ebee;
-    --series-gap: #ffffff;
+  /* Fixed brand colours. Use them only on surfaces that stay dark in both themes. */
+  --brand-midnight: #102535;
+  --brand-teal: #007c79;
+  --brand-turquoise: #54e1d0;
+  --brand-on-dark-muted: #b4c8d0;
+  /* Dark feature panels: midnight navy to deep teal. */
+  --brand-hero-gradient: linear-gradient(
+    112deg,
+    #102535 0%,
+    #0f3141 38%,
+    #0a5254 72%,
+    #007c79 100%
+  );
 
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+  /* Page and surfaces, from the back to the front. */
+  --background: #f4f8fa;
+  --section: #ffffff;
+  --surface: #f4f8fa;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --hover: #f4f8fa;
+  --field: #ffffff;
+  --header: #ffffff;
+  --footer: #102535;
+  --tooltip: #102535;
+  --muted: #f5f5f5;
+  --secondary: #f5f5f5;
+
+  /* Text and lines. */
+  --foreground: #102535;
+  --card-foreground: #102535;
+  --popover-foreground: #102535;
+  --secondary-foreground: #102535;
+  --muted-foreground: #536d79;
+  --border: #d5e1e6;
+  --border-strong: #cad5e2;
+  --input: #d5e1e6;
+  --ring: #007c79;
+
+  /* Actions and the tinted "selected" surface. */
+  --primary: #007c79;
+  --primary-hover: #00696a;
+  --primary-active: #005558;
+  --primary-foreground: #ffffff;
+  --accent: #e3f3f1;
+  --accent-hover: #d2ece9;
+  --accent-foreground: #00696a;
+
+  /* Statuses: text, tinted surface, border. */
+  --success: #007a55;
+  --success-surface: #ecfdf5;
+  --success-border: #5ee9b5;
+  --warning: #bb4d00;
+  --warning-strong: #973c00;
+  --warning-surface: #fef3c6;
+  --warning-border: #fee685;
+  --destructive: #e7000b;
+  --destructive-strong: #b00812;
+  --destructive-surface: #fef2f2;
+  --destructive-surface-hover: #ffe2e2;
+  --destructive-border: #ffc9c9;
+  --destructive-solid: #e7000b;
+  --destructive-solid-hover: #c10007;
+  --info: #0069a8;
+  --info-surface: #f0f9ff;
+  --highlight: #7f22fe;
+  --highlight-surface: #f5f3ff;
+  --neutral: #314158;
+  --neutral-surface: #f1f5f9;
+  --rating: #b7791f;
+
+  /* Chart colours in a fixed order (checked for colour blindness, light and dark). */
+  --series-1: #008f8a;
+  --series-2: #f47230;
+  --series-3: #257de0;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --series-other: #8aa0ac;
+  --series-text: #536d79;
+  --series-grid: #e3ebee;
+  --series-gap: #ffffff;
+  --chart-1: var(--series-1);
+  --chart-2: var(--series-2);
+  --chart-3: var(--series-3);
+  --chart-4: var(--series-4);
+  --chart-5: var(--series-5);
+
+  /* Shadows: `rgb(var(--shadow-ink)/0.25)`. */
+  --shadow-ink: 16 37 53;
+  --popover-shadow: 0 12px 32px rgb(15 23 42 / 0.12);
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #102535;
+  --sidebar-primary: #007c79;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3f3f1;
+  --sidebar-accent-foreground: #102535;
+  --sidebar-border: #d5e1e6;
+  --sidebar-ring: #007c79;
 }
 
+/* Dark theme: Signal Midnight. Surfaces get lighter as they come closer to the reader. */
 .dark {
-    --series-1: #12a69f;
-    --series-2: #e76624;
-    --series-3: #338ced;
-    --series-4: #d28e05;
-    --series-5: #e24d8b;
-    --series-6: #0aac23;
-    --series-7: #9887ef;
-    --series-8: #eb6263;
-    --series-text: #b4c8d0;
-    --series-grid: #27414f;
-    --series-gap: #132b3b;
+  --brand-hero-gradient: linear-gradient(
+    112deg,
+    #0f2231 0%,
+    #0d2f3d 40%,
+    #0b464b 74%,
+    #0b5c5a 100%
+  );
 
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+  --background: #080f17;
+  --section: #0c1621;
+  --surface: #0c1621;
+  --card: #111f2b;
+  --popover: #172936;
+  --hover: #1b3040;
+  --field: #0b1520;
+  --header: rgb(8 15 23 / 0.85);
+  --footer: #050b11;
+  --tooltip: #203847;
+  --muted: #172936;
+  --secondary: #172936;
+
+  --foreground: #edf5f8;
+  --card-foreground: #edf5f8;
+  --popover-foreground: #edf5f8;
+  --secondary-foreground: #edf5f8;
+  --muted-foreground: #a4bac7;
+  --border: #263b49;
+  --border-strong: #365463;
+  --input: #4a6b7c;
+  --ring: #54e1d0;
+
+  --primary: #54e1d0;
+  --primary-hover: #72ebdd;
+  --primary-active: #37c9b8;
+  --primary-foreground: #042d2b;
+  --accent: #0f3338;
+  --accent-hover: #16454b;
+  --accent-foreground: #7fe9db;
+
+  --success: #34d399;
+  --success-surface: #0f2f29;
+  --success-border: #1f5a4a;
+  --warning: #fbbf24;
+  --warning-strong: #fcd34d;
+  --warning-surface: #33280f;
+  --warning-border: #665019;
+  --destructive: #fb7185;
+  --destructive-strong: #fda4af;
+  --destructive-surface: #361b26;
+  --destructive-surface-hover: #472330;
+  --destructive-border: #6d3040;
+  --destructive-solid: #d41f45;
+  --destructive-solid-hover: #b8173a;
+  --info: #60a5fa;
+  --info-surface: #132a45;
+  --highlight: #b5a6fb;
+  --highlight-surface: #262047;
+  --neutral: #a9bcc8;
+  --neutral-surface: #1d2f3b;
+  --rating: #fbbf24;
+
+  --series-1: #12a69f;
+  --series-2: #e76624;
+  --series-3: #338ced;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --series-other: #6f8896;
+  --series-text: #a4bac7;
+  --series-grid: #223644;
+  --series-gap: #111f2b;
+
+  --shadow-ink: 0 4 10;
+  --popover-shadow: 0 18px 44px rgb(0 4 10 / 0.6);
+
+  --sidebar: #0a141e;
+  --sidebar-foreground: #edf5f8;
+  --sidebar-primary: #54e1d0;
+  --sidebar-primary-foreground: #042d2b;
+  --sidebar-accent: #0f3338;
+  --sidebar-accent-foreground: #edf5f8;
+  --sidebar-border: #263b49;
+  --sidebar-ring: #54e1d0;
+
+  scrollbar-color: #365463 transparent;
+}
+
+/* React Toastify in the dark theme. */
+html.dark {
+  --toastify-color-dark: #172936;
+  --toastify-text-color-dark: #edf5f8;
+  --toastify-color-success: #34d399;
+  --toastify-color-error: #fb7185;
+  --toastify-color-warning: #fbbf24;
+  --toastify-color-info: #60a5fa;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+    /* The gap of `ring-offset-*` is white by default. */
+    --tw-ring-offset-color: var(--card);
+  }
   body {
     @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+  }
+  /* Browser autofill keeps its own pale colours without this. */
+  .dark :is(input, textarea, select):autofill {
+    -webkit-text-fill-color: var(--foreground);
+    caret-color: var(--foreground);
+    box-shadow: 0 0 0 100px var(--accent) inset;
+  }
 }

@@ -27,7 +27,7 @@ export function RangeTabs({ value }: { value: number }) {
   return (
     <nav
       aria-label="Chart period"
-      className="inline-flex rounded-xl border border-brand-border bg-white p-1 dark:border-white/10 dark:bg-[#132b3b]"
+      className="inline-flex rounded-xl border border-border bg-card p-1"
     >
       {ranges.map((months) => (
         <Link
@@ -37,10 +37,10 @@ export function RangeTabs({ value }: { value: number }) {
           aria-current={months === value ? "true" : undefined}
           aria-label={`Last ${months} months`}
           className={cn(
-            "inline-flex h-10 items-center rounded-lg px-4 text-[15px] font-bold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+            "inline-flex h-10 items-center rounded-lg px-4 text-[15px] font-bold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
             months === value
-              ? "bg-brand-teal text-white"
-              : "text-brand-steel hover:bg-brand-tint hover:text-brand-midnight dark:text-brand-on-dark-muted dark:hover:bg-white/10 dark:hover:text-white"
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:bg-accent hover:text-foreground"
           )}
         >
           <Label>{months}M</Label>

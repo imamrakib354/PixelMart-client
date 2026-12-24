@@ -21,7 +21,7 @@ export function ExploreProductCard({ product }: { product: PublicProduct }) {
     <HoverCard
       aria-labelledby={titleId}
       lift={5}
-      className="flex h-full flex-col rounded-2xl border border-brand-border bg-white p-2.5 transition-[box-shadow,border-color] duration-200 ease-out focus-within:border-brand-teal/50 hover:border-brand-teal/40 hover:shadow-[0_18px_36px_-16px_rgb(16_37_53/0.28)]"
+      className="flex h-full flex-col rounded-2xl border border-border bg-card p-2.5 transition-[box-shadow,border-color] duration-200 ease-out focus-within:border-primary/50 hover:border-primary/40 hover:shadow-[0_18px_36px_-16px_rgb(var(--shadow-ink)/0.28)]"
     >
       <div className="relative">
         <ProductThumbnail
@@ -39,7 +39,7 @@ export function ExploreProductCard({ product }: { product: PublicProduct }) {
 
       <div className="flex flex-1 flex-col gap-3 px-2 pt-4 pb-1.5">
         <div className="flex items-center justify-between gap-3">
-          <p className="truncate text-sm font-semibold text-brand-teal">
+          <p className="truncate text-sm font-semibold text-primary">
             {product.category.name}
           </p>
           <RatingSummary
@@ -50,7 +50,7 @@ export function ExploreProductCard({ product }: { product: PublicProduct }) {
 
         <h3
           id={titleId}
-          className="line-clamp-2 min-h-[3.25rem] font-display text-xl leading-snug font-bold tracking-tight text-brand-midnight"
+          className="line-clamp-2 min-h-[3.25rem] font-display text-xl leading-snug font-bold tracking-tight text-foreground"
         >
           {product.name}
         </h3>
@@ -61,21 +61,21 @@ export function ExploreProductCard({ product }: { product: PublicProduct }) {
             image={product.seller.image}
             size={30}
           />
-          <span className="truncate text-[15px] text-brand-midnight">
+          <span className="truncate text-[15px] text-foreground">
             {product.seller.name}
           </span>
         </span>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-brand-border/70 pt-4">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/70 pt-4">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="sr-only">Price</span>
-            <span className="font-display text-2xl leading-none font-extrabold tracking-tight text-brand-midnight tabular-nums">
+            <span className="font-display text-2xl leading-none font-extrabold tracking-tight text-foreground tabular-nums">
               {formatBdt(price)}
             </span>
             {product.discountPricePaisa !== null && (
               <>
                 <span className="sr-only">Was</span>
-                <s className="text-sm text-brand-steel tabular-nums">
+                <s className="text-sm text-muted-foreground tabular-nums">
                   {formatBdt(product.pricePaisa)}
                 </s>
               </>
@@ -85,7 +85,7 @@ export function ExploreProductCard({ product }: { product: PublicProduct }) {
           <Link
             href={`/products/${product.id}`}
             aria-label={`View details: ${product.name}`}
-            className="group/button inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-brand-tint px-4 text-[15px] font-semibold text-brand-teal-hover transition-colors outline-none hover:bg-brand-teal hover:text-white focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 active:bg-brand-teal-active"
+            className="group/button inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-accent px-4 text-[15px] font-semibold text-accent-foreground transition-colors outline-none hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active"
           >
             View details
             <ArrowUpRightIcon

@@ -69,7 +69,7 @@ export function FilterBar({
       {isPending && (
         <span
           role="status"
-          className="flex items-center gap-2 text-brand-steel"
+          className="flex items-center gap-2 text-muted-foreground"
         >
           <LoaderIcon aria-hidden="true" className="size-5 animate-spin" />
           Loading…

@@ -1,9 +1,9 @@
 const tones = {
-  green: "bg-emerald-50 text-emerald-700",
-  red: "bg-red-50 text-red-600",
-  amber: "bg-amber-100 text-amber-800",
-  neutral: "bg-brand-tint text-brand-midnight",
-  slate: "bg-slate-100 text-slate-700",
+  green: "bg-success-surface text-success",
+  red: "bg-destructive-surface text-destructive",
+  amber: "bg-warning-surface text-warning-strong",
+  neutral: "bg-accent text-foreground",
+  slate: "bg-neutral-surface text-neutral",
 } as const
 
 /** Small rounded label for roles and statuses. */

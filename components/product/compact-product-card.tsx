@@ -23,7 +23,7 @@ export function CompactProductCard({
     <HoverCard
       aria-labelledby={titleId}
       lift={3}
-      className="relative flex h-full gap-3.5 rounded-xl border border-brand-border bg-white p-2.5 transition-[box-shadow,border-color] duration-200 ease-out focus-within:border-brand-teal/40 hover:border-brand-teal/40 hover:shadow-[0_8px_20px_-8px_rgb(16_37_53/0.16)]"
+      className="relative flex h-full gap-3.5 rounded-xl border border-border bg-card p-2.5 transition-[box-shadow,border-color] duration-200 ease-out focus-within:border-primary/40 hover:border-primary/40 hover:shadow-[0_8px_20px_-8px_rgb(var(--shadow-ink)/0.16)]"
     >
       <div className="relative aspect-[3/2] w-[40%] max-w-[210px] min-w-[112px] shrink-0 self-center">
         <ProductThumbnail
@@ -32,7 +32,7 @@ export function CompactProductCard({
           sizes="(min-width: 1024px) 20vw, 40vw"
           className="absolute inset-0 rounded-lg"
         />
-        <span className="absolute top-1.5 left-1.5 rounded-md bg-brand-teal px-2 py-0.5 text-xs font-bold text-white shadow-sm">
+        <span className="absolute top-1.5 left-1.5 rounded-md bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground shadow-sm">
           <span className="sr-only">Rank </span>#{rank}
         </span>
       </div>
@@ -40,11 +40,11 @@ export function CompactProductCard({
       <div className="flex min-w-0 flex-1 flex-col gap-2 py-0.5 pr-1">
         <h3
           id={titleId}
-          className="line-clamp-2 font-display text-[17px] leading-snug font-bold tracking-tight text-brand-midnight"
+          className="line-clamp-2 font-display text-[17px] leading-snug font-bold tracking-tight text-foreground"
         >
           <Link
             href={`/products/${product.id}`}
-            className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-brand-teal"
+            className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring"
           >
             {product.name}
           </Link>
@@ -57,7 +57,7 @@ export function CompactProductCard({
               image={product.seller.image}
               size={24}
             />
-            <span className="truncate text-sm text-brand-midnight">
+            <span className="truncate text-sm text-foreground">
               {product.seller.name}
             </span>
           </span>
@@ -68,7 +68,7 @@ export function CompactProductCard({
         </div>
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-tint px-2.5 py-1 text-sm font-semibold text-brand-teal-hover tabular-nums">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-accent px-2.5 py-1 text-sm font-semibold text-accent-foreground tabular-nums">
             <ShoppingCartIcon aria-hidden="true" className="size-4" />
             {formatCount(product.totalSales)}{" "}
             {product.totalSales === 1 ? "sale" : "sales"}

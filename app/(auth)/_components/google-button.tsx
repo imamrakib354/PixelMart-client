@@ -45,9 +45,7 @@ export function GoogleButton({
         variant="outline"
         onClick={onClick}
         disabled={disabled}
-        // `dark:` classes pin the light look while dark mode is not implemented (next-themes
-        // adds `.dark` for dark-OS visitors and shadcn's outline variant would restyle it).
-        className="h-12 w-full gap-3 rounded-lg border-brand-steel/35 bg-white text-base font-semibold text-brand-midnight transition-colors duration-150 hover:border-brand-teal/60 hover:bg-brand-porcelain hover:text-brand-midnight focus-visible:border-brand-teal focus-visible:ring-brand-teal/25 dark:border-brand-steel/35 dark:bg-white dark:hover:border-brand-teal/60 dark:hover:bg-brand-porcelain"
+        className="h-12 w-full gap-3 rounded-lg border-muted-foreground/35 bg-card text-base font-semibold text-foreground transition-colors duration-150 hover:border-primary/60 hover:bg-hover hover:text-foreground focus-visible:border-primary focus-visible:ring-ring/25"
       >
         <GoogleMark />
         Continue with Google

@@ -13,13 +13,13 @@ import { NativeSelect } from "@/components/ui/native-select"
 import type { Category } from "@/lib/types/productTypes"
 
 const selectClass =
-  "w-full sm:w-auto [&_select]:h-12 [&_select]:rounded-lg [&_select]:border-brand-border [&_select]:bg-white [&_select]:pl-11 [&_select]:text-base [&_select]:text-brand-midnight dark:[&_select]:bg-white [&_svg]:size-5 [&_svg]:text-brand-midnight"
+  "w-full sm:w-auto [&_select]:h-12 [&_select]:rounded-lg [&_select]:border-input [&_select]:bg-field [&_select]:pl-11 [&_select]:text-base [&_select]:text-foreground [&_svg]:size-5 [&_svg]:text-foreground"
 
 const iconClass =
-  "pointer-events-none absolute top-1/2 left-4 z-10 size-5 -translate-y-1/2 text-brand-midnight"
+  "pointer-events-none absolute top-1/2 left-4 z-10 size-5 -translate-y-1/2 text-foreground"
 
 const dateClass =
-  "h-full min-w-0 flex-1 bg-transparent text-[15px] text-brand-midnight outline-none [color-scheme:light] sm:w-[8.5rem] sm:flex-none"
+  "h-full min-w-0 flex-1 bg-transparent text-[15px] text-foreground outline-none sm:w-[8.5rem] sm:flex-none"
 
 /** Search, category, submitted date range and sort. They read and write the URL query string. */
 export function ProductFilters({ categories }: { categories: Category[] }) {
@@ -62,14 +62,14 @@ export function ProductFilters({ categories }: { categories: Category[] }) {
         <span className="sr-only">Search products or sellers</span>
         <SearchIcon
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-brand-steel"
+          className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground"
         />
         <input
           type="search"
           name="search"
           defaultValue={searchParams.get("search") ?? ""}
           placeholder="Search products or sellers"
-          className="h-12 w-full rounded-lg border border-brand-border bg-white pr-4 pl-12 text-base text-brand-midnight outline-none placeholder:text-brand-steel focus-visible:border-brand-teal focus-visible:ring-3 focus-visible:ring-brand-teal/20"
+          className="h-12 w-full rounded-lg border border-input bg-field pr-4 pl-12 text-base text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/20"
         />
       </label>
 
@@ -90,10 +90,10 @@ export function ProductFilters({ categories }: { categories: Category[] }) {
         </NativeSelect>
       </div>
 
-      <div className="flex h-12 w-full items-center gap-2 rounded-lg border border-brand-border bg-white px-4 focus-within:border-brand-teal focus-within:ring-3 focus-within:ring-brand-teal/20 sm:w-auto">
+      <div className="flex h-12 w-full items-center gap-2 rounded-lg border border-input bg-field px-4 focus-within:border-primary focus-within:ring-3 focus-within:ring-ring/20 sm:w-auto">
         <CalendarDaysIcon
           aria-hidden="true"
-          className="size-5 shrink-0 text-brand-midnight"
+          className="size-5 shrink-0 text-foreground"
         />
         <input
           type="date"
@@ -103,7 +103,7 @@ export function ProductFilters({ categories }: { categories: Category[] }) {
           onChange={(event) => updateFilter("dateFrom", event.target.value)}
           className={dateClass}
         />
-        <span aria-hidden="true" className="text-brand-steel">
+        <span aria-hidden="true" className="text-muted-foreground">
           –
         </span>
         <input

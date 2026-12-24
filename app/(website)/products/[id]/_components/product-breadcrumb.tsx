@@ -12,7 +12,7 @@ export function ProductBreadcrumb({
   category: { name: string; slug: string }
 }) {
   const linkClass =
-    "rounded-sm font-medium text-brand-teal outline-none hover:text-brand-teal-hover hover:underline focus-visible:ring-2 focus-visible:ring-brand-teal"
+    "rounded-sm font-medium text-primary outline-none hover:text-primary-hover hover:underline focus-visible:ring-2 focus-visible:ring-ring"
 
   return (
     <div className="flex items-center justify-between gap-4">
@@ -25,7 +25,7 @@ export function ProductBreadcrumb({
           </li>
           <ChevronRightIcon
             aria-hidden="true"
-            className="size-4 shrink-0 text-brand-steel"
+            className="size-4 shrink-0 text-muted-foreground"
           />
           <li className="min-w-0 truncate">
             <Link
@@ -37,11 +37,11 @@ export function ProductBreadcrumb({
           </li>
           <ChevronRightIcon
             aria-hidden="true"
-            className="hidden size-4 shrink-0 text-brand-steel sm:block"
+            className="hidden size-4 shrink-0 text-muted-foreground sm:block"
           />
           <li
             aria-current="page"
-            className="hidden truncate text-brand-midnight sm:block"
+            className="hidden truncate text-foreground sm:block"
           >
             {name}
           </li>

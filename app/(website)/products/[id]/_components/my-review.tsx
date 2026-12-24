@@ -93,13 +93,13 @@ export function MyReview({
   }
 
   return (
-    <div className="rounded-2xl border border-brand-teal/40 bg-brand-tint/50 p-4 sm:p-5">
+    <div className="rounded-2xl border border-primary/40 bg-accent/50 p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-xl font-extrabold text-brand-midnight">
+          <h3 className="font-display text-xl font-extrabold text-foreground">
             Your review
           </h3>
-          <p className="mt-1 flex items-center gap-2.5 text-sm text-brand-steel">
+          <p className="mt-1 flex items-center gap-2.5 text-sm text-muted-foreground">
             <Stars value={review.rating} className="size-5" />
             <span className="sr-only">Rated {review.rating} out of 5.</span>
             <time dateTime={review.createdAt}>
@@ -112,7 +112,7 @@ export function MyReview({
             type="button"
             disabled={busy}
             onClick={() => setEditing(true)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-brand-border bg-white px-3.5 text-sm font-semibold text-brand-midnight outline-none hover:border-brand-teal/50 hover:bg-brand-tint focus-visible:ring-2 focus-visible:ring-brand-teal"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 text-sm font-semibold text-foreground outline-none hover:border-primary/50 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
           >
             <PencilIcon aria-hidden="true" className="size-4" />
             Edit
@@ -121,7 +121,7 @@ export function MyReview({
             type="button"
             disabled={busy}
             onClick={() => setConfirming(true)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-red-200 bg-white px-3.5 text-sm font-semibold text-red-600 outline-none hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-red-500"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-destructive-border bg-card px-3.5 text-sm font-semibold text-destructive outline-none hover:bg-destructive-surface focus-visible:ring-2 focus-visible:ring-destructive"
           >
             <Trash2Icon aria-hidden="true" className="size-4" />
             Delete
@@ -130,31 +130,31 @@ export function MyReview({
       </div>
       <ReviewComment
         text={review.comment}
-        className="mt-3 text-brand-midnight"
+        className="mt-3 text-foreground"
       />
 
       <AlertDialog
         open={confirming}
         onOpenChange={(open) => !saving && setConfirming(open)}
       >
-        <AlertDialogContent className="bg-white p-6 data-[size=default]:sm:max-w-md">
+        <AlertDialogContent className="bg-popover p-6 data-[size=default]:sm:max-w-md">
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-display text-xl font-extrabold text-brand-midnight">
+            <AlertDialogTitle className="font-display text-xl font-extrabold text-foreground">
               Delete your review?
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-base text-brand-steel">
+            <AlertDialogDescription className="text-base text-muted-foreground">
               Your rating and comment will be removed from this product. You can
               write a new review later.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="-mx-6 -mb-6 border-brand-border bg-white px-6 pb-6">
-            <AlertDialogCancel className="h-11 border-brand-border bg-white px-5 text-base text-brand-midnight hover:bg-brand-porcelain dark:border-brand-border dark:bg-white dark:hover:bg-brand-porcelain">
+          <AlertDialogFooter className="-mx-6 -mb-6 border-border bg-popover px-6 pb-6">
+            <AlertDialogCancel className="h-11 border-border bg-card px-5 text-base text-foreground hover:bg-hover">
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               disabled={saving}
-              className="h-11 bg-red-600 px-5 text-base text-white hover:bg-red-700"
+              className="h-11 bg-destructive-solid px-5 text-base text-white hover:bg-destructive-solid-hover"
             >
               {saving ? "Deleting..." : "Delete review"}
             </AlertDialogAction>

@@ -57,7 +57,7 @@ export function LibraryHero({
   return (
     <section
       aria-labelledby="library-heading"
-      className="overflow-hidden rounded-3xl border border-brand-border bg-gradient-to-br from-[#fff6e9] via-[#f6fbfa] to-brand-tint shadow-[0_8px_24px_-16px_rgb(16_37_53/0.25)] dark:border-white/10 dark:from-[#2a2a38] dark:via-[#132b3b] dark:to-[#0d3b42]"
+      className="overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-[#fff6e9] via-[#f6fbfa] to-accent shadow-[0_8px_24px_-16px_rgb(var(--shadow-ink)/0.25)] dark:from-[#2a2630] dark:via-card dark:to-[#0d3539]"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-6 px-6 pt-7 pb-6 sm:px-8">
         <div className="min-w-0 flex-1 basis-72">
@@ -77,7 +77,7 @@ export function LibraryHero({
           </p>
           <Link
             href="/products"
-            className="group mt-5 inline-flex h-12 items-center gap-2 rounded-xl bg-brand-midnight px-5 font-bold text-white transition-colors outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 dark:bg-brand-teal"
+            className="group mt-5 inline-flex h-12 items-center gap-2 rounded-xl bg-brand-midnight px-5 font-bold text-white transition-colors outline-none hover:bg-primary-hover dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             Explore products
             <ArrowRightIcon
@@ -89,12 +89,12 @@ export function LibraryHero({
         {covers.length > 0 && <CoverFan covers={covers} />}
       </div>
 
-      <ul className="grid grid-cols-2 gap-px border-t border-brand-border/70 bg-brand-border/70 lg:grid-cols-4 dark:border-white/10 dark:bg-white/10">
+      <ul className="grid grid-cols-2 gap-px border-t border-border/70 bg-border/70 lg:grid-cols-4">
         {figures.map(({ label, icon: Icon, href, value, money }) => (
-          <li key={label} className="bg-white/85 dark:bg-[#132b3b]">
+          <li key={label} className="bg-card/85">
             <Link
               href={href}
-              className="flex h-full flex-col gap-1 px-4 py-4 transition-colors outline-none hover:bg-white focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-inset sm:px-6 dark:hover:bg-white/5"
+              className="flex h-full flex-col gap-1 px-4 py-4 transition-colors outline-none hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:px-6"
             >
               <span
                 className={cn(
@@ -104,7 +104,7 @@ export function LibraryHero({
               >
                 <Icon
                   aria-hidden="true"
-                  className="size-4.5 shrink-0 text-brand-teal dark:text-brand-turquoise"
+                  className="size-4.5 shrink-0 text-primary"
                 />
                 {label}
               </span>

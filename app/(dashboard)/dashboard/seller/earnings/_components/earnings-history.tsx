@@ -19,17 +19,17 @@ export function EarningsHistory({
   return (
     <section
       aria-labelledby="history-heading"
-      className="overflow-hidden rounded-xl border border-brand-border"
+      className="overflow-hidden rounded-xl border border-border"
     >
       <h3
         id="history-heading"
-        className="px-4 py-3.5 font-display text-lg font-extrabold text-brand-midnight"
+        className="px-4 py-3.5 font-display text-lg font-extrabold text-foreground"
       >
         Earnings history
       </h3>
-      <div className="overflow-x-auto border-t border-brand-border">
+      <div className="overflow-x-auto border-t border-border">
         <table className="w-full min-w-[580px] border-collapse">
-          <thead className="border-b border-brand-border bg-brand-porcelain/60 [&_th]:whitespace-nowrap">
+          <thead className="border-b border-border bg-surface/60 [&_th]:whitespace-nowrap">
             <tr>
               <th scope="col" className={thClass}>
                 Date
@@ -48,15 +48,15 @@ export function EarningsHistory({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-brand-border">
+          <tbody className="divide-y divide-border">
             {rows.map((row) => (
               <tr
                 key={`${row.orderId}-${row.productId}`}
-                className="transition-colors hover:bg-brand-porcelain/60"
+                className="transition-colors hover:bg-hover/60"
               >
                 <td className={cn(tdClass, "whitespace-nowrap")}>
                   {formatDate(row.paidAt)}
-                  <span className="block text-sm text-brand-steel">
+                  <span className="block text-sm text-muted-foreground">
                     {shortOrderId(row.orderId)}
                   </span>
                 </td>
@@ -72,14 +72,14 @@ export function EarningsHistory({
                 <td className={cn(tdClass, money)}>
                   {formatBdt(row.grossPaisa)}
                 </td>
-                <td className={cn(tdClass, money, "text-brand-steel")}>
+                <td className={cn(tdClass, money, "text-muted-foreground")}>
                   −{formatBdt(row.commissionPaisa)}
                 </td>
                 <td
                   className={cn(
                     tdClass,
                     money,
-                    "font-bold text-brand-teal-hover"
+                    "font-bold text-accent-foreground"
                   )}
                 >
                   {formatBdt(row.earningsPaisa)}

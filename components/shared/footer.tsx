@@ -24,7 +24,7 @@ const socialIcons = {
 } as const
 
 const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-brand-midnight"
+  "outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-footer"
 
 const headingClass = "font-display text-xl font-bold tracking-tight text-white"
 
@@ -68,7 +68,7 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative overflow-hidden bg-brand-midnight text-white">
+    <footer className="relative overflow-hidden bg-footer text-white">
       <div className="relative">
         {/* Decorative corner shapes (aria-hidden, non-interactive). */}
         <div

@@ -35,12 +35,12 @@ export function CreatorCard({ creator }: { creator: FeaturedCreator }) {
     <article aria-labelledby={nameId} className="group flex h-full flex-col">
       <span
         aria-hidden="true"
-        className="max-w-[80%] self-start truncate rounded-t-xl bg-brand-tint-hover px-4 pt-2 pb-1 font-mono text-xs font-bold text-brand-teal-active transition-colors duration-200 group-hover:bg-brand-teal group-hover:text-white"
+        className="max-w-[80%] self-start truncate rounded-t-xl bg-accent-hover px-4 pt-2 pb-1 font-mono text-xs font-bold text-accent-foreground transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"
       >
         /{slug}
       </span>
 
-      <div className="flex flex-1 flex-col rounded-3xl rounded-tl-none bg-brand-tint-hover p-1.5 transition-[background-color,box-shadow] duration-200 group-hover:bg-brand-teal group-hover:shadow-[0_28px_40px_-28px_rgb(0_124_121/0.8)]">
+      <div className="flex flex-1 flex-col rounded-3xl rounded-tl-none bg-accent-hover p-1.5 transition-[background-color,box-shadow] duration-200 group-hover:bg-primary group-hover:shadow-[0_28px_40px_-28px_rgb(0_124_121/0.8)]">
         <ul className="relative h-52">
           {creator.products.map((product, index) => (
             <li
@@ -53,9 +53,9 @@ export function CreatorCard({ creator }: { creator: FeaturedCreator }) {
               <Link
                 href={`/products/${product.id}`}
                 title={product.name}
-                className="block rounded-xl bg-white p-1.5 shadow-[0_12px_22px_-14px_rgb(16_37_53/0.6)] outline-none focus-visible:ring-2 focus-visible:ring-brand-midnight"
+                className="block rounded-xl bg-card p-1.5 shadow-[0_12px_22px_-14px_rgb(var(--shadow-ink)/0.6)] outline-none focus-visible:ring-2 focus-visible:ring-foreground"
               >
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-brand-tint">
+                <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-accent">
                   <Image
                     src={product.thumbnailUrl}
                     alt={product.name}
@@ -65,7 +65,7 @@ export function CreatorCard({ creator }: { creator: FeaturedCreator }) {
                     className="object-cover"
                   />
                 </span>
-                <span className="block px-0.5 pt-1 font-mono text-[11px] font-bold text-brand-steel">
+                <span className="block px-0.5 pt-1 font-mono text-[11px] font-bold text-muted-foreground">
                   .{product.fileType}
                 </span>
               </Link>
@@ -74,32 +74,32 @@ export function CreatorCard({ creator }: { creator: FeaturedCreator }) {
         </ul>
 
         {/* The folder's front pocket. */}
-        <div className="relative z-40 flex flex-1 flex-col rounded-[1.25rem] bg-white px-4 pb-4">
+        <div className="relative z-40 flex flex-1 flex-col rounded-[1.25rem] bg-card px-4 pb-4">
           <SellerAvatar
             name={creator.name}
             image={creator.image}
             size={60}
-            className="-mt-7 self-end text-lg ring-4 ring-white"
+            className="-mt-7 self-end text-lg ring-4 ring-card"
           />
           <h3
             id={nameId}
-            className="mt-2.5 font-display text-xl font-bold tracking-tight text-brand-midnight"
+            className="mt-2.5 font-display text-xl font-bold tracking-tight text-foreground"
           >
             {creator.name}
           </h3>
-          <p className="truncate text-sm text-brand-steel">
+          <p className="truncate text-sm text-muted-foreground">
             {creator.categories.join(" · ")}
           </p>
 
-          <dl className="mt-3.5 grid grid-cols-3 border-y border-dashed border-brand-border py-2.5">
+          <dl className="mt-3.5 grid grid-cols-3 border-y border-dashed border-border py-2.5">
             {stats.map(([term, value]) => (
               <div key={term} className="flex flex-col-reverse">
-                <dt className="text-xs text-brand-steel">{term}</dt>
-                <dd className="flex items-center gap-1 font-display text-lg font-extrabold text-brand-midnight tabular-nums">
+                <dt className="text-xs text-muted-foreground">{term}</dt>
+                <dd className="flex items-center gap-1 font-display text-lg font-extrabold text-foreground tabular-nums">
                   {term === "Rating" && creator.rating !== null && (
                     <StarIcon
                       aria-hidden="true"
-                      className="size-4 fill-brand-rating text-brand-rating"
+                      className="size-4 fill-rating text-rating"
                     />
                   )}
                   {value}
@@ -111,7 +111,7 @@ export function CreatorCard({ creator }: { creator: FeaturedCreator }) {
           {/* Explore searches seller names, so this lists the creator's products. */}
           <Link
             href={`/products?search=${encodeURIComponent(creator.name)}`}
-            className="mt-auto inline-flex items-center gap-1.5 self-start rounded-sm pt-3 font-semibold text-brand-teal outline-none hover:text-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal"
+            className="mt-auto inline-flex items-center gap-1.5 self-start rounded-sm pt-3 font-semibold text-primary outline-none hover:text-primary-hover focus-visible:ring-2 focus-visible:ring-ring"
           >
             View their work
             <ArrowUpRightIcon

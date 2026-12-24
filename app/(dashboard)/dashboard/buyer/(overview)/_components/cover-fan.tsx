@@ -32,7 +32,7 @@ export function CoverFan({ covers }: { covers: RecentPurchase["items"] }) {
             href={`/products/${cover.productId}`}
             aria-label={cover.name}
             title={cover.name}
-            className="relative block h-34 w-44 overflow-hidden rounded-2xl border-4 border-white bg-brand-tint shadow-[0_18px_32px_-16px_rgb(16_37_53/0.6)] outline-none focus-visible:ring-3 focus-visible:ring-brand-teal"
+            className="relative block h-34 w-44 overflow-hidden rounded-2xl border-4 border-card bg-accent shadow-[0_18px_32px_-16px_rgb(var(--shadow-ink)/0.6)] outline-none focus-visible:ring-3 focus-visible:ring-ring"
           >
             {cover.thumbnailUrl && (
               <Image

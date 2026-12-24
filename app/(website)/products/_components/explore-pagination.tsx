@@ -6,10 +6,10 @@ import { formatCount } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 const buttonClass =
-  "inline-flex size-11 items-center justify-center rounded-xl border text-[15px] font-semibold tabular-nums transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+  "inline-flex size-11 items-center justify-center rounded-xl border text-[15px] font-semibold tabular-nums transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 const idleClass =
-  "border-brand-border bg-white text-brand-midnight hover:border-brand-teal/50 hover:bg-brand-tint"
-const disabledClass = "border-brand-border bg-white text-brand-steel/50"
+  "border-border bg-card text-foreground hover:border-primary/50 hover:bg-accent"
+const disabledClass = "border-border bg-card text-muted-foreground/50"
 
 /** Pages to show: first, last, and the pages around the current one, with "gap" for "…". */
 function pageList(current: number, total: number) {
@@ -45,7 +45,7 @@ export function ExplorePagination({
 
   return (
     <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-      <p className="text-[15px] text-brand-steel">
+      <p className="text-[15px] text-muted-foreground">
         Showing {formatCount(from)}–{formatCount(to)} of {formatCount(total)}{" "}
         {total === 1 ? "product" : "products"}
       </p>
@@ -76,7 +76,7 @@ export function ExplorePagination({
                 <li
                   key={`gap-${index}`}
                   aria-hidden="true"
-                  className="px-1 text-brand-steel"
+                  className="px-1 text-muted-foreground"
                 >
                   …
                 </li>
@@ -89,7 +89,7 @@ export function ExplorePagination({
                     className={cn(
                       buttonClass,
                       item === page
-                        ? "border-brand-teal bg-brand-teal text-white shadow-[0_8px_16px_-8px_rgb(0_124_121/0.7)]"
+                        ? "border-primary bg-primary text-primary-foreground shadow-[0_8px_16px_-8px_rgb(0_124_121/0.7)]"
                         : idleClass
                     )}
                   >

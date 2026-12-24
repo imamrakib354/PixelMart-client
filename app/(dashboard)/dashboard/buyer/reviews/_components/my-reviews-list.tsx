@@ -78,10 +78,10 @@ export function MyReviewsList({
               scroll={false}
               aria-current={tab === item.value ? "true" : undefined}
               className={cn(
-                "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-[15px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+                "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-[15px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 tab === item.value
-                  ? "bg-brand-teal text-white"
-                  : "text-brand-midnight hover:bg-brand-porcelain"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-foreground hover:bg-hover"
               )}
             >
               {item.label}
@@ -102,9 +102,9 @@ export function MyReviewsList({
         )}
       </div>
 
-      <div className="divide-y divide-brand-border border-t border-brand-border">
+      <div className="divide-y divide-border border-t border-border">
         {waitingRows.length + reviewRows.length === 0 && (
-          <p className="px-5 py-12 text-center text-brand-steel">
+          <p className="px-5 py-12 text-center text-muted-foreground">
             {emptyText[tab] ??
               "Products you buy appear here, ready for your review."}
           </p>

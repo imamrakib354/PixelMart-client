@@ -7,17 +7,17 @@ const styles = {
   pending: {
     label: "Pending",
     icon: ClockIcon,
-    className: "border-amber-200 bg-amber-100 text-amber-800",
+    className: "border-warning-border bg-warning-surface text-warning-strong",
   },
   approved: {
     label: "Approved",
     icon: CheckCircle2Icon,
-    className: "border-brand-teal/30 bg-brand-tint text-brand-teal-hover",
+    className: "border-primary/30 bg-accent text-accent-foreground",
   },
   rejected: {
     label: "Rejected",
     icon: XCircleIcon,
-    className: "border-red-200 bg-red-50 text-red-700",
+    className: "border-destructive-border bg-destructive-surface text-destructive-strong",
   },
 } as const
 

@@ -22,7 +22,7 @@ export function ApplicationWorkspace({
     null
 
   return (
-    <div className="grid items-stretch gap-5 xl:grid-cols-[1fr_420px]">
+    <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-[1fr_420px]">
       <ApplicationTable
         applications={applications}
         pagination={pagination}

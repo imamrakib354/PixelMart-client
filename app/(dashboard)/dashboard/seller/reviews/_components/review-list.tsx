@@ -27,16 +27,16 @@ export function ReviewList({
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
         <h2
           id="reviews-heading"
-          className="font-display text-xl font-extrabold text-brand-midnight"
+          className="font-display text-xl font-extrabold text-foreground"
         >
           Customer reviews
         </h2>
         <ReviewFilters params={params} />
       </div>
 
-      <div className="divide-y divide-brand-border border-t border-brand-border">
+      <div className="divide-y divide-border border-t border-border">
         {reviews.length === 0 ? (
-          <p className="px-5 py-12 text-center text-brand-steel">
+          <p className="px-5 py-12 text-center text-muted-foreground">
             {hasReviews
               ? "No reviews have this rating."
               : "This product has no reviews yet."}

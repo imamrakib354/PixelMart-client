@@ -34,7 +34,7 @@ export default async function AdminUsersPage({
     return (
       <div className="space-y-5">
         <DashboardPageTitle>User Management</DashboardPageTitle>
-        <p className={`${cardClass} p-6 text-red-600`}>{result.error}</p>
+        <p className={`${cardClass} p-6 text-destructive`}>{result.error}</p>
       </div>
     )
   }

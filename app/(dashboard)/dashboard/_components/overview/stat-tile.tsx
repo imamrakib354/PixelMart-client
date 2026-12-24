@@ -10,11 +10,11 @@ import {
 import { cn } from "@/lib/utils"
 
 const tones = {
-  teal: "bg-brand-tint text-brand-teal dark:bg-brand-turquoise/15 dark:text-brand-turquoise",
+  teal: "bg-accent text-primary",
   violet:
-    "bg-violet-50 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300",
-  amber: "bg-amber-50 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300",
-  sky: "bg-sky-50 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300",
+    "bg-highlight-surface text-highlight",
+  amber: "bg-warning-surface/50 text-warning",
+  sky: "bg-info-surface text-info",
 } as const
 
 /** A figure that opens the page it comes from. */

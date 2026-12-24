@@ -75,9 +75,9 @@ export function TrendingShowcase({
         initial={{ opacity: 0.35 }}
         animate={{ opacity: 1 }}
         aria-label={product.name}
-        className="flex flex-col rounded-3xl border border-brand-border bg-white p-3 sm:p-4"
+        className="flex flex-col rounded-3xl border border-border bg-card p-3 sm:p-4"
       >
-        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-brand-tint">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-accent">
           <Image
             src={shown}
             alt={`${product.name} preview ${image + 1}`}
@@ -86,7 +86,7 @@ export function TrendingShowcase({
             unoptimized={skipImageOptimizer(shown)}
             className="object-cover"
           />
-          <span className="absolute top-3 left-3 rounded-lg bg-brand-teal px-3 py-1 font-display text-sm font-extrabold text-white">
+          <span className="absolute top-3 left-3 rounded-lg bg-primary px-3 py-1 font-display text-sm font-extrabold text-primary-foreground">
             No. {active + 1}
           </span>
         </div>
@@ -103,7 +103,7 @@ export function TrendingShowcase({
                   }}
                   aria-label={`Show preview ${index + 1}`}
                   aria-pressed={index === image}
-                  className="relative block h-14 w-20 overflow-hidden rounded-lg border-2 border-transparent opacity-60 transition outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-teal aria-pressed:border-brand-teal aria-pressed:opacity-100"
+                  className="relative block h-14 w-20 overflow-hidden rounded-lg border-2 border-transparent opacity-60 transition outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:border-primary aria-pressed:opacity-100"
                 >
                   <Image
                     src={url}
@@ -122,10 +122,10 @@ export function TrendingShowcase({
         <div className="flex flex-1 flex-col px-1 pt-4 sm:px-2">
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
             <div className="min-w-0">
-              <h3 className="font-display text-2xl font-extrabold tracking-tight text-brand-midnight">
+              <h3 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
                 {product.name}
               </h3>
-              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-brand-steel">
+              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
                 <span className="flex items-center gap-2">
                   <SellerAvatar
                     name={product.seller.name}
@@ -141,28 +141,26 @@ export function TrendingShowcase({
               </p>
             </div>
             <p className="flex items-baseline gap-2 tabular-nums">
-              <span className="font-display text-3xl font-extrabold tracking-tight text-brand-midnight">
+              <span className="font-display text-3xl font-extrabold tracking-tight text-foreground">
                 {formatBdt(price)}
               </span>
               {price < product.pricePaisa && (
-                <s className="text-sm text-brand-steel">
+                <s className="text-sm text-muted-foreground">
                   {formatBdt(product.pricePaisa)}
                 </s>
               )}
             </p>
           </div>
 
-          <p className="mt-3 line-clamp-2 text-brand-steel">
+          <p className="mt-3 line-clamp-2 text-muted-foreground">
             {product.shortDescription}
           </p>
 
-          <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-brand-border bg-brand-border sm:grid-cols-4">
+          <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
             {facts.map(([term, value]) => (
-              <div key={term} className="bg-white px-3 py-2.5">
-                <dt className="text-xs text-brand-steel">{term}</dt>
-                <dd className="text-sm font-bold text-brand-midnight">
-                  {value}
-                </dd>
+              <div key={term} className="bg-card px-3 py-2.5">
+                <dt className="text-xs text-muted-foreground">{term}</dt>
+                <dd className="text-sm font-bold text-foreground">{value}</dd>
               </div>
             ))}
           </dl>
@@ -171,14 +169,14 @@ export function TrendingShowcase({
             <MotionLink
               href={`/products/${product.id}`}
               pressScale={0.98}
-              className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-teal px-6 font-semibold text-white transition-colors duration-150 outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+              className="inline-flex h-12 items-center gap-2 rounded-lg bg-primary px-6 font-semibold text-primary-foreground transition-colors duration-150 outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               View details
               <MotionArrow>
                 <ArrowRightIcon className="size-4" />
               </MotionArrow>
             </MotionLink>
-            <p className="flex items-center gap-2 text-sm text-brand-steel">
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <ShieldCheckIcon aria-hidden="true" className="size-4" />
               Files unlock after the payment is verified
             </p>
@@ -197,17 +195,17 @@ export function TrendingShowcase({
                 setPicked(true)
               }}
               aria-pressed={index === active}
-              className="relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border border-brand-border bg-white/60 p-3 text-left transition-colors duration-150 outline-none hover:bg-white focus-visible:ring-2 focus-visible:ring-brand-teal aria-pressed:border-brand-teal aria-pressed:bg-white sm:gap-4 sm:px-4"
+              className="relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border border-border bg-card/60 p-3 text-left transition-colors duration-150 outline-none hover:bg-card focus-visible:ring-2 focus-visible:ring-ring aria-pressed:border-primary aria-pressed:bg-card sm:gap-4 sm:px-4"
             >
               <span
                 className={cn(
                   "w-6 shrink-0 text-center font-display text-2xl font-extrabold",
-                  index === active ? "text-brand-teal" : "text-brand-steel/60"
+                  index === active ? "text-primary" : "text-muted-foreground/60"
                 )}
               >
                 {index + 1}
               </span>
-              <span className="relative block h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-brand-tint sm:w-24">
+              <span className="relative block h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-accent sm:w-24">
                 <Image
                   src={item.thumbnailUrl}
                   alt=""
@@ -218,28 +216,28 @@ export function TrendingShowcase({
                 />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold text-brand-midnight">
+                <span className="block truncate font-semibold text-foreground">
                   {item.name}
                 </span>
-                <span className="block truncate text-xs text-brand-steel">
+                <span className="block truncate text-xs text-muted-foreground">
                   {item.category.name} · .{item.fileType}
                 </span>
                 {/* How this product's sales compare with the best seller. */}
                 <span
                   aria-hidden="true"
-                  className="mt-2 block h-1 rounded-full bg-brand-tint-hover"
+                  className="mt-2 block h-1 rounded-full bg-accent-hover"
                 >
                   <span
-                    className="block h-full rounded-full bg-brand-teal"
+                    className="block h-full rounded-full bg-primary"
                     style={{ width: `${(item.monthSales / topSales) * 100}%` }}
                   />
                 </span>
               </span>
               <span className="shrink-0 text-right tabular-nums">
-                <span className="block font-bold text-brand-midnight">
+                <span className="block font-bold text-foreground">
                   {formatBdt(item.discountPricePaisa ?? item.pricePaisa)}
                 </span>
-                <span className="block text-xs text-brand-steel">
+                <span className="block text-xs text-muted-foreground">
                   {salesText(item.monthSales)}
                 </span>
               </span>

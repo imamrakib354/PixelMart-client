@@ -18,13 +18,13 @@ export function FileTypeFields({ value }: { value: string }) {
       <ul className="grid grid-cols-2 gap-2">
         {options.map((option) => (
           <li key={option.label}>
-            <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-brand-border px-3 py-2.5 text-[15px] font-medium transition-colors hover:border-brand-teal/50 hover:bg-brand-tint has-[:checked]:border-brand-teal has-[:checked]:bg-brand-tint">
+            <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-[15px] font-medium transition-colors hover:border-primary/50 hover:bg-accent has-[:checked]:border-primary has-[:checked]:bg-accent">
               <input
                 type="radio"
                 name="fileType"
                 value={option.value}
                 defaultChecked={option.value === selected}
-                className="size-4 accent-brand-teal [color-scheme:light]"
+                className="size-4 accent-primary"
               />
               {option.label}
             </label>

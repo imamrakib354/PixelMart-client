@@ -19,17 +19,17 @@ export function CommonQuestions({ topicId }: { topicId?: string | string[] }) {
     <section
       id="questions"
       aria-labelledby="questions-heading"
-      className="scroll-mt-[76px] bg-white"
+      className="scroll-mt-[76px] bg-section"
     >
       <div className="mx-auto grid w-full max-w-[1264px] gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16 lg:px-8 lg:py-20">
         <div>
           <h2
             id="questions-heading"
-            className="font-display text-3xl font-extrabold tracking-tight text-brand-midnight lg:text-4xl"
+            className="font-display text-3xl font-extrabold tracking-tight text-foreground lg:text-4xl"
           >
             Common questions
           </h2>
-          <p className="mt-2 text-brand-steel">
+          <p className="mt-2 text-muted-foreground">
             Choose a topic to read the answers.
           </p>
 
@@ -42,10 +42,10 @@ export function CommonQuestions({ topicId }: { topicId?: string | string[] }) {
                     scroll={false}
                     aria-current={id === selected.id ? "page" : undefined}
                     className={cn(
-                      "flex h-12 items-center gap-3 rounded-xl px-4 font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+                      "flex h-12 items-center gap-3 rounded-xl px-4 font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       id === selected.id
-                        ? "bg-brand-tint text-brand-teal-hover"
-                        : "text-brand-steel hover:bg-brand-porcelain hover:text-brand-midnight"
+                        ? "bg-accent text-accent-foreground"
+                        : "text-muted-foreground hover:bg-hover hover:text-foreground"
                     )}
                   >
                     <Icon aria-hidden="true" className="size-5 shrink-0" />
@@ -61,26 +61,26 @@ export function CommonQuestions({ topicId }: { topicId?: string | string[] }) {
         <Accordion
           key={selected.id}
           defaultValue={[selected.questions[0].question]}
-          className="self-start border-y border-brand-border"
+          className="self-start border-y border-border"
         >
           {selected.questions.map(({ question, answer }) => (
             <AccordionItem
               key={question}
               value={question}
-              className="border-brand-border"
+              className="border-border"
             >
-              <AccordionTrigger className="items-center gap-4 px-1 py-5 font-display text-lg font-bold text-brand-midnight hover:text-brand-teal-hover hover:no-underline focus-visible:border-brand-teal focus-visible:ring-brand-teal/30 aria-expanded:pb-2.5 **:data-[slot=accordion-trigger-icon]:hidden">
+              <AccordionTrigger className="items-center gap-4 px-1 py-5 font-display text-lg font-bold text-foreground hover:text-primary-hover hover:no-underline focus-visible:border-primary focus-visible:ring-ring/30 aria-expanded:pb-2.5 **:data-[slot=accordion-trigger-icon]:hidden">
                 {question}
                 <PlusIcon
                   aria-hidden="true"
-                  className="size-5 shrink-0 text-brand-teal group-aria-expanded/accordion-trigger:hidden"
+                  className="size-5 shrink-0 text-primary group-aria-expanded/accordion-trigger:hidden"
                 />
                 <MinusIcon
                   aria-hidden="true"
-                  className="hidden size-5 shrink-0 text-brand-teal group-aria-expanded/accordion-trigger:block"
+                  className="hidden size-5 shrink-0 text-primary group-aria-expanded/accordion-trigger:block"
                 />
               </AccordionTrigger>
-              <AccordionContent className="max-w-[68ch] px-1 pb-6 text-base text-brand-steel">
+              <AccordionContent className="max-w-[68ch] px-1 pb-6 text-base text-muted-foreground">
                 {answer}
               </AccordionContent>
             </AccordionItem>

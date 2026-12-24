@@ -57,29 +57,29 @@ const notices = {
     icon: ClockIcon,
     title: "Awaiting review",
     text: "This product is not yet listed.",
-    boxClass: "bg-amber-50",
-    iconClass: "text-amber-600",
+    boxClass: "bg-warning-surface/50",
+    iconClass: "text-warning",
   },
   approved: {
     icon: CheckCircle2Icon,
     title: "Live on PixelMart",
     text: "Customers can purchase this product.",
-    boxClass: "bg-emerald-50",
-    iconClass: "text-emerald-600",
+    boxClass: "bg-success-surface",
+    iconClass: "text-success",
   },
   rejected: {
     icon: BanIcon,
     title: "Rejection reason",
     text: "No reason recorded.",
-    boxClass: "bg-red-50",
-    iconClass: "text-red-500",
+    boxClass: "bg-destructive-surface",
+    iconClass: "text-destructive",
   },
   archived: {
     icon: ArchiveIcon,
     title: "Archive reason",
     text: "No reason recorded.",
-    boxClass: "bg-slate-100",
-    iconClass: "text-slate-500",
+    boxClass: "bg-neutral-surface",
+    iconClass: "text-neutral",
   },
 } as const
 
@@ -108,10 +108,10 @@ export function ProductReviewCard({
         aria-label="Product review"
         className={`${cardClass} flex flex-col p-5 sm:p-6`}
       >
-        <h2 className="font-display text-2xl font-extrabold text-brand-midnight">
+        <h2 className="font-display text-2xl font-extrabold text-foreground">
           Product review
         </h2>
-        <p className="mt-4 border-t border-brand-border pt-5 text-brand-steel">
+        <p className="mt-4 border-t border-border pt-5 text-muted-foreground">
           No product selected.
         </p>
       </aside>
@@ -163,7 +163,7 @@ export function ProductReviewCard({
       className={`${cardClass} flex flex-col p-5 sm:p-6`}
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-2xl font-extrabold text-brand-midnight">
+        <h2 className="font-display text-2xl font-extrabold text-foreground">
           Product review
         </h2>
         <div className="flex items-center gap-3">
@@ -173,25 +173,25 @@ export function ProductReviewCard({
           <DropdownMenu>
             <DropdownMenuTrigger
               aria-label="More actions"
-              className="inline-flex size-9 items-center justify-center rounded-lg text-brand-midnight hover:bg-brand-porcelain data-[popup-open]:bg-brand-porcelain"
+              className="inline-flex size-9 items-center justify-center rounded-lg text-foreground hover:bg-hover data-[popup-open]:bg-surface"
             >
               <MoreHorizontalIcon aria-hidden="true" className="size-5" />
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="w-56 rounded-xl border border-brand-border bg-white p-2 shadow-[0_12px_32px_rgba(15,23,42,0.12)] ring-0"
+              className="w-56 rounded-xl border border-border bg-popover p-2 shadow-popover ring-0"
             >
               <DropdownMenuItem
                 variant="destructive"
                 disabled={!canDelete}
                 onClick={() => setDialog("delete")}
-                className="h-10 gap-3 rounded-lg px-3 text-[15px] font-medium text-red-600 focus:bg-red-50 focus:text-red-600"
+                className="h-10 gap-3 rounded-lg px-3 text-[15px] font-medium text-destructive focus:bg-destructive-surface focus:text-destructive"
               >
                 <Trash2Icon aria-hidden="true" />
                 Delete product
               </DropdownMenuItem>
               {!canDelete && (
-                <p className="px-3 pt-1 pb-2 text-sm text-brand-steel">
+                <p className="px-3 pt-1 pb-2 text-sm text-muted-foreground">
                   Reject or archive the product first.
                 </p>
               )}
@@ -200,8 +200,8 @@ export function ProductReviewCard({
         </div>
       </div>
 
-      <div className="mt-4 border-t border-brand-border pt-5">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-brand-tint">
+      <div className="mt-4 border-t border-border pt-5">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-accent">
           <Image
             src={images[imageIndex]}
             alt={`${product.name} preview ${imageIndex + 1}`}
@@ -237,19 +237,19 @@ export function ProductReviewCard({
 
         <div className="mt-4 flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <h3 className="font-display text-2xl font-extrabold break-words text-brand-midnight">
+            <h3 className="font-display text-2xl font-extrabold break-words text-foreground">
               {product.name}
             </h3>
-            <p className="mt-1 text-base text-brand-steel">
+            <p className="mt-1 text-base text-muted-foreground">
               {product.sellerName} · {product.categoryName}
             </p>
           </div>
           <div className="shrink-0 text-right">
-            <p className="font-display text-2xl font-extrabold text-brand-midnight">
+            <p className="font-display text-2xl font-extrabold text-foreground">
               {formatBdt(product.discountPricePaisa ?? product.pricePaisa)}
             </p>
             {product.discountPricePaisa !== null && (
-              <p className="text-sm text-brand-steel line-through">
+              <p className="text-sm text-muted-foreground line-through">
                 {formatBdt(product.pricePaisa)}
               </p>
             )}
@@ -257,24 +257,24 @@ export function ProductReviewCard({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-brand-border pt-5 text-[15px] text-brand-midnight">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-5 text-[15px] text-foreground">
         <span className="inline-flex items-center gap-2">
           <FileArchiveIcon
             aria-hidden="true"
-            className="size-5 text-brand-steel"
+            className="size-5 text-muted-foreground"
           />
           {product.fileType.toUpperCase()} · {formatFileSize(product.fileSize)}
         </span>
         <span className="inline-flex items-center gap-2">
           <CalendarDaysIcon
             aria-hidden="true"
-            className="size-5 text-brand-steel"
+            className="size-5 text-muted-foreground"
           />
           {formatDate(product.createdAt)}
         </span>
         <Link
           href={`/dashboard/admin/products/${productId}`}
-          className="inline-flex shrink-0 items-center gap-1.5 font-semibold whitespace-nowrap text-brand-teal underline underline-offset-4 hover:text-brand-teal-hover"
+          className="inline-flex shrink-0 items-center gap-1.5 font-semibold whitespace-nowrap text-primary underline underline-offset-4 hover:text-primary-hover"
         >
           View details
           <ExternalLinkIcon aria-hidden="true" className="size-4" />
@@ -288,11 +288,9 @@ export function ProductReviewCard({
           aria-hidden="true"
           className={`size-7 shrink-0 ${notice.iconClass}`}
         />
-        <div className="min-w-0 border-l border-black/10 pl-4">
-          <p className="text-base font-bold text-brand-midnight">
-            {notice.title}
-          </p>
-          <p className="text-[15px] break-words text-brand-steel">
+        <div className="min-w-0 border-l border-black/10 pl-4 dark:border-white/10">
+          <p className="text-base font-bold text-foreground">{notice.title}</p>
+          <p className="text-[15px] break-words text-muted-foreground">
             {reason ?? notice.text}
           </p>
         </div>
@@ -307,7 +305,7 @@ export function ProductReviewCard({
                 type="button"
                 disabled={busy}
                 onClick={() => setDialog("reject")}
-                className={`${buttonBase} border border-red-300 bg-white text-red-600 hover:bg-red-50`}
+                className={`${buttonBase} border border-destructive-border bg-card text-destructive hover:bg-destructive-surface`}
               >
                 <XIcon aria-hidden="true" className="size-5" />
                 Reject
@@ -321,7 +319,7 @@ export function ProductReviewCard({
                 type="button"
                 disabled={busy}
                 onClick={() => setDialog("archive")}
-                className={`${buttonBase} border border-slate-300 bg-white text-brand-midnight hover:bg-brand-porcelain`}
+                className={`${buttonBase} border border-border-strong bg-card text-foreground hover:bg-hover`}
               >
                 <ArchiveIcon aria-hidden="true" className="size-5" />
                 Archive
@@ -334,7 +332,7 @@ export function ProductReviewCard({
               type="button"
               disabled={busy}
               onClick={() => setDialog("approve")}
-              className={`${buttonBase} bg-brand-teal text-white hover:bg-brand-teal-hover`}
+              className={`${buttonBase} bg-primary text-primary-foreground hover:bg-primary-hover`}
             >
               <CheckIcon aria-hidden="true" className="size-5" />
               Approve

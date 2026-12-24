@@ -14,14 +14,14 @@ export function SortSelect({ value }: { value: string }) {
     : "newest"
 
   return (
-    <div className="flex items-center gap-3 text-[15px] text-brand-steel">
+    <div className="flex items-center gap-3 text-[15px] text-muted-foreground">
       <label htmlFor="explore-sort" className="hidden sm:inline">
         Sort by
       </label>
       <div className="relative flex-1 sm:flex-none">
         <ArrowUpDownIcon
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-3.5 size-[18px] -translate-y-1/2 text-brand-steel"
+          className="pointer-events-none absolute top-1/2 left-3.5 size-[18px] -translate-y-1/2 text-muted-foreground"
         />
         <select
           id="explore-sort"
@@ -35,7 +35,7 @@ export function SortSelect({ value }: { value: string }) {
               })
             )
           }
-          className="h-12 w-full min-w-[12rem] appearance-none rounded-xl border border-brand-border bg-white pr-10 pl-10 text-[15px] font-medium text-brand-midnight [color-scheme:light] transition-colors outline-none hover:border-brand-teal/50 focus-visible:border-brand-teal focus-visible:ring-2 focus-visible:ring-brand-teal/30"
+          className="h-12 w-full min-w-[12rem] appearance-none rounded-xl border border-input bg-field pr-10 pl-10 text-[15px] font-medium text-foreground transition-colors outline-none hover:border-primary/50 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30"
         >
           {exploreSortOptions.map((option) => (
             <option key={option.value} value={option.value}>
@@ -45,7 +45,7 @@ export function SortSelect({ value }: { value: string }) {
         </select>
         <ChevronDownIcon
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-brand-steel"
+          className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground"
         />
       </div>
     </div>

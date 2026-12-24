@@ -17,18 +17,18 @@ export function NeedsAttention({
   return (
     <section
       aria-label="Products that need attention"
-      className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border border-red-200 bg-gradient-to-r from-red-50 to-white px-5 py-4"
+      className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border border-destructive-border bg-gradient-to-r from-destructive-surface to-card px-5 py-4"
     >
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white text-red-500 shadow-sm ring-1 ring-red-100">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-card text-destructive shadow-sm ring-1 ring-destructive-border">
         <TriangleAlertIcon aria-hidden="true" className="size-6" />
       </span>
       <div className="min-w-0 flex-1 basis-64">
-        <p className="font-display text-lg font-extrabold text-brand-midnight">
+        <p className="font-display text-lg font-extrabold text-foreground">
           {total === 1
             ? "1 product was rejected"
             : `${total} products were rejected`}
         </p>
-        <p className="text-[15px] text-brand-steel">
+        <p className="text-[15px] text-muted-foreground">
           Read the admin&apos;s feedback, fix the issue and resubmit.
         </p>
       </div>
@@ -37,7 +37,7 @@ export function NeedsAttention({
           <li key={product.id}>
             <RejectionReasonButton
               product={product}
-              className="inline-flex h-10 items-center rounded-xl border border-red-200 bg-white px-4 text-[15px] no-underline hover:bg-red-50"
+              className="inline-flex h-10 items-center rounded-xl border border-destructive-border bg-card px-4 text-[15px] no-underline hover:bg-destructive-surface"
             >
               Feedback: {product.name}
             </RejectionReasonButton>

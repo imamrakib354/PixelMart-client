@@ -49,7 +49,7 @@ export function ProductFileCard({
         />
         <FileArchiveIcon
           aria-hidden="true"
-          className="size-10 text-brand-teal"
+          className="size-10 text-primary"
           strokeWidth={1.5}
         />
         <p>
@@ -58,33 +58,33 @@ export function ProductFileCard({
           ) : (
             <>
               Drop your digital product file here or{" "}
-              <span className="font-semibold text-brand-teal underline underline-offset-4">
+              <span className="font-semibold text-primary underline underline-offset-4">
                 browse
               </span>
             </>
           )}
         </p>
-        <p className="text-xs text-brand-steel">
+        <p className="text-xs text-muted-foreground">
           ZIP, PDF, FIG, PSD or PPTX, max 50 MB
         </p>
       </label>
 
       <dl className="grid grid-cols-2 gap-3">
-        <div className="rounded-lg bg-brand-porcelain px-4 py-3">
-          <dt className="text-sm text-brand-steel">File type</dt>
-          <dd className="text-base font-bold text-brand-midnight">
+        <div className="rounded-lg bg-surface px-4 py-3">
+          <dt className="text-sm text-muted-foreground">File type</dt>
+          <dd className="text-base font-bold text-foreground">
             {!file ? "—" : fileType ? fileType.toUpperCase() : "Not supported"}
           </dd>
         </div>
-        <div className="rounded-lg bg-brand-porcelain px-4 py-3">
-          <dt className="text-sm text-brand-steel">File size</dt>
-          <dd className="text-base font-bold text-brand-midnight">
+        <div className="rounded-lg bg-surface px-4 py-3">
+          <dt className="text-sm text-muted-foreground">File size</dt>
+          <dd className="text-base font-bold text-foreground">
             {file ? formatSize(file.size) : "—"}
           </dd>
         </div>
       </dl>
 
-      <p className="text-sm text-brand-steel">
+      <p className="text-sm text-muted-foreground">
         Stored privately. Available to verified buyers after purchase.
       </p>
     </FormCard>

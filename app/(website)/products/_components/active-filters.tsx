@@ -56,14 +56,16 @@ export function ActiveFilters({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-sm font-medium text-brand-steel">Filtered by:</span>
+      <span className="text-sm font-medium text-muted-foreground">
+        Filtered by:
+      </span>
       <ul className="flex flex-wrap gap-2">
         {chips.map((chip) => (
           <li key={chip.label}>
             <Link
               href={exploreHref(params, chip.remove)}
               aria-label={`Remove filter ${chip.label}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-brand-teal/30 bg-brand-tint pr-2.5 pl-3.5 text-sm font-semibold text-brand-teal-hover transition-colors outline-none hover:border-brand-teal hover:bg-brand-tint-hover focus-visible:ring-2 focus-visible:ring-brand-teal"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-primary/30 bg-accent pr-2.5 pl-3.5 text-sm font-semibold text-accent-foreground transition-colors outline-none hover:border-primary hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-ring"
             >
               {chip.label}
               <XIcon aria-hidden="true" className="size-4" />
@@ -73,7 +75,7 @@ export function ActiveFilters({
       </ul>
       <Link
         href={clearAll}
-        className="ml-1 rounded-sm text-sm font-semibold text-brand-steel underline underline-offset-4 outline-none hover:text-brand-midnight focus-visible:ring-2 focus-visible:ring-brand-teal"
+        className="ml-1 rounded-sm text-sm font-semibold text-muted-foreground underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
       >
         Clear filters
       </Link>

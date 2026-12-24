@@ -14,9 +14,9 @@ export function ReviewDetails({ review }: { review: PublicReview }) {
       <SellerAvatar name={reviewer.name} image={reviewer.image} size={46} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h3 className="font-bold text-brand-midnight">{reviewer.name}</h3>
+          <h3 className="font-bold text-foreground">{reviewer.name}</h3>
           <VerifiedPurchase />
-          <span className="ml-auto text-sm text-brand-steel">
+          <span className="ml-auto text-sm text-muted-foreground">
             {formatDate(review.createdAt)}
           </span>
         </div>
@@ -27,7 +27,7 @@ export function ReviewDetails({ review }: { review: PublicReview }) {
         <ReviewComment
           text={review.comment}
           lines={1}
-          className="mt-1 text-brand-midnight"
+          className="mt-1 text-foreground"
         />
       </div>
     </article>

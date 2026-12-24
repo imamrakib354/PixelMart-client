@@ -32,21 +32,21 @@ export function StarRatingInput({
             onMouseEnter={() => setHovered(star)}
             aria-label={`${star} star${star > 1 ? "s" : ""}`}
             aria-pressed={value === star}
-            className="rounded-md p-1 outline-none focus-visible:ring-2 focus-visible:ring-brand-teal disabled:cursor-not-allowed"
+            className="rounded-md p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed"
           >
             <StarIcon
               aria-hidden="true"
               className={cn(
                 "size-7 transition-colors",
                 star <= shown
-                  ? "fill-brand-rating text-brand-rating"
-                  : "text-brand-steel/50"
+                  ? "fill-rating text-rating"
+                  : "text-muted-foreground/50"
               )}
             />
           </button>
         ))}
       </div>
-      <span className="text-sm font-semibold text-brand-steel">
+      <span className="text-sm font-semibold text-muted-foreground">
         {ratingWords[shown]}
       </span>
     </div>

@@ -70,13 +70,13 @@ export function ProductImagesCard({
             <img
               src={thumbnail.preview}
               alt="Thumbnail preview"
-              className="h-36 w-52 rounded-xl border border-brand-border object-cover"
+              className="h-36 w-52 rounded-xl border border-border object-cover"
             />
             <button
               type="button"
               onClick={removeThumbnail}
               aria-label="Remove thumbnail"
-              className="absolute -top-2 -right-2 inline-flex size-7 items-center justify-center rounded-full bg-white text-brand-midnight shadow ring-1 ring-brand-border hover:bg-brand-tint"
+              className="absolute -top-2 -right-2 inline-flex size-7 items-center justify-center rounded-full bg-card text-foreground shadow ring-1 ring-border hover:bg-accent"
             >
               <XIcon aria-hidden="true" className="size-4" />
             </button>
@@ -98,17 +98,17 @@ export function ProductImagesCard({
             />
             <ImageIcon
               aria-hidden="true"
-              className="size-10 text-brand-teal"
+              className="size-10 text-primary"
               strokeWidth={1.5}
             />
             <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
               Drag &amp; drop an image here, or
-              <span className="rounded-md border border-brand-teal/50 bg-white px-3 py-1 text-sm font-semibold text-brand-teal">
+              <span className="rounded-md border border-primary/50 bg-card px-3 py-1 text-sm font-semibold text-primary">
                 Browse
               </span>
               <span>or use image URL below</span>
             </p>
-            <p className="text-xs text-brand-steel">
+            <p className="text-xs text-muted-foreground">
               JPG, PNG or WebP, max 2MB
             </p>
           </label>
@@ -119,7 +119,7 @@ export function ProductImagesCard({
             <button
               type="button"
               onClick={() => setUrlMode((value) => !value)}
-              className="text-sm font-semibold text-brand-teal underline underline-offset-4"
+              className="text-sm font-semibold text-primary underline underline-offset-4"
             >
               {urlMode ? "Hide image URL" : "Use an image URL instead"}
             </button>
@@ -129,7 +129,7 @@ export function ProductImagesCard({
                 type="url"
                 placeholder="https://example.com/thumbnail.jpg"
                 aria-label="Thumbnail image URL"
-                className="h-11 border-brand-border bg-white"
+                className="h-11 border-border bg-card"
               />
             )}
           </>
@@ -139,11 +139,11 @@ export function ProductImagesCard({
       <div className="space-y-2">
         <p className={labelClass}>
           Preview images <RequiredMark />{" "}
-          <span className="font-normal text-brand-steel">
+          <span className="font-normal text-muted-foreground">
             ({previews.length}/{MAX_PREVIEWS})
           </span>
         </p>
-        <div className="grid grid-cols-3 gap-3 rounded-xl border-[1.5px] border-dashed border-brand-teal/40 p-3">
+        <div className="grid grid-cols-3 gap-3 rounded-xl border-[1.5px] border-dashed border-primary/40 p-3">
           {previews.map((image, index) => (
             <div key={image.preview} className="relative aspect-[4/3]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -156,14 +156,14 @@ export function ProductImagesCard({
                 type="button"
                 onClick={() => removePreview(index)}
                 aria-label={`Remove preview ${index + 1}`}
-                className="absolute -top-2 -right-2 inline-flex size-6 items-center justify-center rounded-full bg-white text-brand-midnight shadow ring-1 ring-brand-border hover:bg-brand-tint"
+                className="absolute -top-2 -right-2 inline-flex size-6 items-center justify-center rounded-full bg-card text-foreground shadow ring-1 ring-border hover:bg-accent"
               >
                 <XIcon aria-hidden="true" className="size-3.5" />
               </button>
             </div>
           ))}
           {previews.length < MAX_PREVIEWS && (
-            <label className="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-[1.5px] border-dashed border-brand-teal/40 text-sm text-brand-midnight hover:bg-brand-tint/40">
+            <label className="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-[1.5px] border-dashed border-primary/40 text-sm text-foreground hover:bg-accent/40">
               <input
                 type="file"
                 multiple

@@ -14,7 +14,7 @@ const periods = [
 ]
 
 const selectClass =
-  "[&_select]:h-10 [&_select]:rounded-xl [&_select]:border-brand-border [&_select]:bg-white [&_select]:pl-3.5 [&_select]:pr-9 [&_select]:text-sm [&_select]:font-semibold [&_select]:text-brand-midnight dark:[&_select]:bg-white"
+  "[&_select]:h-10 [&_select]:rounded-xl [&_select]:border-input [&_select]:bg-field [&_select]:pl-3.5 [&_select]:pr-9 [&_select]:text-sm [&_select]:font-semibold [&_select]:text-foreground"
 
 /** The date and sort dropdowns. Choosing a value changes the URL, which loads the reviews. */
 export function ReviewSelects({

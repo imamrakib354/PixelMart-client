@@ -52,11 +52,11 @@ export function SalesChart({
         <div>
           <h2
             id="daily-sales-heading"
-            className="font-display text-xl font-extrabold text-brand-midnight"
+            className="font-display text-xl font-extrabold text-foreground"
           >
             Daily gross sales
           </h2>
-          <p className="text-[15px] text-brand-steel">
+          <p className="text-[15px] text-muted-foreground">
             {monthName(month)}
             {month === thisMonth && `, up to ${passed} ${shortMonth}`}
             {total === 0 && " · no sales yet"}
@@ -65,14 +65,14 @@ export function SalesChart({
         {bestDay && (
           <dl className="flex gap-6 text-right">
             <div>
-              <dt className="text-sm text-brand-steel">Best day</dt>
-              <dd className="font-bold text-brand-midnight">
+              <dt className="text-sm text-muted-foreground">Best day</dt>
+              <dd className="font-bold text-foreground">
                 {bestDay} {shortMonth} · {formatBdt(best)}
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-brand-steel">Daily average</dt>
-              <dd className="font-bold text-brand-midnight">
+              <dt className="text-sm text-muted-foreground">Daily average</dt>
+              <dd className="font-bold text-foreground">
                 {formatBdt(average)}
               </dd>
             </div>
@@ -89,10 +89,10 @@ export function SalesChart({
               className="absolute inset-x-0 flex items-center gap-3"
               style={{ bottom: `${(tick / maximum) * 100}%` }}
             >
-              <span className="w-11 text-right text-xs text-brand-steel tabular-nums">
+              <span className="w-11 text-right text-xs text-muted-foreground tabular-nums">
                 {axisLabel(tick)}
               </span>
-              <span className="h-px flex-1 border-t border-dashed border-brand-border" />
+              <span className="h-px flex-1 border-t border-dashed border-border" />
             </div>
           ))}
         </div>
@@ -119,16 +119,16 @@ export function SalesChart({
                 {gross > 0 ? (
                   <span
                     className={cn(
-                      "w-full rounded-t-md transition-colors group-hover:bg-brand-teal group-focus-visible:bg-brand-teal",
-                      day === bestDay ? "bg-brand-teal" : "bg-brand-teal/30"
+                      "w-full rounded-t-md transition-colors group-hover:bg-primary group-focus-visible:bg-primary",
+                      day === bestDay ? "bg-primary" : "bg-primary/30"
                     )}
                     style={{ height: `${(gross / maximum) * 100}%` }}
                   />
                 ) : (
-                  <span className="h-1 w-full rounded-full bg-brand-border/70" />
+                  <span className="h-1 w-full rounded-full bg-border/70" />
                 )}
                 {happened && (
-                  <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden -translate-x-1/2 rounded-lg bg-brand-midnight px-3 py-1.5 text-center text-sm whitespace-nowrap text-white shadow-lg group-hover:block group-focus-visible:block">
+                  <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden -translate-x-1/2 rounded-lg bg-tooltip px-3 py-1.5 text-center text-sm whitespace-nowrap text-white shadow-lg group-hover:block group-focus-visible:block">
                     <span className="block text-xs text-white/70">
                       {day} {shortMonth}
                     </span>
@@ -142,7 +142,7 @@ export function SalesChart({
 
         <div
           aria-hidden="true"
-          className="mt-2 flex gap-1 text-xs text-brand-steel sm:gap-1.5"
+          className="mt-2 flex gap-1 text-xs text-muted-foreground sm:gap-1.5"
         >
           {Array.from({ length: days }, (_, index) => (
             <span key={index} className="relative flex-1">

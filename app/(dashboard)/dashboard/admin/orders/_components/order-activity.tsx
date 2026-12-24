@@ -5,11 +5,11 @@ import { formatDate, formatTime } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 const dotClass = {
-  done: "bg-brand-teal text-white",
-  waiting: "bg-amber-100 text-amber-700 ring-2 ring-amber-300",
-  failed: "bg-red-100 text-red-600 ring-2 ring-red-300",
+  done: "bg-primary text-primary-foreground",
+  waiting: "bg-warning-surface text-warning ring-2 ring-warning-border",
+  failed: "bg-destructive-surface-hover text-destructive ring-2 ring-destructive-border",
   upcoming:
-    "border-2 border-dashed border-brand-border bg-white text-transparent",
+    "border-2 border-dashed border-border bg-card text-transparent",
 } as const
 
 /** What happened to an order, from the moment it was placed until it was completed or cancelled. */
@@ -32,8 +32,8 @@ export function OrderActivity({ steps }: { steps: ActivityStep[] }) {
                 className={cn(
                   "absolute top-8 bottom-0 left-[15px] w-0.5",
                   steps[index + 1].state === "upcoming"
-                    ? "border-l-2 border-dashed border-brand-border"
-                    : "bg-brand-teal/40"
+                    ? "border-l-2 border-dashed border-border"
+                    : "bg-primary/40"
                 )}
               />
             )}
@@ -51,13 +51,13 @@ export function OrderActivity({ steps }: { steps: ActivityStep[] }) {
                 className={cn(
                   "font-bold",
                   step.state === "upcoming"
-                    ? "text-brand-steel"
-                    : "text-brand-midnight"
+                    ? "text-muted-foreground"
+                    : "text-foreground"
                 )}
               >
                 {step.label}
               </p>
-              <p className="text-sm text-brand-steel">
+              <p className="text-sm text-muted-foreground">
                 {step.at
                   ? `${formatDate(step.at)}, ${formatTime(step.at)}`
                   : step.state === "waiting"

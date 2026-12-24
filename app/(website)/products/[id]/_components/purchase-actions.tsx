@@ -17,11 +17,11 @@ import { DownloadButton } from "@/components/product/download-button"
 import { formatDate } from "@/lib/format"
 
 const primaryClass =
-  "inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-xl bg-brand-teal px-5 text-[17px] font-bold text-white shadow-[0_10px_22px_-10px_rgb(0_124_121/0.8)] transition-colors outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 active:bg-brand-teal-active disabled:cursor-not-allowed disabled:bg-brand-steel/40 disabled:shadow-none"
+  "inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-5 text-[17px] font-bold text-primary-foreground shadow-[0_10px_22px_-10px_rgb(0_124_121/0.8)] transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active disabled:cursor-not-allowed disabled:bg-muted-foreground/40 disabled:shadow-none"
 const secondaryClass =
-  "inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-xl border-2 border-brand-teal bg-white px-5 text-[17px] font-bold text-brand-teal-hover transition-colors outline-none hover:bg-brand-tint focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-brand-border disabled:text-brand-steel"
+  "inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-xl border-2 border-primary bg-card px-5 text-[17px] font-bold text-accent-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-border disabled:text-muted-foreground"
 const noteClass =
-  "flex items-center justify-center gap-2 text-sm text-brand-steel"
+  "flex items-center justify-center gap-2 text-sm text-muted-foreground"
 
 /** Buy/cart buttons, or the owner, seller and staff versions, depending on who is viewing. */
 export function PurchaseActions({
@@ -88,17 +88,17 @@ export function PurchaseActions({
   if (state === "purchased" || state === "reviewed" || state === "removed") {
     return (
       <div className="space-y-3">
-        <div className="flex items-center gap-3 rounded-xl bg-brand-tint px-4 py-3.5">
+        <div className="flex items-center gap-3 rounded-xl bg-accent px-4 py-3.5">
           <CircleCheckIcon
             aria-hidden="true"
-            className="size-6 shrink-0 text-brand-teal"
+            className="size-6 shrink-0 text-primary"
           />
           <div>
-            <p className="font-display text-lg leading-tight font-bold text-brand-midnight">
+            <p className="font-display text-lg leading-tight font-bold text-foreground">
               You own this product
             </p>
             {purchasedAt && (
-              <p className="text-sm text-brand-steel">
+              <p className="text-sm text-muted-foreground">
                 Purchased on {formatDate(purchasedAt)}
               </p>
             )}
@@ -124,16 +124,16 @@ export function PurchaseActions({
   if (state === "own") {
     return (
       <div className="space-y-3">
-        <div className="flex items-center gap-3 rounded-xl bg-brand-tint px-4 py-3.5">
+        <div className="flex items-center gap-3 rounded-xl bg-accent px-4 py-3.5">
           <StoreIcon
             aria-hidden="true"
-            className="size-6 shrink-0 text-brand-teal"
+            className="size-6 shrink-0 text-primary"
           />
           <div>
-            <p className="font-display text-lg leading-tight font-bold text-brand-midnight">
+            <p className="font-display text-lg leading-tight font-bold text-foreground">
               This is your product
             </p>
-            <p className="text-sm text-brand-steel">
+            <p className="text-sm text-muted-foreground">
               Sellers cannot buy or review their own products.
             </p>
           </div>

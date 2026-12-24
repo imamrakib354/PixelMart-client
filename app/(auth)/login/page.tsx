@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Login" }
 export default function LoginPage() {
   return (
     <AuthLayout
-      background="/assets/auth-login-background.webp"
+      background="bg-[url(/assets/auth-login-background.webp)] dark:bg-[url(/assets/auth-login-background-dark.webp)]"
       title="Welcome back"
       description="Sign in to access your purchases and downloads."
     >

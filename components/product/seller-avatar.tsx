@@ -30,7 +30,7 @@ export function SellerAvatar({
       aria-hidden="true"
       style={{ width: size, height: size }}
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-tint text-xs font-bold text-brand-teal-hover",
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent text-xs font-bold text-accent-foreground",
         className
       )}
     >

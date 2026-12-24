@@ -14,7 +14,7 @@ export function DashboardPageHeader({
     <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
       <div className="min-w-0 flex-1 basis-72">
         <DashboardPageTitle>{title}</DashboardPageTitle>
-        <p className="mt-1.5 text-base text-brand-steel">{description}</p>
+        <p className="mt-1.5 text-base text-muted-foreground">{description}</p>
       </div>
       {children}
     </header>

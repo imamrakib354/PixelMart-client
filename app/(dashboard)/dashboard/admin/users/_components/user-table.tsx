@@ -30,7 +30,7 @@ export function UserTable({
     >
       <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse">
-          <thead className="border-b border-brand-border bg-brand-porcelain/60">
+          <thead className="border-b border-border bg-surface/60">
             <tr>
               <th scope="col" className={thClass}>
                 User
@@ -46,12 +46,12 @@ export function UserTable({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-brand-border">
+          <tbody className="divide-y divide-border">
             {users.length === 0 && (
               <tr>
                 <td
                   colSpan={4}
-                  className={`${tdClass} py-10 text-center text-brand-steel`}
+                  className={`${tdClass} py-10 text-center text-muted-foreground`}
                 >
                   No users match these filters.
                 </td>
@@ -63,8 +63,8 @@ export function UserTable({
                 onClick={() => onSelect(user.id)}
                 className={`cursor-pointer ${
                   user.id === selectedId
-                    ? "bg-brand-tint/60"
-                    : "hover:bg-brand-porcelain/60"
+                    ? "bg-accent/60"
+                    : "hover:bg-hover/60"
                 }`}
               >
                 <td className={tdClass}>
@@ -77,7 +77,7 @@ export function UserTable({
                     <AdminAvatar name={user.name} image={user.image} />
                     <span>
                       <span className="block font-bold">{user.name}</span>
-                      <span className="block text-brand-steel">
+                      <span className="block text-muted-foreground">
                         {user.email}
                       </span>
                     </span>

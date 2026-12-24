@@ -12,7 +12,7 @@ export async function FeaturedCreatorsSection() {
   return (
     <section
       aria-labelledby="featured-creators-heading"
-      className="bg-white py-12 lg:py-16"
+      className="bg-section py-12 lg:py-16"
     >
       <Container>
         <SectionHeader

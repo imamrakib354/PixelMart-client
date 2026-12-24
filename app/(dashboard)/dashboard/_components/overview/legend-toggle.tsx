@@ -21,10 +21,10 @@ export function LegendToggle({
       title={shown ? `Hide ${label}` : `Show ${label}`}
       onClick={onToggle}
       className={cn(
-        "inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-[15px] font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+        "inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-[15px] font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
         onDark
           ? "text-white hover:bg-white/10"
-          : "text-brand-midnight hover:bg-brand-tint dark:text-white dark:hover:bg-white/10",
+          : "text-foreground hover:bg-accent",
         !shown && "line-through opacity-50"
       )}
     >

@@ -45,7 +45,7 @@ export default async function AdminProductsPage({
       <div className="space-y-5">
         <DashboardPageTitle>Product Management</DashboardPageTitle>
         <ProductFilters categories={categories} />
-        <p className={`${cardClass} p-6 text-red-600`}>{result.error}</p>
+        <p className={`${cardClass} p-6 text-destructive`}>{result.error}</p>
       </div>
     )
   }

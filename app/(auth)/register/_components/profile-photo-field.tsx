@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
 const tabClass =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-lg border text-[15px] font-semibold transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+  "inline-flex h-11 items-center justify-center gap-2 rounded-lg border text-[15px] font-semibold transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
 function formatSize(bytes: number) {
   return bytes < 1024 * 1024
@@ -29,7 +29,7 @@ export function ProfilePhotoField({ photo }: { photo: ProfilePhoto }) {
     <div className="space-y-2">
       <p className={authLabelClass}>
         Profile photo{" "}
-        <span className="font-normal text-brand-steel">(optional)</span>
+        <span className="font-normal text-muted-foreground">(optional)</span>
       </p>
 
       <div
@@ -51,8 +51,8 @@ export function ProfilePhotoField({ photo }: { photo: ProfilePhoto }) {
             className={cn(
               tabClass,
               photo.mode === value
-                ? "border-brand-teal bg-brand-tint text-brand-teal-hover"
-                : "border-brand-border bg-white text-brand-midnight hover:border-brand-teal/50 hover:bg-brand-porcelain"
+                ? "border-primary bg-accent text-accent-foreground"
+                : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-hover"
             )}
           >
             <Icon aria-hidden="true" className="size-4" />
@@ -75,37 +75,37 @@ export function ProfilePhotoField({ photo }: { photo: ProfilePhoto }) {
             photo.selectFile(event.dataTransfer.files[0])
           }}
           className={cn(
-            "flex cursor-pointer flex-col items-center gap-1 rounded-xl border-[1.5px] border-dashed px-4 py-5 text-center transition-colors duration-150 focus-within:ring-2 focus-within:ring-brand-teal",
+            "flex cursor-pointer flex-col items-center gap-1 rounded-xl border-[1.5px] border-dashed px-4 py-5 text-center transition-colors duration-150 focus-within:ring-2 focus-within:ring-ring",
             dragging
-              ? "border-brand-teal bg-brand-tint"
-              : "border-brand-steel/40 bg-white hover:border-brand-teal/60 hover:bg-brand-porcelain"
+              ? "border-primary bg-accent"
+              : "border-muted-foreground/40 bg-card hover:border-primary/60 hover:bg-hover"
           )}
         >
           <CloudUploadIcon
             aria-hidden="true"
-            className="size-7 text-brand-midnight"
+            className="size-7 text-foreground"
           />
           {photo.file ? (
-            <span className="text-sm text-brand-midnight">
+            <span className="text-sm text-foreground">
               <span className="font-semibold">{photo.file.name}</span>{" "}
-              <span className="text-brand-steel">
+              <span className="text-muted-foreground">
                 ({formatSize(photo.file.size)})
               </span>
-              <span className="block text-brand-steel">
+              <span className="block text-muted-foreground">
                 Drop or{" "}
-                <span className="font-semibold text-brand-teal">browse</span> to
+                <span className="font-semibold text-primary">browse</span> to
                 replace
               </span>
             </span>
           ) : (
-            <span className="text-sm text-brand-midnight">
+            <span className="text-sm text-foreground">
               Drag &amp; drop an image here, or{" "}
-              <span className="font-semibold text-brand-teal">
+              <span className="font-semibold text-primary">
                 click to browse
               </span>
             </span>
           )}
-          <span className="text-xs text-brand-steel">
+          <span className="text-xs text-muted-foreground">
             JPG, PNG or WebP, max 5MB
           </span>
           <input

@@ -20,16 +20,16 @@ export function ProfilePreview({
     <aside
       aria-label="Profile preview"
       className={cn(
-        "flex flex-col items-center rounded-2xl bg-brand-porcelain px-5 py-6 text-center",
+        "flex flex-col items-center rounded-2xl bg-surface px-5 py-6 text-center",
         className
       )}
     >
-      <h2 className="text-[15px] font-bold text-brand-midnight">
+      <h2 className="text-[15px] font-bold text-foreground">
         Profile preview
       </h2>
 
       <div className="relative mt-5">
-        <div className="flex size-36 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-brand-tint shadow-[0_0_0_1px_var(--brand-border)] lg:size-44">
+        <div className="flex size-36 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-accent shadow-[0_0_0_1px_var(--border)] lg:size-44">
           {photo.previewSrc ? (
             // Plain <img>: previews blob: URLs and arbitrary user-provided hosts that next/image cannot optimise.
             // eslint-disable-next-line @next/next/no-img-element
@@ -42,7 +42,7 @@ export function ProfilePreview({
           ) : (
             <UserRoundIcon
               aria-hidden="true"
-              className="size-16 text-brand-teal/60 lg:size-20"
+              className="size-16 text-primary/60 lg:size-20"
             />
           )}
         </div>
@@ -52,13 +52,13 @@ export function ProfilePreview({
           aria-label={
             photo.previewSrc ? "Replace profile photo" : "Choose profile photo"
           }
-          className="absolute right-1 bottom-1 inline-flex size-10 items-center justify-center rounded-full border border-brand-border bg-white text-brand-midnight shadow-sm transition-colors duration-150 outline-none hover:bg-brand-tint hover:text-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal"
+          className="absolute right-1 bottom-1 inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-colors duration-150 outline-none hover:bg-accent hover:text-primary-hover focus-visible:ring-2 focus-visible:ring-ring"
         >
           <PencilIcon aria-hidden="true" className="size-4" />
         </button>
       </div>
 
-      <p className="mt-5 max-w-[14rem] text-sm text-brand-steel">
+      <p className="mt-5 max-w-[14rem] text-sm text-muted-foreground">
         This is how your profile photo will look.
       </p>
 
@@ -66,7 +66,7 @@ export function ProfilePreview({
         <button
           type="button"
           onClick={photo.remove}
-          className="mt-3 rounded-sm text-sm font-semibold text-brand-teal transition-colors duration-150 outline-none hover:text-brand-teal-hover hover:underline focus-visible:ring-2 focus-visible:ring-brand-teal"
+          className="mt-3 rounded-sm text-sm font-semibold text-primary transition-colors duration-150 outline-none hover:text-primary-hover hover:underline focus-visible:ring-2 focus-visible:ring-ring"
         >
           Remove photo
         </button>

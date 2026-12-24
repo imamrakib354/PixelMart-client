@@ -44,10 +44,10 @@ export function ReviewForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid gap-5 rounded-2xl border border-brand-turquoise/50 bg-gradient-to-br from-brand-tint to-white p-4 sm:p-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-7"
+      className="grid gap-5 rounded-2xl border border-brand-turquoise/50 bg-gradient-to-br from-accent to-card p-4 sm:p-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-7"
     >
       <div className="flex items-center gap-4 md:flex-col md:items-start md:border-r md:border-brand-turquoise/40 md:pr-7">
-        <span className="relative block aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-brand-border md:w-full">
+        <span className="relative block aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-card shadow-sm ring-1 ring-border md:w-full">
           <Image
             src={image}
             alt=""
@@ -58,7 +58,7 @@ export function ReviewForm({
           />
         </span>
         <div className="min-w-0 space-y-2">
-          <h3 className="font-display text-lg leading-snug font-extrabold text-brand-midnight">
+          <h3 className="font-display text-lg leading-snug font-extrabold text-foreground">
             {review ? "Edit your review" : `How was ${name}?`}
           </h3>
           <VerifiedBadge />
@@ -83,11 +83,11 @@ export function ReviewForm({
             disabled={busy}
             rows={3}
             placeholder="What worked well for you? How did you use it?"
-            className="w-full resize-y rounded-xl border border-brand-border bg-white px-4 py-3 text-[15px] text-brand-midnight outline-none placeholder:text-brand-steel focus-visible:border-brand-teal focus-visible:ring-2 focus-visible:ring-brand-teal/30"
+            className="w-full resize-y rounded-xl border border-input bg-field px-4 py-3 text-[15px] text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30"
           />
         </label>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-sm text-brand-steel tabular-nums">
+          <span className="text-sm text-muted-foreground tabular-nums">
             {comment.length}/{MAX_COMMENT}
           </span>
           <div className="flex gap-2">
@@ -96,7 +96,7 @@ export function ReviewForm({
                 type="button"
                 onClick={onCancel}
                 disabled={busy}
-                className="h-11 rounded-xl px-4 text-[15px] font-semibold text-brand-steel outline-none hover:bg-white hover:text-brand-midnight focus-visible:ring-2 focus-visible:ring-brand-teal"
+                className="h-11 rounded-xl px-4 text-[15px] font-semibold text-muted-foreground outline-none hover:bg-card hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Cancel
               </button>
@@ -104,7 +104,7 @@ export function ReviewForm({
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand-teal px-5 text-[15px] font-semibold text-white outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-semibold text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <SendIcon aria-hidden="true" className="size-4" />
               {busy ? "Saving..." : review ? "Save changes" : "Submit review"}

@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Register" }
 export default function RegisterPage() {
   return (
     <AuthLayout
-      background="/assets/auth-register-background.webp"
+      background="bg-[url(/assets/auth-register-background.webp)] dark:bg-[url(/assets/auth-register-background-dark.webp)]"
       title="Create your account"
       description="Discover and build with premium digital assets."
       size="lg"

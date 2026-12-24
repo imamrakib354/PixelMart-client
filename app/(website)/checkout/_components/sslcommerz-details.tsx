@@ -18,7 +18,7 @@ export function SslcommerzDetails({
       />
 
       <fieldset>
-        <legend className="font-display text-lg font-extrabold text-brand-midnight">
+        <legend className="font-display text-lg font-extrabold text-foreground">
           Billing details · Bangladesh
         </legend>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">

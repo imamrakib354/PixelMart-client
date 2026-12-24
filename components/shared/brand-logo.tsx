@@ -31,8 +31,8 @@ export function BrandLogo({
       className={cn(
         "group/logo inline-flex items-center gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
         variant === "onDark"
-          ? "focus-visible:ring-brand-turquoise focus-visible:ring-offset-brand-midnight"
-          : "focus-visible:ring-brand-teal focus-visible:ring-offset-white",
+          ? "focus-visible:ring-brand-turquoise focus-visible:ring-offset-footer"
+          : "focus-visible:ring-ring focus-visible:ring-offset-card",
         className
       )}
     >
@@ -50,7 +50,7 @@ export function BrandLogo({
         className={cn(
           "font-display leading-none font-extrabold tracking-tight",
           text,
-          variant === "onDark" ? "text-white" : "text-brand-midnight"
+          variant === "onDark" ? "text-white" : "text-foreground"
         )}
       >
         PixelMart

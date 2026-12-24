@@ -30,7 +30,7 @@ export function ProductPicker({
       <div className="space-y-3 p-4">
         <h2
           id="products-heading"
-          className="font-display text-xl font-extrabold text-brand-midnight"
+          className="font-display text-xl font-extrabold text-foreground"
         >
           Your products
         </h2>
@@ -38,21 +38,21 @@ export function ProductPicker({
           <span className="sr-only">Search products</span>
           <SearchIcon
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-brand-steel"
+            className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-muted-foreground"
           />
           <input
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search products"
-            className="h-11 w-full rounded-xl border border-brand-border bg-white pr-3 pl-10 text-[15px] text-brand-midnight outline-none placeholder:text-brand-steel focus-visible:border-brand-teal focus-visible:ring-3 focus-visible:ring-brand-teal/20"
+            className="h-11 w-full rounded-xl border border-input bg-field pr-3 pl-10 text-[15px] text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/20"
           />
         </label>
       </div>
 
-      <ul className="max-h-72 divide-y divide-brand-border overflow-y-auto border-t border-brand-border lg:max-h-[calc(100dvh-340px)] lg:min-h-60">
+      <ul className="max-h-72 divide-y divide-border overflow-y-auto border-t border-border lg:max-h-[calc(100dvh-340px)] lg:min-h-60">
         {matching.length === 0 && (
-          <li className="px-4 py-8 text-center text-brand-steel">
+          <li className="px-4 py-8 text-center text-muted-foreground">
             No product matches.
           </li>
         )}
@@ -66,10 +66,10 @@ export function ProductPicker({
                 scroll={false}
                 aria-current={active ? "true" : undefined}
                 className={cn(
-                  "flex w-full items-center gap-3 border-l-4 px-3 py-3 text-left outline-none focus-visible:bg-brand-porcelain",
+                  "flex w-full items-center gap-3 border-l-4 px-3 py-3 text-left outline-none focus-visible:bg-hover",
                   active
-                    ? "border-brand-teal bg-brand-tint/70"
-                    : "border-transparent hover:bg-brand-porcelain/70"
+                    ? "border-primary bg-accent/70"
+                    : "border-transparent hover:bg-hover/70"
                 )}
               >
                 <ProductThumb
@@ -77,19 +77,19 @@ export function ProductPicker({
                   className="h-14 w-20 rounded-xl"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-bold text-brand-midnight">
+                  <span className="block truncate font-bold text-foreground">
                     {product.name}
                   </span>
-                  <span className="flex items-center gap-1 text-sm text-brand-steel">
+                  <span className="flex items-center gap-1 text-sm text-muted-foreground">
                     {total === 0 ? (
                       "No reviews yet"
                     ) : (
                       <>
                         <StarIcon
                           aria-hidden="true"
-                          className="size-3.5 fill-brand-rating text-brand-rating"
+                          className="size-3.5 fill-rating text-rating"
                         />
-                        <span className="font-semibold text-brand-midnight">
+                        <span className="font-semibold text-foreground">
                           {product.averageRating.toFixed(1)}
                         </span>
                         · {total} {total === 1 ? "review" : "reviews"}

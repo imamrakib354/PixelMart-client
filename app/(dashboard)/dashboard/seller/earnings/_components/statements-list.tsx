@@ -26,7 +26,7 @@ export function StatementsList({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2
           id="statements-heading"
-          className="font-display text-xl font-extrabold text-brand-midnight"
+          className="font-display text-xl font-extrabold text-foreground"
         >
           Statements
         </h2>
@@ -45,7 +45,7 @@ export function StatementsList({
       </div>
 
       {statements.length === 0 && (
-        <p className="mt-4 text-[15px] text-brand-steel">No statements yet.</p>
+        <p className="mt-4 text-[15px] text-muted-foreground">No statements yet.</p>
       )}
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
         {statements.map((statement) => {
@@ -58,30 +58,30 @@ export function StatementsList({
                 scroll={false}
                 aria-current={active ? "true" : undefined}
                 className={cn(
-                  "block w-full rounded-xl border px-4 py-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+                  "block w-full rounded-xl border px-4 py-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   active
-                    ? "border-brand-teal bg-brand-tint"
-                    : "border-transparent hover:bg-brand-porcelain"
+                    ? "border-primary bg-accent"
+                    : "border-transparent hover:bg-hover"
                 )}
               >
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="font-bold text-brand-midnight">
+                  <span className="font-bold text-foreground">
                     {monthName(statement.month, false)}
                   </span>
-                  <span className="font-display text-lg font-extrabold text-brand-teal-hover tabular-nums">
+                  <span className="font-display text-lg font-extrabold text-accent-foreground tabular-nums">
                     {formatBdt(statement.earningsPaisa)}
                   </span>
                 </span>
-                <span className="mt-0.5 flex items-center justify-between gap-3 text-sm text-brand-steel">
+                <span className="mt-0.5 flex items-center justify-between gap-3 text-sm text-muted-foreground">
                   <span>{statement.items} sold</span>
                   <span>Gross {formatBdt(statement.grossPaisa)}</span>
                 </span>
                 <span
                   aria-hidden="true"
-                  className="mt-2.5 block h-1.5 overflow-hidden rounded-full bg-white/80 ring-1 ring-brand-border/60"
+                  className="mt-2.5 block h-1.5 overflow-hidden rounded-full bg-card/80 ring-1 ring-border/60"
                 >
                   <span
-                    className="block h-full rounded-full bg-brand-teal"
+                    className="block h-full rounded-full bg-primary"
                     style={{
                       width: `${(statement.grossPaisa / biggest) * 100}%`,
                     }}

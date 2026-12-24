@@ -60,7 +60,7 @@ export function ReviewQueue({
         <h2 id="queue-heading" className={headingClass}>
           Pending approvals
         </h2>
-        <span className="rounded-full bg-amber-100 px-3 py-0.5 text-lg font-extrabold text-amber-800 tabular-nums dark:bg-amber-400/20 dark:text-amber-200">
+        <span className="rounded-full bg-warning-surface px-3 py-0.5 text-lg font-extrabold text-warning-strong tabular-nums">
           {pending.products + pending.applications}
         </span>
       </div>
@@ -68,7 +68,7 @@ export function ReviewQueue({
       <div
         role="group"
         aria-label="Kind of approval"
-        className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-brand-porcelain p-1 dark:bg-white/5"
+        className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-surface p-1"
       >
         {tabs.map(({ id, label, count }) => (
           <button
@@ -77,10 +77,10 @@ export function ReviewQueue({
             aria-pressed={tab === id}
             onClick={() => setTab(id)}
             className={cn(
-              "flex h-10 items-center justify-center gap-2 rounded-lg text-[15px] font-bold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+              "flex h-10 items-center justify-center gap-2 rounded-lg text-[15px] font-bold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
               tab === id
-                ? "bg-white text-brand-teal-hover shadow-sm dark:bg-white/15 dark:text-white"
-                : "text-brand-steel hover:text-brand-midnight dark:text-brand-on-dark-muted dark:hover:text-white"
+                ? "bg-card text-accent-foreground shadow-sm dark:bg-hover"
+                : "text-muted-foreground hover:text-foreground"
             )}
           >
             {label}
@@ -93,7 +93,7 @@ export function ReviewQueue({
         <div className="flex flex-1 flex-col items-center justify-center gap-2 py-10 text-center">
           <CircleCheckIcon
             aria-hidden="true"
-            className="size-10 text-brand-teal dark:text-brand-turquoise"
+            className="size-10 text-primary"
           />
           <p className={mutedClass}>Nothing is waiting here.</p>
         </div>
@@ -112,12 +112,12 @@ export function ReviewQueue({
             >
               <Link
                 href={row.href}
-                className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors outline-none hover:bg-brand-tint/60 focus-visible:ring-2 focus-visible:ring-brand-teal dark:hover:bg-white/5"
+                className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors outline-none hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {row.image === null ? (
                   <span
                     aria-hidden="true"
-                    className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-violet-50 font-display text-xl font-extrabold text-violet-600 dark:bg-violet-400/15 dark:text-violet-300"
+                    className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-highlight-surface font-display text-xl font-extrabold text-highlight"
                   >
                     {row.title.charAt(0).toUpperCase()}
                   </span>
@@ -154,7 +154,7 @@ export function ReviewQueue({
             ? "/dashboard/admin/products?status=pending"
             : "/dashboard/admin/sellers?status=pending"
         }
-        className="mt-3 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-brand-teal px-5 font-bold text-white transition-colors outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+        className="mt-3 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 font-bold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         {tab === "products" ? "Review products" : "Review applications"}
         <ArrowRightIcon aria-hidden="true" className="size-5" />

@@ -27,7 +27,7 @@ export function ShareButton({ title }: { title: string }) {
       type="button"
       onClick={handleShare}
       aria-label="Share this product"
-      className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-3 text-[15px] font-semibold text-brand-midnight transition-colors outline-none hover:bg-white focus-visible:ring-2 focus-visible:ring-brand-teal"
+      className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-3 text-[15px] font-semibold text-foreground transition-colors outline-none hover:bg-card focus-visible:ring-2 focus-visible:ring-ring"
     >
       <Share2Icon aria-hidden="true" className="size-[18px]" />
       <span aria-hidden="true" className="hidden sm:inline">

@@ -5,7 +5,7 @@ export function MethodChips({ methods }: { methods: string[] }) {
       {methods.map((method) => (
         <li
           key={method}
-          className="rounded-lg border border-brand-border bg-white px-3 py-1.5 text-sm font-semibold text-brand-midnight"
+          className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-semibold text-foreground"
         >
           {method}
         </li>

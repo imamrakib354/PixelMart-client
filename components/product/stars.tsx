@@ -20,8 +20,8 @@ export function Stars({
           className={cn(
             "size-4",
             index < filled
-              ? "fill-brand-rating text-brand-rating"
-              : "fill-brand-border/60 text-brand-border",
+              ? "fill-rating text-rating"
+              : "fill-border/60 text-border",
             className
           )}
         />

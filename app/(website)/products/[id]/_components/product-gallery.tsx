@@ -9,7 +9,7 @@ import { skipImageOptimizer } from "@/lib/image"
 import { cn } from "@/lib/utils"
 
 const arrowClass =
-  "absolute top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-midnight shadow-[0_6px_16px_-6px_rgb(16_37_53/0.35)] backdrop-blur transition outline-none hover:bg-white focus-visible:ring-2 focus-visible:ring-brand-teal"
+  "absolute top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-foreground shadow-[0_6px_16px_-6px_rgb(var(--shadow-ink)/0.35)] backdrop-blur transition outline-none hover:bg-card focus-visible:ring-2 focus-visible:ring-ring"
 
 /** Main preview with previous/next, a counter, thumbnails and a full-screen view. */
 export function ProductGallery({
@@ -30,7 +30,7 @@ export function ProductGallery({
 
   return (
     <div className="space-y-3">
-      <div className="group relative overflow-hidden rounded-3xl border border-brand-border bg-brand-porcelain">
+      <div className="group relative overflow-hidden rounded-3xl border border-border bg-surface">
         <div className="relative aspect-[4/3]">
           <Image
             src={current}
@@ -71,7 +71,7 @@ export function ProductGallery({
           type="button"
           onClick={() => setOpen(true)}
           aria-label="View full screen"
-          className="absolute top-4 right-4 inline-flex size-10 items-center justify-center rounded-xl bg-white/90 text-brand-midnight shadow-sm backdrop-blur transition outline-none hover:bg-white focus-visible:ring-2 focus-visible:ring-brand-teal"
+          className="absolute top-4 right-4 inline-flex size-10 items-center justify-center rounded-xl bg-card/90 text-foreground shadow-sm backdrop-blur transition outline-none hover:bg-card focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Maximize2Icon aria-hidden="true" className="size-[18px]" />
         </button>
@@ -87,9 +87,9 @@ export function ProductGallery({
                 aria-label={`Show image ${imageIndex + 1}`}
                 aria-current={imageIndex === index ? "true" : undefined}
                 className={cn(
-                  "relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 bg-brand-porcelain transition outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2",
+                  "relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 bg-surface transition outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                   imageIndex === index
-                    ? "border-brand-teal"
+                    ? "border-primary"
                     : "border-transparent opacity-75 hover:opacity-100"
                 )}
               >
@@ -108,11 +108,11 @@ export function ProductGallery({
       )}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-[min(1100px,calc(100%-2rem))] gap-0 overflow-hidden rounded-2xl bg-white p-0 sm:max-w-[min(1100px,calc(100%-2rem))]">
+        <DialogContent className="max-w-[min(1100px,calc(100%-2rem))] gap-0 overflow-hidden rounded-2xl bg-popover p-0 sm:max-w-[min(1100px,calc(100%-2rem))] dark:[&_[data-slot=dialog-close]]:bg-card/90">
           <DialogTitle className="sr-only">
             {name}: preview {index + 1} of {count}
           </DialogTitle>
-          <div className="relative aspect-[4/3] w-full bg-brand-porcelain">
+          <div className="relative aspect-[4/3] w-full bg-surface">
             <Image
               src={current}
               alt={`${name}: preview ${index + 1} of ${count}`}

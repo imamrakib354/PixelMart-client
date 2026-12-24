@@ -28,15 +28,15 @@ import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+  "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
 
 const loginButton = cn(
-  "inline-flex h-10 items-center justify-center rounded-lg border-[1.5px] border-brand-teal bg-white px-4 text-[15px] font-semibold text-brand-midnight transition-colors duration-150 hover:bg-brand-tint hover:text-brand-teal-hover active:bg-brand-tint-hover xl:px-6",
+  "inline-flex h-10 items-center justify-center rounded-lg border-[1.5px] border-primary bg-card px-4 text-[15px] font-semibold text-foreground transition-colors duration-150 hover:bg-accent hover:text-primary-hover active:bg-accent-hover xl:px-6",
   focusRing
 )
 
 const registerButton = cn(
-  "inline-flex h-10 items-center justify-center rounded-lg border-[1.5px] border-brand-teal bg-brand-teal px-4 text-[15px] font-semibold text-white transition-[background-color,border-color] duration-150 hover:border-brand-teal-hover hover:bg-brand-teal-hover active:border-brand-teal-active active:bg-brand-teal-active xl:px-6",
+  "inline-flex h-10 items-center justify-center rounded-lg border-[1.5px] border-primary bg-primary px-4 text-[15px] font-semibold text-primary-foreground transition-[background-color,border-color] duration-150 hover:border-primary-hover hover:bg-primary-hover active:border-primary-active active:bg-primary-active xl:px-6",
   focusRing
 )
 
@@ -52,12 +52,12 @@ export function Navbar() {
   const user = session?.user ?? null
 
   return (
-    <header className="sticky top-0 z-40 h-[76px] w-full border-b border-brand-border bg-white">
-      <div className="mx-auto flex h-full w-full max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
-        <BrandLogo className="justify-self-start" />
+    <header className="sticky top-0 z-40 h-[76px] w-full border-b border-border bg-header dark:backdrop-blur-md">
+      <div className="mx-auto flex h-full w-full max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-x-4 lg:px-8">
+        <BrandLogo className="justify-self-start max-[359px]:gap-1.5" />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-5 xl:gap-10">
+          <ul className="flex items-center gap-3 xl:gap-10">
             {mainNavLinks.map((link) => {
               const active = isActivePath(pathname, link.href)
               return (
@@ -66,15 +66,15 @@ export function Navbar() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex h-10 items-center rounded-md px-0.5 text-[15px] font-semibold whitespace-nowrap text-brand-midnight transition-colors duration-150 hover:text-brand-teal-hover xl:text-[16px]",
-                      "after:absolute after:inset-x-0.5 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-brand-teal after:transition-transform after:duration-200 hover:after:scale-x-50 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none",
+                      "relative inline-flex h-10 items-center rounded-md px-0.5 text-[15px] font-semibold whitespace-nowrap text-foreground transition-colors duration-150 hover:text-primary-hover xl:text-[16px]",
+                      "after:absolute after:inset-x-0.5 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-50 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none",
                       focusRing
                     )}
                   >
                     {link.Icon && (
                       <link.Icon
                         aria-hidden="true"
-                        className="mr-2 size-5 text-brand-teal"
+                        className="mr-2 size-5 text-primary"
                       />
                     )}
                     {link.label}
@@ -91,7 +91,7 @@ export function Navbar() {
             // Reserves the space while the session loads so the navbar does not jump.
             <div
               aria-hidden="true"
-              className="h-10 w-10 animate-pulse rounded-full bg-brand-tint motion-reduce:animate-none"
+              className="h-10 w-10 animate-pulse rounded-full bg-accent motion-reduce:animate-none"
             />
           ) : user ? (
             <UserMenu user={user} />
@@ -112,12 +112,12 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle className="size-11" />
+          <ThemeToggle />
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger
               aria-label="Open menu"
               className={cn(
-                "inline-flex size-11 items-center justify-center rounded-lg border border-brand-border bg-white text-brand-midnight transition-colors duration-150 hover:bg-brand-tint lg:hidden",
+                "inline-flex size-11 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors duration-150 hover:bg-accent lg:hidden",
                 focusRing
               )}
             >
@@ -125,9 +125,9 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent
               showCloseButton={false}
-              className="gap-0 border-brand-border bg-white p-0 text-brand-midnight data-[side=right]:w-[min(88vw,360px)]"
+              className="gap-0 border-border bg-popover p-0 text-foreground data-[side=right]:w-[min(88vw,360px)]"
             >
-              <SheetHeader className="flex-row items-center justify-between gap-3 border-b border-brand-border p-4">
+              <SheetHeader className="flex-row items-center justify-between gap-3 border-b border-border p-4">
                 <SheetTitle className="sr-only">PixelMart menu</SheetTitle>
                 <SheetDescription className="sr-only">
                   Site navigation links and account actions.
@@ -136,7 +136,7 @@ export function Navbar() {
                 <SheetClose
                   aria-label="Close menu"
                   className={cn(
-                    "inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-brand-midnight transition-colors duration-150 hover:bg-brand-tint",
+                    "inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-foreground transition-colors duration-150 hover:bg-accent",
                     focusRing
                   )}
                 >
@@ -156,14 +156,14 @@ export function Navbar() {
                           isActivePath(pathname, link.href) ? "page" : undefined
                         }
                         className={cn(
-                          "flex h-12 w-full items-center rounded-lg border-l-[3px] border-transparent px-4 text-[16px] font-semibold text-brand-midnight transition-colors duration-150 hover:bg-brand-tint hover:text-brand-teal-hover aria-[current=page]:border-brand-teal aria-[current=page]:bg-brand-tint aria-[current=page]:text-brand-teal-hover",
+                          "flex h-12 w-full items-center rounded-lg border-l-[3px] border-transparent px-4 text-[16px] font-semibold text-foreground transition-colors duration-150 hover:bg-accent hover:text-primary-hover aria-[current=page]:border-primary aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground",
                           focusRing
                         )}
                       >
                         {link.Icon && (
                           <link.Icon
                             aria-hidden="true"
-                            className="mr-2.5 size-5 text-brand-teal"
+                            className="mr-2.5 size-5 text-primary"
                           />
                         )}
                         {link.label}
@@ -173,11 +173,11 @@ export function Navbar() {
                 </ul>
               </nav>
 
-              <div className="flex flex-col gap-3 border-t border-brand-border p-4">
+              <div className="flex flex-col gap-3 border-t border-border p-4">
                 {isPending ? (
                   <div
                     aria-hidden="true"
-                    className="h-12 animate-pulse rounded-lg bg-brand-tint motion-reduce:animate-none"
+                    className="h-12 animate-pulse rounded-lg bg-accent motion-reduce:animate-none"
                   />
                 ) : user ? (
                   <MobileAccount

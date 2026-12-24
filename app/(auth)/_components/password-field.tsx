@@ -52,7 +52,7 @@ export function PasswordField({
         {LeadingIcon && (
           <LeadingIcon
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-brand-steel"
+            className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted-foreground"
           />
         )}
         <Input
@@ -76,7 +76,7 @@ export function PasswordField({
           }
           aria-pressed={visible}
           aria-controls={id}
-          className="absolute top-1/2 right-1.5 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-md text-brand-midnight transition-colors duration-150 outline-none hover:bg-brand-tint hover:text-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal"
+          className="absolute top-1/2 right-1.5 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-md text-foreground transition-colors duration-150 outline-none hover:bg-accent hover:text-primary-hover focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Icon aria-hidden="true" className="size-5" />
         </button>

@@ -23,7 +23,7 @@ function PriceCell({ product }: { product: SellerProduct }) {
         {formatBdt(product.discountPricePaisa ?? product.pricePaisa)}
       </span>
       {product.discountPricePaisa !== null && (
-        <s className="block text-sm text-brand-steel">
+        <s className="block text-sm text-muted-foreground">
           {formatBdt(product.pricePaisa)}
         </s>
       )}
@@ -34,17 +34,17 @@ function PriceCell({ product }: { product: SellerProduct }) {
 function RatingCell({ product }: { product: SellerProduct }) {
   if (product.totalReviews === 0) {
     return (
-      <span className="whitespace-nowrap text-brand-steel">No reviews</span>
+      <span className="whitespace-nowrap text-muted-foreground">No reviews</span>
     )
   }
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
       <StarIcon
         aria-hidden="true"
-        className="size-4 fill-brand-rating text-brand-rating"
+        className="size-4 fill-rating text-rating"
       />
       <span className="font-semibold">{product.averageRating.toFixed(1)}</span>
-      <span className="text-brand-steel">({product.totalReviews})</span>
+      <span className="text-muted-foreground">({product.totalReviews})</span>
     </span>
   )
 }
@@ -67,7 +67,7 @@ export function ProductTable({
     >
       <div className="overflow-x-auto">
         <table className="w-full min-w-[960px] border-collapse">
-          <thead className="border-b border-brand-border bg-brand-porcelain/60">
+          <thead className="border-b border-border bg-surface/60">
             <tr>
               <th scope="col" className={thClass}>
                 Product name
@@ -95,12 +95,12 @@ export function ProductTable({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-brand-border">
+          <tbody className="divide-y divide-border">
             {products.length === 0 && (
               <tr>
                 <td
                   colSpan={8}
-                  className="px-4 py-12 text-center text-brand-steel"
+                  className="px-4 py-12 text-center text-muted-foreground"
                 >
                   {hasProducts
                     ? "No products match these filters."
@@ -112,9 +112,9 @@ export function ProductTable({
               <tr
                 key={product.id}
                 className={cn(
-                  "transition-colors hover:bg-brand-porcelain/60",
-                  product.status === "rejected" && "bg-red-50/40",
-                  product.status === "archived" && "bg-brand-porcelain/40"
+                  "transition-colors hover:bg-hover/60",
+                  product.status === "rejected" && "bg-destructive-surface/40",
+                  product.status === "archived" && "bg-surface/40"
                 )}
               >
                 <td className={cn(tdClass, "min-w-[230px]")}>
@@ -128,7 +128,7 @@ export function ProductTable({
                     />
                     <div className="min-w-0">
                       <p className="font-bold">{product.name}</p>
-                      <p className="mt-0.5 inline-flex rounded-md bg-brand-porcelain px-2 py-0.5 text-xs font-bold tracking-wide text-brand-steel">
+                      <p className="mt-0.5 inline-flex rounded-md bg-surface px-2 py-0.5 text-xs font-bold tracking-wide text-muted-foreground">
                         {product.fileType.toUpperCase()}
                       </p>
                     </div>
@@ -160,7 +160,7 @@ export function ProductTable({
                       <RejectionReasonButton product={product} />
                     )}
                     {product.status === "pending" && (
-                      <span className="text-sm text-brand-steel">
+                      <span className="text-sm text-muted-foreground">
                         Awaiting review
                       </span>
                     )}
@@ -178,10 +178,10 @@ export function ProductTable({
         </table>
       </div>
 
-      <div className="flex items-start gap-3 border-t border-brand-border bg-brand-tint/50 px-4 py-3 text-[15px] text-brand-midnight">
+      <div className="flex items-start gap-3 border-t border-border bg-accent/50 px-4 py-3 text-[15px] text-foreground">
         <InfoIcon
           aria-hidden="true"
-          className="mt-0.5 size-5 shrink-0 text-brand-teal"
+          className="mt-0.5 size-5 shrink-0 text-primary"
         />
         <p>
           Changing the price, description, images or file of an approved product

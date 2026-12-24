@@ -17,7 +17,7 @@ export function RatingSummary({
 }: RatingSummaryProps) {
   if (count === 0) {
     return (
-      <span className={cn("shrink-0 text-sm text-brand-steel", className)}>
+      <span className={cn("shrink-0 text-sm text-muted-foreground", className)}>
         No reviews
       </span>
     )
@@ -34,12 +34,12 @@ export function RatingSummary({
     >
       <StarIcon
         aria-hidden="true"
-        className="size-4 fill-brand-rating text-brand-rating"
+        className="size-4 fill-rating text-rating"
       />
-      <span aria-hidden="true" className="font-semibold text-brand-midnight">
+      <span aria-hidden="true" className="font-semibold text-foreground">
         {average.toFixed(1)}
       </span>
-      <span aria-hidden="true" className="text-brand-steel">
+      <span aria-hidden="true" className="text-muted-foreground">
         ({formatCount(count)})
       </span>
     </span>

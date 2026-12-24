@@ -83,15 +83,15 @@ export function CheckoutForm({
     >
       <section
         aria-labelledby="payment-heading"
-        className="rounded-2xl border border-brand-border bg-white p-5 shadow-[0_14px_34px_-22px_rgb(16_37_53/0.35)] sm:p-6"
+        className="rounded-2xl border border-border bg-card p-5 shadow-[0_14px_34px_-22px_rgb(var(--shadow-ink)/0.35)] sm:p-6"
       >
         <h2
           id="payment-heading"
-          className="font-display text-2xl font-extrabold text-brand-midnight"
+          className="font-display text-2xl font-extrabold text-foreground"
         >
           Payment method
         </h2>
-        <p className="text-[15px] text-brand-steel">
+        <p className="text-[15px] text-muted-foreground">
           Choose how you’d like to pay.
         </p>
 
@@ -106,7 +106,7 @@ export function CheckoutForm({
             description="Credit or debit card"
             icon={CreditCardIcon}
             logo={
-              <span className="text-3xl font-extrabold tracking-tighter text-[#635bff]">
+              <span className="text-3xl font-extrabold tracking-tighter text-[#635bff] dark:text-[#9c97ff]">
                 stripe
               </span>
             }
@@ -121,8 +121,8 @@ export function CheckoutForm({
             description="Mobile banking, cards & online banking"
             icon={LandmarkIcon}
             logo={
-              <span className="text-base font-extrabold tracking-tight text-[#1b3f7a] italic">
-                SSL<span className="text-[#1487bd]">COMMERZ</span>
+              <span className="text-base font-extrabold tracking-tight text-[#1b3f7a] dark:text-[#9dbdf2] italic">
+                SSL<span className="text-[#1487bd] dark:text-[#4fbdeb]">COMMERZ</span>
               </span>
             }
             selected={gateway === "sslcommerz"}
@@ -132,11 +132,11 @@ export function CheckoutForm({
           </GatewayOption>
         </div>
 
-        <div className="mt-5 flex items-center gap-3 border-t border-brand-border pt-4">
+        <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
           <SellerAvatar name={buyer.name} image={buyer.image} size={44} />
           <div className="min-w-0">
-            <p className="text-sm text-brand-steel">Purchasing as</p>
-            <p className="truncate font-bold text-brand-midnight">
+            <p className="text-sm text-muted-foreground">Purchasing as</p>
+            <p className="truncate font-bold text-foreground">
               {buyer.email}
             </p>
           </div>

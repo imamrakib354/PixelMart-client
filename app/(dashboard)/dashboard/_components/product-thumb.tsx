@@ -19,7 +19,7 @@ export function ProductThumb({
       aria-hidden="true"
       style={style}
       className={cn(
-        "relative block size-14 shrink-0 overflow-hidden rounded-lg bg-brand-tint ring-1 ring-brand-border/60",
+        "relative block size-14 shrink-0 overflow-hidden rounded-lg bg-accent ring-1 ring-border/60",
         className
       )}
     >

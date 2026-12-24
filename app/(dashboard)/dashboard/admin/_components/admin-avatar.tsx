@@ -13,7 +13,7 @@ export function AdminAvatar({
   return (
     <Avatar className={className}>
       {image && <AvatarImage src={image} alt="" />}
-      <AvatarFallback className="bg-brand-teal font-semibold text-white">
+      <AvatarFallback className="bg-primary font-semibold text-primary-foreground dark:bg-accent-hover dark:text-accent-foreground">
         {name.charAt(0).toUpperCase()}
       </AvatarFallback>
     </Avatar>

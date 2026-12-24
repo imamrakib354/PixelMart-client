@@ -8,7 +8,7 @@ export function HelpHero() {
   return (
     <section
       aria-labelledby="help-heading"
-      className="relative isolate bg-white"
+      className="relative isolate bg-section"
     >
       {/* The background stops before the answer card, so the card overlaps its edge. */}
       <div

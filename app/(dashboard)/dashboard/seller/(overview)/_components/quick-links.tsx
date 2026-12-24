@@ -33,12 +33,12 @@ export function QuickLinks() {
             >
               <Icon
                 aria-hidden="true"
-                className="size-5 text-brand-teal dark:text-brand-turquoise"
+                className="size-5 text-primary"
               />
               {label}
               <ArrowRightIcon
                 aria-hidden="true"
-                className="ml-auto size-4 text-brand-steel transition-transform group-hover:translate-x-1 dark:text-brand-on-dark-muted"
+                className="ml-auto size-4 text-muted-foreground transition-transform group-hover:translate-x-1"
               />
             </Link>
           </li>

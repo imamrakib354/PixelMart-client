@@ -14,13 +14,13 @@ export function RatingFields({ value }: { value: string }) {
       <ul className="space-y-1">
         {ratingOptions.map((option) => (
           <li key={option.label}>
-            <label className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] transition-colors hover:bg-brand-tint has-[:checked]:bg-brand-tint">
+            <label className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] transition-colors hover:bg-accent has-[:checked]:bg-accent">
               <input
                 type="radio"
                 name="rating"
                 value={option.value}
                 defaultChecked={option.value === selected}
-                className="size-4 accent-brand-teal [color-scheme:light]"
+                className="size-4 accent-primary"
               />
               {option.stars > 0 && (
                 <span aria-hidden="true" className="flex">
@@ -29,8 +29,8 @@ export function RatingFields({ value }: { value: string }) {
                       key={i}
                       className={
                         i < option.stars
-                          ? "size-4 fill-brand-rating text-brand-rating"
-                          : "size-4 text-brand-border"
+                          ? "size-4 fill-rating text-rating"
+                          : "size-4 text-border"
                       }
                     />
                   ))}

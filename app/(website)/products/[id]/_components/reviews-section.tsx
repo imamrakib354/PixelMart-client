@@ -33,11 +33,11 @@ export function ReviewsSection({
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="scroll-mt-24 space-y-6 rounded-3xl border border-brand-border bg-white p-5 sm:p-7"
+      className="scroll-mt-24 space-y-6 rounded-3xl border border-border bg-card p-5 sm:p-7"
     >
       <h2
         id="reviews-heading"
-        className="font-display text-2xl font-extrabold tracking-tight text-brand-midnight sm:text-3xl"
+        className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl"
       >
         Customer reviews
       </h2>
@@ -52,7 +52,7 @@ export function ReviewsSection({
           />
         </div>
       ) : state === "removed" ? (
-        <div className="flex items-start gap-3 rounded-2xl bg-red-50 px-4 py-3.5 text-[15px] text-red-800">
+        <div className="flex items-start gap-3 rounded-2xl bg-destructive-surface px-4 py-3.5 text-[15px] text-destructive-strong">
           <ShieldAlertIcon
             aria-hidden="true"
             className="mt-0.5 size-5 shrink-0"
@@ -65,10 +65,10 @@ export function ReviewsSection({
         </div>
       ) : (
         state !== "staff" && (
-          <div className="flex items-start gap-3 rounded-2xl bg-brand-porcelain px-4 py-3.5 text-[15px] text-brand-steel">
+          <div className="flex items-start gap-3 rounded-2xl bg-surface px-4 py-3.5 text-[15px] text-muted-foreground">
             <MessageSquareTextIcon
               aria-hidden="true"
-              className="mt-0.5 size-5 shrink-0 text-brand-teal"
+              className="mt-0.5 size-5 shrink-0 text-primary"
             />
             <p>
               {state === "own" ? (
@@ -78,7 +78,7 @@ export function ReviewsSection({
                   Reviews come from verified buyers only.{" "}
                   <Link
                     href={loginHref}
-                    className="font-semibold text-brand-teal underline-offset-4 hover:underline"
+                    className="font-semibold text-primary underline-offset-4 hover:underline"
                   >
                     Sign in
                   </Link>{" "}
@@ -93,7 +93,7 @@ export function ReviewsSection({
       )}
 
       {result.error !== undefined ? (
-        <p role="alert" className="text-red-600">
+        <p role="alert" className="text-destructive">
           {result.error}
         </p>
       ) : (

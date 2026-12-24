@@ -16,13 +16,13 @@ export function ReviewCard({ review }: { review: PublicReview }) {
       />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <h3 className="font-semibold text-brand-midnight">
+          <h3 className="font-semibold text-foreground">
             {review.reviewer.name}
           </h3>
           <VerifiedBadge />
           <time
             dateTime={review.createdAt}
-            className="ml-auto text-sm text-brand-steel"
+            className="ml-auto text-sm text-muted-foreground"
           >
             {formatDate(review.createdAt)}
           </time>
@@ -33,7 +33,7 @@ export function ReviewCard({ review }: { review: PublicReview }) {
         </p>
         <ReviewComment
           text={review.comment}
-          className="mt-1.5 text-brand-midnight/85"
+          className="mt-1.5 text-foreground/85"
         />
       </div>
     </article>

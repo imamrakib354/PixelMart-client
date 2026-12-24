@@ -40,20 +40,20 @@ export function ConfirmDialog({
         if (!isOpen && !busy) onCancel()
       }}
     >
-      <AlertDialogContent className="bg-white p-6 data-[size=default]:sm:max-w-md">
+      <AlertDialogContent className="bg-popover p-6 data-[size=default]:sm:max-w-md">
         <AlertDialogHeader>
-          <AlertDialogTitle className="font-display text-xl font-extrabold text-brand-midnight">
+          <AlertDialogTitle className="font-display text-xl font-extrabold text-foreground">
             {title}
           </AlertDialogTitle>
-          <AlertDialogDescription className="text-base text-brand-steel">
+          <AlertDialogDescription className="text-base text-muted-foreground">
             {description}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {children}
-        <AlertDialogFooter className="-mx-6 -mb-6 border-brand-border bg-white px-6 pb-6">
+        <AlertDialogFooter className="-mx-6 -mb-6 border-border bg-popover px-6 pb-6">
           <AlertDialogCancel
             disabled={busy}
-            className="h-11 border-brand-border bg-white px-5 text-base text-brand-midnight hover:bg-brand-porcelain dark:border-brand-border dark:bg-white dark:hover:bg-brand-porcelain"
+            className="h-11 border-border bg-card px-5 text-base text-foreground hover:bg-hover"
           >
             Cancel
           </AlertDialogCancel>
@@ -62,8 +62,8 @@ export function ConfirmDialog({
             disabled={busy}
             className={`h-11 px-5 text-base text-white ${
               danger
-                ? "bg-red-600 hover:bg-red-700"
-                : "bg-brand-teal hover:bg-brand-teal-hover"
+                ? "bg-destructive-solid hover:bg-destructive-solid-hover"
+                : "bg-primary hover:bg-primary-hover"
             }`}
           >
             {busy ? "Saving..." : confirmLabel}

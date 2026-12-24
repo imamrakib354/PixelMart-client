@@ -15,7 +15,7 @@ function PriceInput({
 }) {
   return (
     <div className="flex">
-      <span className="inline-flex h-12 shrink-0 items-center rounded-l-lg border border-r-0 border-brand-border bg-brand-porcelain px-3.5 text-[15px] font-semibold whitespace-nowrap text-brand-midnight">
+      <span className="inline-flex h-12 shrink-0 items-center rounded-l-lg border border-r-0 border-border bg-surface px-3.5 text-[15px] font-semibold whitespace-nowrap text-foreground">
         ৳ BDT
       </span>
       <Input
@@ -45,7 +45,7 @@ export function PricingCard() {
         <div className="space-y-2">
           <Label htmlFor="product-discount-price" className={labelClass}>
             Discount price{" "}
-            <span className="font-normal text-brand-steel">(optional)</span>
+            <span className="font-normal text-muted-foreground">(optional)</span>
           </Label>
           <PriceInput
             id="product-discount-price"

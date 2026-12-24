@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="168" viewBox="0 0 336 168" fill="none">
+  <!-- The review list: approved products, one still waiting, and the staff shield -->
+  <circle cx="272" cy="104" r="86" fill="#383763"/>
+  <g transform="translate(39.1 13) scale(0.88)">
+  <rect x="192" y="48" width="122" height="104" rx="10" fill="#fff"/>
+  <rect x="201" y="57" width="104" height="26" rx="6" fill="#f3f4fc"/><rect x="201" y="87" width="104" height="26" rx="6" fill="#f3f4fc"/><rect x="201" y="117" width="104" height="26" rx="6" fill="#fff4dc"/>
+  <rect x="206" y="61" width="24" height="18" rx="3.500" fill="#ef7f6d"/><path d="M206 76l8-8 6 6 3-3 7 7a3 3 0 0 1-2 1h-19a3 3 0 0 1-3-3z" fill="#fff" fill-opacity=".75"/>
+  <rect x="206" y="91" width="24" height="18" rx="3.500" fill="#4a5bd0"/><path d="M211 96.500h14M211 100.500h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="206" y="121" width="24" height="18" rx="3.500" fill="#f5b83d"/><path d="M215 126l-4 4 4 4m6-8 4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#9aa5c4"><rect x="236" y="66" width="38" height="4" rx="2"/><rect x="236" y="96" width="30" height="4" rx="2"/><rect x="236" y="126" width="34" height="4" rx="2"/></g>
+  <g fill="#d3d8e8"><rect x="236" y="73" width="22" height="3.500" rx="1.700"/><rect x="236" y="103" width="24" height="3.500" rx="1.700"/><rect x="236" y="133" width="18" height="3.500" rx="1.700"/></g>
+  <g stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" stroke="#fff"><circle cx="293" cy="70" r="8" fill="#13936b" stroke="none"/><path d="M289.500 70l2.500 2.500 4.500-5"/><circle cx="293" cy="100" r="8" fill="#13936b" stroke="none"/><path d="M289.500 100l2.500 2.500 4.500-5"/></g>
+  <path d="M307 112c6 4 11 5.500 17 6v14c0 11-7 18-17 22-10-4-17-11-17-22v-14c6-.5 11-2 17-6z" fill="#102535" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M300 133l5 5 9-10" stroke="#54e1d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

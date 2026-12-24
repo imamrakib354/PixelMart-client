@@ -69,10 +69,10 @@ export function BestSellers({
                   panelClass,
                   liftClass,
                   "group block overflow-hidden",
-                  selected && "border-brand-teal ring-2 ring-brand-teal"
+                  selected && "border-primary ring-2 ring-ring"
                 )}
               >
-                <span className="relative block aspect-[16/9] overflow-hidden bg-brand-tint">
+                <span className="relative block aspect-[16/9] overflow-hidden bg-accent">
                   {product.thumbnailUrl && (
                     <Image
                       src={product.thumbnailUrl}
@@ -87,7 +87,7 @@ export function BestSellers({
                     #{index + 1}
                   </span>
                   {selected && (
-                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-brand-teal px-3 py-1 text-sm font-bold text-white">
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
                       <CheckIcon aria-hidden="true" className="size-4" />
                       Shown above
                     </span>
@@ -107,7 +107,7 @@ export function BestSellers({
                       {product.totalReviews > 0 && (
                         <StarIcon
                           aria-hidden="true"
-                          className="size-4 fill-brand-rating text-brand-rating"
+                          className="size-4 fill-rating text-rating"
                         />
                       )}
                       {product.totalReviews
@@ -120,14 +120,14 @@ export function BestSellers({
                       <strong className={strongClass}>{product.units}</strong>{" "}
                       sold
                     </span>
-                    <span className="font-display text-lg font-extrabold text-brand-teal-hover tabular-nums dark:text-brand-turquoise">
+                    <span className="font-display text-lg font-extrabold text-accent-foreground tabular-nums">
                       {formatBdt(product.earningsPaisa)}
                     </span>
                   </span>
                   {/* Units compared with the best seller. */}
                   <span
                     aria-hidden="true"
-                    className="mt-2 block h-1.5 overflow-hidden rounded-full bg-brand-border/60 dark:bg-white/10"
+                    className="mt-2 block h-1.5 overflow-hidden rounded-full bg-border/60"
                   >
                     <span
                       className="block h-full rounded-full bg-violet-500"

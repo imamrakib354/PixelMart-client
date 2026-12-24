@@ -53,10 +53,10 @@ export function ProfilePhotoPicker({
             aria-pressed={mode === value}
             onClick={() => onModeChange(value)}
             className={cn(
-              "inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl border px-4 font-semibold transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+              "inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl border px-4 font-semibold transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
               mode === value
-                ? "border-brand-teal bg-brand-tint-hover"
-                : "border-brand-border bg-white hover:border-brand-teal"
+                ? "border-primary bg-accent-hover"
+                : "border-border bg-card hover:border-primary"
             )}
           >
             <Icon aria-hidden="true" className="size-[18px]" />
@@ -90,25 +90,25 @@ export function ProfilePhotoPicker({
               onFileChange(event.dataTransfer.files[0] ?? null)
             }}
             className={cn(
-              "flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed border-brand-teal px-4 py-5 text-center transition-colors duration-150 focus-within:ring-2 focus-within:ring-brand-teal hover:bg-brand-tint",
-              dragging ? "bg-brand-tint-hover" : "bg-brand-tint/60"
+              "flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed border-primary px-4 py-5 text-center transition-colors duration-150 focus-within:ring-2 focus-within:ring-ring hover:bg-accent",
+              dragging ? "bg-accent-hover" : "bg-accent/60"
             )}
           >
             <CloudUploadIcon
               aria-hidden="true"
               strokeWidth={1.75}
-              className="size-11 text-brand-teal"
+              className="size-11 text-primary"
             />
             <span className="mt-1.5 text-base font-bold">
               Drag and drop your photo here
             </span>
             <span>
               or{" "}
-              <span className="font-bold text-brand-teal underline underline-offset-2">
+              <span className="font-bold text-primary underline underline-offset-2">
                 browse files
               </span>
             </span>
-            <span className="mt-1 text-sm text-brand-steel">
+            <span className="mt-1 text-sm text-muted-foreground">
               JPG, PNG or WEBP · Max 2 MB
             </span>
             <input
@@ -124,7 +124,7 @@ export function ProfilePhotoPicker({
           </label>
 
           {file && (
-            <div className="flex items-center gap-3.5 rounded-xl border border-brand-border p-2.5">
+            <div className="flex items-center gap-3.5 rounded-xl border border-border p-2.5">
               {/* A file from the user's computer, so next/image cannot help here. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -134,14 +134,14 @@ export function ProfilePhotoPicker({
               />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{file.name}</p>
-                <p className="text-sm text-brand-steel">
+                <p className="text-sm text-muted-foreground">
                   {formatFileSize(file.size)}
                 </p>
               </div>
-              <p className="flex items-center gap-1.5 text-sm font-medium text-emerald-700">
+              <p className="flex items-center gap-1.5 text-sm font-medium text-success">
                 <CircleCheckIcon
                   aria-hidden="true"
-                  className="size-5 fill-emerald-600 text-white"
+                  className="size-5 fill-success text-card"
                 />
                 <span className="max-sm:sr-only">Ready to upload</span>
               </p>
@@ -149,7 +149,7 @@ export function ProfilePhotoPicker({
                 type="button"
                 aria-label="Remove this photo"
                 onClick={() => onFileChange(null)}
-                className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg outline-none hover:bg-brand-tint focus-visible:ring-2 focus-visible:ring-brand-teal"
+                className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <XIcon aria-hidden="true" className="size-[18px]" />
               </button>

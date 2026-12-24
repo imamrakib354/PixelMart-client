@@ -45,7 +45,7 @@ export function CategoryDonut({
           slices={categories.map((category) => ({
             label: category.name,
             value: category.count,
-            color: colors[category.slug] ?? "#8aa0ac",
+            color: colors[category.slug] ?? "var(--series-other)",
             href: `/dashboard/admin/products${category.slug ? `?category=${category.slug}` : ""}`,
           }))}
         />

@@ -32,16 +32,16 @@ function LogRow({ product }: { product: PublicProduct }) {
       {/* The commit dot on the rail. */}
       <span
         aria-hidden="true"
-        className="absolute top-1/2 -left-7 size-3.5 -translate-y-1/2 rounded-full border-[3px] border-brand-teal bg-white"
+        className="absolute top-1/2 -left-7 size-3.5 -translate-y-1/2 rounded-full border-[3px] border-primary bg-card"
       />
-      <div className="group flex h-full w-full items-center gap-3 rounded-2xl border border-brand-border bg-white p-3 transition-[border-color,box-shadow,translate] duration-200 focus-within:border-brand-teal hover:border-brand-teal hover:shadow-[0_18px_30px_-24px_rgb(16_37_53/0.5)] motion-safe:hover:translate-x-1 sm:gap-4 sm:px-4">
+      <div className="flex h-full w-full items-center gap-3 rounded-2xl border border-border bg-card p-3 transition-[border-color,box-shadow,translate] duration-200 focus-within:border-primary hover:border-primary hover:shadow-[0_18px_30px_-24px_rgb(var(--shadow-ink)/0.5)] motion-safe:hover:translate-x-1 sm:gap-4 sm:px-4">
         <time
           dateTime={product.createdAt}
-          className="hidden w-12 shrink-0 font-mono text-xs font-bold text-brand-steel sm:block"
+          className="hidden w-12 shrink-0 font-mono text-xs font-bold text-muted-foreground sm:block"
         >
           {formatTime(product.createdAt)}
         </time>
-        <span className="relative block size-14 shrink-0 overflow-hidden rounded-xl bg-brand-tint sm:h-16 sm:w-24">
+        <span className="relative block size-14 shrink-0 overflow-hidden rounded-xl bg-accent sm:h-16 sm:w-24">
           <Image
             src={product.thumbnailUrl}
             alt=""
@@ -52,11 +52,11 @@ function LogRow({ product }: { product: PublicProduct }) {
           />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 font-semibold text-brand-midnight sm:line-clamp-1">
+          <span className="line-clamp-2 font-semibold text-foreground sm:line-clamp-1">
             {product.name}
           </span>
-          <span className="block truncate text-sm text-brand-steel">
-            <span className="mr-1.5 hidden rounded bg-emerald-50 px-1.5 font-mono text-xs font-bold text-emerald-700 sm:inline">
+          <span className="block truncate text-sm text-muted-foreground">
+            <span className="mr-1.5 hidden rounded bg-success-surface px-1.5 font-mono text-xs font-bold text-success sm:inline">
               + added
             </span>
             by {product.seller.name}
@@ -66,17 +66,17 @@ function LogRow({ product }: { product: PublicProduct }) {
             </span>
           </span>
         </span>
-        <span className="hidden w-14 shrink-0 rounded-md bg-brand-tint py-1 text-center font-mono text-xs font-bold text-brand-teal md:block">
+        <span className="hidden w-14 shrink-0 rounded-md bg-accent py-1 text-center font-mono text-xs font-bold text-primary md:block">
           .{product.fileType}
         </span>
         {/* On phones the button sits under the price, to leave the name room. */}
         <div className="flex shrink-0 flex-col items-end gap-2 sm:flex-row sm:items-center sm:gap-4">
           <span className="shrink-0 text-right tabular-nums sm:w-24">
-            <span className="block font-display text-lg font-extrabold text-brand-midnight">
+            <span className="block font-display text-lg font-extrabold text-foreground">
               {formatBdt(price)}
             </span>
             {price < product.pricePaisa && (
-              <s className="block text-xs text-brand-steel">
+              <s className="block text-xs text-muted-foreground">
                 {formatBdt(product.pricePaisa)}
               </s>
             )}
@@ -84,7 +84,7 @@ function LogRow({ product }: { product: PublicProduct }) {
           <Link
             href={`/products/${product.id}`}
             aria-label={`View details: ${product.name}`}
-            className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-brand-border text-brand-teal transition-colors duration-200 outline-none group-hover:border-brand-teal group-hover:bg-brand-teal group-hover:text-white hover:bg-brand-teal-hover! focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+            className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border text-primary transition-colors duration-200 outline-none hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <ArrowUpRightIcon aria-hidden="true" className="size-4" />
           </Link>
@@ -110,7 +110,7 @@ export async function RecentlyAddedSection() {
   return (
     <section
       aria-labelledby="recently-added-heading"
-      className="bg-white py-12 lg:py-16"
+      className="bg-section py-12 lg:py-16"
     >
       <Container>
         <SectionHeader
@@ -124,11 +124,11 @@ export async function RecentlyAddedSection() {
             <LatestReleaseCard product={latest} />
           </Reveal>
 
-          <div className="relative flex flex-col gap-4 rounded-3xl bg-brand-porcelain py-4 pr-3 pl-10 sm:pr-5 sm:pl-12">
+          <div className="relative flex flex-col gap-4 rounded-3xl bg-surface py-4 pr-3 pl-10 sm:pr-5 sm:pl-12">
             {/* The log's rail. */}
             <span
               aria-hidden="true"
-              className="absolute top-6 bottom-6 left-[1.2rem] w-0.5 bg-brand-tint-hover sm:left-[1.7rem]"
+              className="absolute top-6 bottom-6 left-[1.2rem] w-0.5 bg-accent-hover sm:left-[1.7rem]"
             />
             {[...days].map(([label, products]) => (
               <div
@@ -136,10 +136,10 @@ export async function RecentlyAddedSection() {
                 className="flex flex-col gap-3"
                 style={{ flexGrow: products.length }}
               >
-                <h3 className="relative font-mono text-xs font-bold text-brand-steel">
+                <h3 className="relative font-mono text-xs font-bold text-muted-foreground">
                   <span
                     aria-hidden="true"
-                    className="absolute top-0.5 -left-[1.7rem] size-3 rotate-45 rounded-[3px] bg-brand-midnight"
+                    className="absolute top-0.5 -left-[1.7rem] size-3 rotate-45 rounded-[3px] bg-foreground"
                   />
                   {label}
                 </h3>

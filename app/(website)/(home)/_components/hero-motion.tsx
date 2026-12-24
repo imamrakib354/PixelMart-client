@@ -2,11 +2,11 @@
 
 import { m } from "motion/react"
 
-import { heroCard, heroGroup, heroItem } from "@/lib/motion"
+import { heroGroup, heroItem } from "@/lib/motion"
 
 // Small client wrappers so the hero itself stays a Server Component.
 // Variants and timing live in lib/motion.ts; the provider (reduced motion, lazy features)
-// comes from the public layout. Everything runs once on load, nothing loops.
+// comes from the public layout. Everything here runs once on load.
 
 const items = {
   div: m.div,
@@ -43,26 +43,5 @@ export function HeroItem({
     <Tag id={id} className={className} variants={heroItem}>
       {children}
     </Tag>
-  )
-}
-
-/** One banner product: slides in from its side of the screen, one after another. */
-export function HeroCard({
-  index,
-  fromLeft,
-  className,
-  children,
-}: ClassProps & { index: number; fromLeft: boolean }) {
-  return (
-    <m.li
-      data-reveal=""
-      className={className}
-      variants={heroCard}
-      custom={{ index, fromLeft }}
-      initial="hidden"
-      animate="visible"
-    >
-      {children}
-    </m.li>
   )
 }

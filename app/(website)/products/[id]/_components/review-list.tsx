@@ -47,19 +47,19 @@ export function ReviewList({
   return (
     <>
       {shown.length === 0 ? (
-        <p className="mt-5 rounded-2xl bg-brand-porcelain px-4 py-10 text-center text-brand-steel">
+        <p className="mt-5 rounded-2xl bg-surface px-4 py-10 text-center text-muted-foreground">
           No reviews match these filters.
         </p>
       ) : (
-        <div className="mt-2 divide-y divide-brand-border/70">
+        <div className="mt-2 divide-y divide-border/70">
           {shown.map((review) => (
             <ReviewCard key={review.id} review={review} />
           ))}
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-border/70 pt-5">
-        <p className="text-sm text-brand-steel">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-5">
+        <p className="text-sm text-muted-foreground">
           Showing {shown.length} of {pagination.total}{" "}
           {pagination.total === 1 ? "review" : "reviews"}
         </p>

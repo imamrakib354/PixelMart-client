@@ -18,7 +18,7 @@ function StepDot({ state }: { state: StepState }) {
   const base = "flex size-8 items-center justify-center rounded-full border-2"
   if (state === "done") {
     return (
-      <span className={cn(base, "border-brand-teal bg-brand-teal text-white")}>
+      <span className={cn(base, "border-primary bg-primary text-primary-foreground")}>
         <CheckIcon aria-hidden="true" className="size-4" />
       </span>
     )
@@ -26,7 +26,7 @@ function StepDot({ state }: { state: StepState }) {
   if (state === "current") {
     return (
       <span
-        className={cn(base, "border-amber-500 bg-amber-100 text-amber-700")}
+        className={cn(base, "border-warning bg-warning-surface text-warning")}
       >
         <ClockIcon aria-hidden="true" className="size-4" />
       </span>
@@ -34,12 +34,12 @@ function StepDot({ state }: { state: StepState }) {
   }
   if (state === "failed") {
     return (
-      <span className={cn(base, "border-red-500 bg-red-50 text-red-600")}>
+      <span className={cn(base, "border-destructive bg-destructive-surface text-destructive")}>
         <XIcon aria-hidden="true" className="size-4" />
       </span>
     )
   }
-  return <span className={cn(base, "border-brand-border bg-white")} />
+  return <span className={cn(base, "border-border bg-card")} />
 }
 
 /** Dates come from the API as ISO strings; shown the same way on server and browser. */
@@ -74,11 +74,11 @@ export function ApplicationStatusView({
 
   return (
     <div className="mx-auto w-full max-w-[760px] px-4 py-10 sm:px-6 lg:py-16">
-      <Reveal className="rounded-2xl border border-brand-border bg-white p-6 text-center shadow-[0_24px_48px_-24px_rgb(16_37_53/0.28)] sm:p-10">
+      <Reveal className="rounded-2xl border border-border bg-card p-6 text-center shadow-[0_24px_48px_-24px_rgb(var(--shadow-ink)/0.28)] sm:p-10">
         <span
           className={cn(
             "mx-auto flex size-20 items-center justify-center rounded-full",
-            rejected ? "bg-red-50 text-red-600" : "bg-amber-100 text-amber-600"
+            rejected ? "bg-destructive-surface text-destructive" : "bg-warning-surface text-warning"
           )}
         >
           {rejected ? (
@@ -88,13 +88,13 @@ export function ApplicationStatusView({
           )}
         </span>
 
-        <h1 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-brand-midnight sm:text-4xl">
+        <h1 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           {rejected ? "Application not approved" : "Application under review."}
         </h1>
         <div className="mt-4">
           <SellerStatusBadge status={application.status} />
         </div>
-        <p className="mx-auto mt-4 max-w-[32rem] text-base text-brand-steel">
+        <p className="mx-auto mt-4 max-w-[32rem] text-base text-muted-foreground">
           {rejected
             ? application.rejectionReason
               ? `Your seller application was reviewed and was not approved. Reason: ${application.rejectionReason}`
@@ -114,10 +114,10 @@ export function ApplicationStatusView({
                   className={cn(
                     "absolute top-4 right-1/2 h-0.5 w-full -translate-y-1/2",
                     step.state === "todo"
-                      ? "bg-brand-border"
+                      ? "bg-border"
                       : step.state === "failed"
-                        ? "bg-red-300"
-                        : "bg-brand-teal"
+                        ? "bg-destructive-border"
+                        : "bg-primary"
                   )}
                 />
               )}
@@ -126,10 +126,10 @@ export function ApplicationStatusView({
               </span>
               <span
                 className={cn(
-                  step.state === "current" && "text-amber-700",
-                  step.state === "failed" && "text-red-700",
-                  step.state === "done" && "text-brand-midnight",
-                  step.state === "todo" && "text-brand-steel"
+                  step.state === "current" && "text-warning",
+                  step.state === "failed" && "text-destructive-strong",
+                  step.state === "done" && "text-foreground",
+                  step.state === "todo" && "text-muted-foreground"
                 )}
               >
                 {step.label}
@@ -138,15 +138,15 @@ export function ApplicationStatusView({
           ))}
         </ol>
 
-        <dl className="mt-8 grid gap-4 rounded-xl bg-brand-porcelain p-4 text-left sm:grid-cols-2 sm:divide-x sm:divide-brand-border sm:p-5">
+        <dl className="mt-8 grid gap-4 rounded-xl bg-surface p-4 text-left sm:grid-cols-2 sm:divide-x sm:divide-border sm:p-5">
           <div className="flex items-center gap-3 sm:px-2">
             <StoreIcon
               aria-hidden="true"
-              className="size-6 shrink-0 text-brand-teal"
+              className="size-6 shrink-0 text-primary"
             />
             <div className="min-w-0">
-              <dt className="text-sm text-brand-steel">Store name</dt>
-              <dd className="truncate text-base font-bold text-brand-midnight">
+              <dt className="text-sm text-muted-foreground">Store name</dt>
+              <dd className="truncate text-base font-bold text-foreground">
                 {application.storeName}
               </dd>
             </div>
@@ -154,11 +154,11 @@ export function ApplicationStatusView({
           <div className="flex items-center gap-3 sm:px-6">
             <CalendarDaysIcon
               aria-hidden="true"
-              className="size-6 shrink-0 text-brand-teal"
+              className="size-6 shrink-0 text-primary"
             />
             <div>
-              <dt className="text-sm text-brand-steel">Submitted date</dt>
-              <dd className="text-base font-bold text-brand-midnight">
+              <dt className="text-sm text-muted-foreground">Submitted date</dt>
+              <dd className="text-base font-bold text-foreground">
                 {formatDate(application.createdAt)}
               </dd>
             </div>
@@ -168,7 +168,7 @@ export function ApplicationStatusView({
         <MotionLink
           href="/products"
           pressScale={0.98}
-          className="mt-8 inline-flex h-12 items-center justify-center rounded-lg border-[1.5px] border-brand-teal bg-white px-8 text-base font-semibold text-brand-midnight transition-colors duration-150 outline-none hover:bg-brand-tint hover:text-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+          className="mt-8 inline-flex h-12 items-center justify-center rounded-lg border-[1.5px] border-primary bg-card px-8 text-base font-semibold text-foreground transition-colors duration-150 outline-none hover:bg-accent hover:text-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           Explore Products
         </MotionLink>

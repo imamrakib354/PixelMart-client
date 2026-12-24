@@ -14,10 +14,10 @@ import type { Gateway, PaymentInfo } from "@/lib/types/paymentTypes"
 import type { ActionResult } from "@/lib/types/productTypes"
 
 const buttonClass =
-  "inline-flex h-12 items-center justify-center gap-2.5 rounded-xl px-6 font-bold outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
-const primaryClass = `${buttonClass} bg-brand-teal text-white hover:bg-brand-teal-hover`
-const secondaryClass = `${buttonClass} border border-brand-border bg-white text-brand-midnight hover:bg-brand-tint`
-const linkClass = `${buttonClass} text-brand-teal hover:text-brand-teal-hover hover:underline`
+  "inline-flex h-12 items-center justify-center gap-2.5 rounded-xl px-6 font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+const primaryClass = `${buttonClass} bg-primary text-primary-foreground hover:bg-primary-hover`
+const secondaryClass = `${buttonClass} border border-border bg-card text-foreground hover:bg-accent`
+const linkClass = `${buttonClass} text-primary hover:text-primary-hover hover:underline`
 
 /** Everything the buyer sees for one payment result: badge, order ticket and next steps. */
 export function ResultView({
@@ -44,7 +44,7 @@ export function ResultView({
     `/checkout?ids=${info?.items.map((item) => item.productId).join(",")}&gateway=${gateway}`
 
   return (
-    <div className="overflow-hidden bg-brand-porcelain">
+    <div className="overflow-hidden bg-surface">
       <Container className="max-w-4xl space-y-7 py-10 lg:py-14">
         <StatusHero
           state={state}

@@ -15,7 +15,7 @@ import { getEmailError } from "@/lib/validation"
 type Errors = Partial<Record<keyof SellerApplicationInput, string>>
 
 const controlClass =
-  "h-12 rounded-lg border-brand-border bg-white px-3.5 text-base text-brand-midnight placeholder:text-brand-steel/80 transition-[border-color,box-shadow] duration-150 hover:border-brand-teal/50 focus-visible:border-brand-teal focus-visible:ring-3 focus-visible:ring-brand-teal/20 md:text-base dark:bg-white"
+  "h-12 rounded-lg border-input bg-field px-3.5 text-base text-foreground placeholder:text-muted-foreground/80 transition-[border-color,box-shadow] duration-150 hover:border-primary/50 focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/20 md:text-base"
 
 // Same simple checks as the API (the API is the real check).
 function validate(input: SellerApplicationInput): Errors {
@@ -54,7 +54,7 @@ function Field({
 }) {
   return (
     <div className="space-y-2">
-      <Label htmlFor={id} className="text-[15px] font-bold text-brand-midnight">
+      <Label htmlFor={id} className="text-[15px] font-bold text-foreground">
         {label}
       </Label>
       {children}
@@ -118,7 +118,7 @@ export function SellerApplicationForm({
       aria-label="Seller application"
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-2xl border border-brand-border bg-white p-6 shadow-[0_24px_48px_-24px_rgb(16_37_53/0.28)] sm:p-8"
+      className="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-[0_24px_48px_-24px_rgb(var(--shadow-ink)/0.28)] sm:p-8"
     >
       <Field id="storeName" label="Store name" error={errors.storeName}>
         <Input
@@ -211,7 +211,7 @@ export function SellerApplicationForm({
         type="submit"
         disabled={loading}
         aria-busy={loading}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-teal text-base font-semibold text-white transition-colors duration-150 outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 active:bg-brand-teal-active disabled:opacity-80"
+        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary text-base font-semibold text-primary-foreground transition-colors duration-150 outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active disabled:opacity-80"
       >
         {loading && (
           <Loader2Icon

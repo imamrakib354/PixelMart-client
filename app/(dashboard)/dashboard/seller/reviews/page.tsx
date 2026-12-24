@@ -74,7 +74,7 @@ export default async function SellerReviewsPage({
           </div>
         </div>
       ) : (
-        <p className={cn(cardClass, "px-5 py-12 text-center text-brand-steel")}>
+        <p className={cn(cardClass, "px-5 py-12 text-center text-muted-foreground")}>
           Reviews appear here once one of your products is approved and a buyer
           reviews it.
         </p>

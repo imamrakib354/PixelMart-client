@@ -33,7 +33,7 @@ export default async function AdminSellersPage({
     return (
       <div className="space-y-5">
         <DashboardPageTitle>Seller Applications</DashboardPageTitle>
-        <p className={`${cardClass} p-6 text-red-600`}>{result.error}</p>
+        <p className={`${cardClass} p-6 text-destructive`}>{result.error}</p>
       </div>
     )
   }

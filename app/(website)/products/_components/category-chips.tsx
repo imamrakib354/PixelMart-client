@@ -35,10 +35,10 @@ export function CategoryChips({
                 href={exploreHref(params, { category: slug || null })}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-[15px] font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2",
+                  "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-[15px] font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                   active
-                    ? "border-brand-teal bg-brand-teal text-white shadow-[0_8px_18px_-8px_rgb(0_124_121/0.7)]"
-                    : "border-brand-border bg-white text-brand-midnight hover:border-brand-teal/50 hover:bg-brand-tint"
+                    ? "border-primary bg-primary text-primary-foreground shadow-[0_8px_18px_-8px_rgb(0_124_121/0.7)]"
+                    : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-accent"
                 )}
               >
                 <Icon aria-hidden="true" className="size-[18px]" />

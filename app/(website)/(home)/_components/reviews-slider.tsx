@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils"
 import type { ReviewedProduct } from "../_lib/home"
 
 const arrowClass =
-  "inline-flex size-11 items-center justify-center rounded-full border border-brand-border bg-white text-brand-midnight transition-colors duration-150 outline-none hover:border-brand-teal hover:text-brand-teal focus-visible:ring-2 focus-visible:ring-brand-teal"
+  "inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors duration-150 outline-none hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
 
 /** Review slider that goes round: swipe it, or use the arrows. The next review peeks in. */
 export function ReviewsSlider({ products }: { products: ReviewedProduct[] }) {
@@ -84,11 +84,11 @@ export function ReviewsSlider({ products }: { products: ReviewedProduct[] }) {
             return (
               <li
                 key={product.id}
-                className="mr-5 grid w-[88%] shrink-0 grid-cols-1 gap-5 rounded-3xl border border-brand-border bg-white p-3 md:grid-cols-[2fr_3fr] md:gap-10 lg:w-[82%]"
+                className="mr-5 grid w-[88%] shrink-0 grid-cols-1 gap-5 rounded-3xl border border-border bg-card p-3 md:grid-cols-[2fr_3fr] md:gap-10 lg:w-[82%]"
               >
                 <Link
                   href={`/products/${product.id}`}
-                  className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-brand-tint outline-none focus-visible:ring-2 focus-visible:ring-brand-teal md:aspect-auto md:min-h-80"
+                  className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-accent outline-none focus-visible:ring-2 focus-visible:ring-ring md:aspect-auto md:min-h-80"
                 >
                   <Image
                     src={product.thumbnailUrl}
@@ -98,11 +98,11 @@ export function ReviewsSlider({ products }: { products: ReviewedProduct[] }) {
                     unoptimized={skipImageOptimizer(product.thumbnailUrl)}
                     className="object-cover"
                   />
-                  <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl bg-white px-3.5 py-2.5 text-sm">
-                    <span className="truncate font-bold text-brand-midnight">
+                  <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl bg-card px-3.5 py-2.5 text-sm">
+                    <span className="truncate font-bold text-foreground">
                       {product.name}
                     </span>
-                    <span className="flex shrink-0 items-center gap-1 font-semibold text-brand-teal">
+                    <span className="flex shrink-0 items-center gap-1 font-semibold text-primary">
                       {formatBdt(
                         product.discountPricePaisa ?? product.pricePaisa
                       )}
@@ -122,13 +122,13 @@ export function ReviewsSlider({ products }: { products: ReviewedProduct[] }) {
                         key={star}
                         aria-hidden="true"
                         className={cn(
-                          "size-5 text-brand-rating",
-                          star <= review.rating && "fill-brand-rating"
+                          "size-5 text-rating",
+                          star <= review.rating && "fill-rating"
                         )}
                       />
                     ))}
                   </span>
-                  <blockquote className="mt-4 line-clamp-5 font-display text-xl leading-relaxed font-bold tracking-tight text-brand-midnight lg:text-2xl">
+                  <blockquote className="mt-4 line-clamp-5 font-display text-xl leading-relaxed font-bold tracking-tight text-foreground lg:text-2xl">
                     “{review.comment}”
                   </blockquote>
                   <figcaption className="mt-6 flex items-center gap-3">
@@ -138,14 +138,14 @@ export function ReviewsSlider({ products }: { products: ReviewedProduct[] }) {
                       size={46}
                     />
                     <span>
-                      <span className="block font-bold text-brand-midnight">
+                      <span className="block font-bold text-foreground">
                         {review.reviewer.name}
                       </span>
                       {review.createdAt && (
-                        <span className="flex items-center gap-1.5 text-sm text-brand-steel">
+                        <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
                           <BadgeCheckIcon
                             aria-hidden="true"
-                            className="size-4 text-brand-teal"
+                            className="size-4 text-primary"
                           />
                           Verified purchase · {formatDate(review.createdAt)}
                         </span>
@@ -165,11 +165,11 @@ export function ReviewsSlider({ products }: { products: ReviewedProduct[] }) {
             key={product.id}
             className={cn(
               "h-1 rounded-full transition-all duration-300",
-              index === current ? "w-16 bg-brand-teal" : "w-8 bg-brand-border"
+              index === current ? "w-16 bg-primary" : "w-8 bg-border"
             )}
           />
         ))}
-        <span className="ml-2 text-sm font-bold text-brand-steel tabular-nums">
+        <span className="ml-2 text-sm font-bold text-muted-foreground tabular-nums">
           {current + 1} / {products.length}
         </span>
       </div>

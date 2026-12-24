@@ -5,7 +5,7 @@ import type { ListQuery, PaymentStatus } from "@/lib/types/orderTypes"
 import { cn } from "@/lib/utils"
 
 const tabs: { value: PaymentStatus | "all"; label: string; dot: string }[] = [
-  { value: "all", label: "All payments", dot: "bg-brand-midnight" },
+  { value: "all", label: "All payments", dot: "bg-foreground" },
   { value: "paid", label: "Paid", dot: "bg-emerald-500" },
   { value: "pending", label: "Pending", dot: "bg-amber-500" },
   { value: "failed", label: "Failed", dot: "bg-red-500" },
@@ -44,10 +44,10 @@ export function PaymentTabs({
             scroll={false}
             aria-current={selected ? "true" : undefined}
             className={cn(
-              "inline-flex h-12 shrink-0 items-center gap-2.5 rounded-xl border px-4 text-base font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
+              "inline-flex h-12 shrink-0 items-center gap-2.5 rounded-xl border px-4 text-base font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
               selected
-                ? "border-brand-teal bg-brand-tint text-brand-teal-hover"
-                : "border-brand-border bg-white text-brand-midnight hover:bg-brand-porcelain"
+                ? "border-primary bg-accent text-accent-foreground"
+                : "border-border bg-card text-foreground hover:bg-hover"
             )}
           >
             <span
@@ -55,7 +55,7 @@ export function PaymentTabs({
               className={cn("size-2.5 rounded-full", tab.dot)}
             />
             {tab.label}
-            <span className="rounded-full bg-white px-2 py-0.5 text-sm tabular-nums ring-1 ring-brand-border">
+            <span className="rounded-full bg-card px-2 py-0.5 text-sm tabular-nums ring-1 ring-border">
               {counts[tab.value]}
             </span>
           </Link>

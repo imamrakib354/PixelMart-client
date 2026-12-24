@@ -13,7 +13,7 @@ export function DiscountBadge({
   if (!percent) return null
 
   return (
-    <span className="inline-flex h-6 items-center rounded-md bg-brand-tint px-2 text-xs font-bold whitespace-nowrap text-brand-teal-hover">
+    <span className="inline-flex h-6 items-center rounded-md bg-accent px-2 text-xs font-bold whitespace-nowrap text-accent-foreground">
       {percent}% OFF
     </span>
   )
@@ -38,13 +38,13 @@ export function PriceTag({
       className={cn("flex flex-wrap items-center gap-x-2 gap-y-1", className)}
     >
       <span className="sr-only">Price</span>
-      <span className="font-display text-[22px] leading-none font-bold tracking-tight text-brand-midnight tabular-nums">
+      <span className="font-display text-[22px] leading-none font-bold tracking-tight text-foreground tabular-nums">
         {formatBdt(effectivePricePaisa)}
       </span>
       {discounted && (
         <>
           <span className="sr-only">Was</span>
-          <s className="text-sm text-brand-steel tabular-nums">
+          <s className="text-sm text-muted-foreground tabular-nums">
             {formatBdt(pricePaisa)}
           </s>
           <DiscountBadge

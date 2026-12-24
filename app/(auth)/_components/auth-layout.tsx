@@ -1,11 +1,9 @@
-import Image from "next/image"
-
 import { AuthCard } from "./auth-card"
 import { BrandLogo } from "@/components/shared/brand-logo"
 import { cn } from "@/lib/utils"
 
 type AuthLayoutProps = {
-  /** Public path of this page's WebP backdrop (decorative, no text). */
+  /** Classes with this page's decorative backdrop for the light and the dark theme. */
   background: string
   title: string
   description: string
@@ -15,8 +13,7 @@ type AuthLayoutProps = {
 }
 
 /**
- * Shared frame for Login and Register: pale backdrop with floating asset previews, a centred
- * white card, PixelMart logo, heading and description. Form content comes in as children.
+ * Shared frame for Login and Register: backdrop with floating asset previews, a centred card, PixelMart logo, heading and description. Form content comes in as children.
  * Rendered between the public navbar and footer by the `(auth)` layout.
  */
 export function AuthLayout({
@@ -27,16 +24,14 @@ export function AuthLayout({
   children,
 }: AuthLayoutProps) {
   return (
-    <section className="relative isolate flex items-center justify-center overflow-hidden bg-[#eaf6f8] px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
+    <section className="relative isolate flex items-center justify-center overflow-hidden bg-[#eaf6f8] dark:bg-background px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
       {/* Decorative backdrop. Cropped to the empty centre on phones, where it stays faint. */}
-      <Image
-        src={background}
-        alt=""
+      <div
         aria-hidden="true"
-        fill
-        preload
-        sizes="100vw"
-        className="-z-10 object-cover object-center opacity-60 sm:opacity-100"
+        className={cn(
+          "absolute inset-0 -z-10 bg-cover bg-center opacity-60 sm:opacity-100",
+          background
+        )}
       />
 
       <AuthCard
@@ -45,10 +40,10 @@ export function AuthLayout({
         <div className="flex justify-center">
           <BrandLogo />
         </div>
-        <h1 className="mt-6 text-center font-display text-3xl font-extrabold tracking-tight text-brand-midnight sm:text-[34px]">
+        <h1 className="mt-6 text-center font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-[34px]">
           {title}
         </h1>
-        <p className="mt-2 text-center text-base text-brand-steel">
+        <p className="mt-2 text-center text-base text-muted-foreground">
           {description}
         </p>
         {children}

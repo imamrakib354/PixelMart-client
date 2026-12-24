@@ -30,7 +30,7 @@ export function ReadyToReview({
         <h2 id="review-heading" className={headingClass}>
           Ready to review
           {total > 0 && (
-            <span className="ml-2 rounded-full bg-amber-100 px-2.5 py-0.5 text-base text-amber-800 tabular-nums dark:bg-amber-400/20 dark:text-amber-200">
+            <span className="ml-2 rounded-full bg-warning-surface px-2.5 py-0.5 text-base text-warning-strong tabular-nums">
               {total}
             </span>
           )}
@@ -45,14 +45,14 @@ export function ReadyToReview({
         <div className="py-10 text-center">
           <StarIcon
             aria-hidden="true"
-            className="mx-auto size-9 text-brand-rating"
+            className="mx-auto size-9 text-rating"
           />
           <p className={cn("mt-2", mutedClass)}>
             Nothing is waiting for your review.
           </p>
         </div>
       ) : (
-        <ul className="mt-3 divide-y divide-brand-border dark:divide-white/10">
+        <ul className="mt-3 divide-y divide-border">
           {products.map((product) => (
             <li key={product.id} className="flex items-center gap-4 py-3.5">
               <ProductThumb

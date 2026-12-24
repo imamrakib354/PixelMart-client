@@ -49,7 +49,7 @@ export default async function SellerProductsPage({
       >
         <Link
           href="/dashboard/seller/products/add"
-          className="inline-flex h-12 items-center gap-2 rounded-xl bg-brand-teal px-5 text-base font-bold text-white shadow-[0_10px_22px_-12px_rgb(0_124_121/0.8)] transition-colors outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+          className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-5 text-base font-bold text-primary-foreground shadow-[0_10px_22px_-12px_rgb(0_124_121/0.8)] transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <PlusIcon aria-hidden="true" className="size-5" />
           Add product

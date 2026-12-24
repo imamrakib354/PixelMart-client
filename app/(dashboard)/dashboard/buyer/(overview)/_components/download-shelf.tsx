@@ -56,7 +56,7 @@ export function DownloadShelf({
           <div
             role="group"
             aria-label="Which downloads"
-            className="inline-flex rounded-xl border border-brand-border bg-white p-1 dark:border-white/10 dark:bg-[#132b3b]"
+            className="inline-flex rounded-xl border border-border bg-card p-1"
           >
             {[
               { id: "recent", label: "Recently accessed" },
@@ -68,10 +68,10 @@ export function DownloadShelf({
                 aria-pressed={tab === id}
                 onClick={() => setTab(id)}
                 className={cn(
-                  "h-10 rounded-lg px-2.5 text-sm font-bold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-teal sm:px-3.5 sm:text-[15px]",
+                  "h-10 rounded-lg px-2.5 text-sm font-bold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-3.5 sm:text-[15px]",
                   tab === id
-                    ? "bg-brand-teal text-white"
-                    : "text-brand-steel hover:bg-brand-tint hover:text-brand-midnight dark:text-brand-on-dark-muted dark:hover:bg-white/10 dark:hover:text-white"
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 )}
               >
                 {label}
@@ -89,7 +89,7 @@ export function DownloadShelf({
         <div className={cn(panelClass, "mt-4 px-6 py-10 text-center")}>
           <FolderDownIcon
             aria-hidden="true"
-            className="mx-auto size-10 text-brand-teal dark:text-brand-turquoise"
+            className="mx-auto size-10 text-primary"
           />
           <p className={cn("mt-2 font-bold", strongClass)}>
             {tab === "recent"
@@ -117,14 +117,14 @@ export function DownloadShelf({
               animate="visible"
               className={cn(
                 panelClass,
-                "group overflow-hidden transition-shadow hover:shadow-[0_18px_34px_-18px_rgb(16_37_53/0.45)]"
+                "group overflow-hidden transition-shadow hover:shadow-[0_18px_34px_-18px_rgb(var(--shadow-ink)/0.45)]"
               )}
             >
               <Link
                 href={`/products/${item.id}`}
                 tabIndex={-1}
                 aria-hidden="true"
-                className="relative block aspect-[16/9] overflow-hidden bg-brand-tint"
+                className="relative block aspect-[16/9] overflow-hidden bg-accent"
               >
                 {item.thumbnailUrl && (
                   <Image
@@ -136,7 +136,7 @@ export function DownloadShelf({
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
                   />
                 )}
-                <span className="absolute top-3 left-3 rounded-lg bg-white/95 px-2.5 py-1 text-sm font-extrabold text-brand-midnight uppercase shadow-sm">
+                <span className="absolute top-3 left-3 rounded-lg bg-card/95 px-2.5 py-1 text-sm font-extrabold text-foreground uppercase shadow-sm">
                   {item.fileType}
                 </span>
               </Link>
@@ -161,7 +161,7 @@ export function DownloadShelf({
                   fileType={item.fileType}
                   // The product moves to "Recently accessed".
                   onDownloaded={() => router.refresh()}
-                  className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand-teal-hover transition-colors outline-none hover:bg-brand-teal hover:text-white focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 dark:bg-brand-turquoise/15 dark:text-brand-turquoise"
+                  className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground transition-colors outline-none hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 />
               </div>
             </m.li>

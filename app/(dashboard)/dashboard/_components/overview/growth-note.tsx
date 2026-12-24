@@ -39,8 +39,8 @@ export function GrowthNote({
           onDark
             ? "bg-white/15 text-white"
             : grew
-              ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300"
-              : "bg-red-50 text-red-700 dark:bg-red-400/15 dark:text-red-300"
+              ? "bg-success-surface text-success"
+              : "bg-destructive-surface text-destructive-strong"
         )}
       >
         <Icon aria-hidden="true" className="size-4" />

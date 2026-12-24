@@ -52,7 +52,7 @@ export function ReviewComposer({
       <div className="flex items-start justify-between gap-3">
         <h2
           id="composer-heading"
-          className="font-display text-2xl font-extrabold text-brand-midnight"
+          className="font-display text-2xl font-extrabold text-foreground"
         >
           {review ? "Edit your review" : "Write a review"}
         </h2>
@@ -60,16 +60,16 @@ export function ReviewComposer({
           type="button"
           aria-label="Close"
           onClick={onClose}
-          className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-brand-steel outline-none hover:bg-brand-porcelain hover:text-brand-midnight focus-visible:ring-2 focus-visible:ring-brand-teal"
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           <XIcon aria-hidden="true" className="size-5" />
         </button>
       </div>
 
-      <div className="mt-4 flex items-center gap-3 rounded-xl bg-brand-porcelain/70 p-3">
+      <div className="mt-4 flex items-center gap-3 rounded-xl bg-surface/70 p-3">
         <ProductThumb src={product.thumbnailUrl} className="h-14 w-20" />
         <div className="min-w-0">
-          <p className="truncate font-bold text-brand-midnight">
+          <p className="truncate font-bold text-foreground">
             {product.name}
           </p>
           <div className="mt-1">
@@ -80,7 +80,7 @@ export function ReviewComposer({
 
       <form onSubmit={handleSubmit} className="mt-5 space-y-5">
         <fieldset>
-          <legend className="text-[15px] font-bold text-brand-midnight">
+          <legend className="text-[15px] font-bold text-foreground">
             Your rating
           </legend>
           <div className="mt-1.5">
@@ -95,7 +95,7 @@ export function ReviewComposer({
         <div>
           <label
             htmlFor="review-comment"
-            className="text-[15px] font-bold text-brand-midnight"
+            className="text-[15px] font-bold text-foreground"
           >
             Your review
           </label>
@@ -107,9 +107,9 @@ export function ReviewComposer({
             disabled={busy}
             rows={6}
             placeholder="What did you like about it? How did you use it?"
-            className="mt-2 w-full resize-y rounded-xl border border-brand-border bg-white px-4 py-3 text-base text-brand-midnight outline-none placeholder:text-brand-steel focus-visible:border-brand-teal focus-visible:ring-3 focus-visible:ring-brand-teal/20"
+            className="mt-2 w-full resize-y rounded-xl border border-input bg-field px-4 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/20"
           />
-          <p className="mt-1.5 text-right text-sm text-brand-steel tabular-nums">
+          <p className="mt-1.5 text-right text-sm text-muted-foreground tabular-nums">
             {comment.length}/{MAX_COMMENT}
           </p>
         </div>
@@ -117,7 +117,7 @@ export function ReviewComposer({
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-teal px-6 text-base font-bold text-white shadow-[0_10px_22px_-12px_rgb(0_124_121/0.8)] outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-base font-bold text-primary-foreground shadow-[0_10px_22px_-12px_rgb(0_124_121/0.8)] outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <SendIcon aria-hidden="true" className="size-5" />
           {busy ? "Saving..." : review ? "Save changes" : "Submit review"}

@@ -9,7 +9,7 @@ export function ChartTooltipBox({
   note?: string
 }) {
   return (
-    <div className="min-w-44 rounded-xl border border-white/10 bg-brand-midnight px-3.5 py-3 text-sm text-white shadow-xl">
+    <div className="min-w-44 rounded-xl border border-white/10 bg-tooltip px-3.5 py-3 text-sm text-white shadow-xl">
       <p className="font-bold">{title}</p>
       <ul className="mt-1.5 space-y-1">
         {rows.map((row) => (

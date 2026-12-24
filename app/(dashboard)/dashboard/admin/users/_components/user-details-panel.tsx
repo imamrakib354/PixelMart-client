@@ -36,10 +36,10 @@ export function UserDetailsPanel({ user }: { user: AdminUser | null }) {
         aria-label="User details"
         className={`${cardClass} flex flex-col p-5 sm:p-6`}
       >
-        <h2 className="font-display text-2xl font-extrabold text-brand-midnight">
+        <h2 className="font-display text-2xl font-extrabold text-foreground">
           User details
         </h2>
-        <p className="mt-4 border-t border-brand-border pt-5 text-brand-steel">
+        <p className="mt-4 border-t border-border pt-5 text-muted-foreground">
           No user selected.
         </p>
       </aside>
@@ -94,32 +94,32 @@ export function UserDetailsPanel({ user }: { user: AdminUser | null }) {
       aria-label="User details"
       className={`${cardClass} flex flex-col p-5 sm:p-6`}
     >
-      <h2 className="font-display text-2xl font-extrabold text-brand-midnight">
+      <h2 className="font-display text-2xl font-extrabold text-foreground">
         User details
       </h2>
 
-      <div className="mt-4 flex items-center gap-4 border-t border-brand-border pt-5">
+      <div className="mt-4 flex items-center gap-4 border-t border-border pt-5">
         <AdminAvatar
           name={user.name}
           image={user.image}
           className="size-16 text-2xl"
         />
         <div className="min-w-0 flex-1">
-          <p className="font-display text-xl font-extrabold text-brand-midnight">
+          <p className="font-display text-xl font-extrabold text-foreground">
             {user.name}
           </p>
-          <p className="truncate text-base text-brand-steel">{user.email}</p>
+          <p className="truncate text-base text-muted-foreground">{user.email}</p>
         </div>
         <StatusPill tone={user.banned ? "red" : "green"}>
           {user.banned ? "Blocked" : "Active"}
         </StatusPill>
       </div>
 
-      <dl className="mt-5 space-y-3 text-base text-brand-midnight">
+      <dl className="mt-5 space-y-3 text-base text-foreground">
         <div className="flex items-center gap-3">
           <UserRoundIcon
             aria-hidden="true"
-            className="size-5 text-brand-steel"
+            className="size-5 text-muted-foreground"
           />
           <dt className="flex-1">Role</dt>
           <dd className="font-bold">{roleLabels[user.role]}</dd>
@@ -127,17 +127,17 @@ export function UserDetailsPanel({ user }: { user: AdminUser | null }) {
         <div className="flex items-center gap-3">
           <CalendarDaysIcon
             aria-hidden="true"
-            className="size-5 text-brand-steel"
+            className="size-5 text-muted-foreground"
           />
           <dt className="flex-1">Registered</dt>
           <dd className="font-bold">{formatDate(user.createdAt)}</dd>
         </div>
       </dl>
 
-      <div className="mt-auto border-t border-brand-border pt-5">
+      <div className="mt-auto border-t border-border pt-5">
         <label
           htmlFor="change-role"
-          className="font-display text-lg font-extrabold text-brand-midnight"
+          className="font-display text-lg font-extrabold text-foreground"
         >
           Change role
         </label>
@@ -148,7 +148,7 @@ export function UserDetailsPanel({ user }: { user: AdminUser | null }) {
           onChange={(event) =>
             setPending({ type: "role", role: event.target.value as UserRole })
           }
-          className="mt-3 w-full [&_select]:h-12 [&_select]:rounded-lg [&_select]:border-brand-border [&_select]:bg-white [&_select]:pl-4 [&_select]:text-base [&_select]:text-brand-midnight dark:[&_select]:bg-white [&_svg]:size-5 [&_svg]:text-brand-midnight"
+          className="mt-3 w-full [&_select]:h-12 [&_select]:rounded-lg [&_select]:border-input [&_select]:bg-field [&_select]:pl-4 [&_select]:text-base [&_select]:text-foreground [&_svg]:size-5 [&_svg]:text-foreground"
         >
           <option value="buyer">Buyer</option>
           <option value="seller">Seller</option>
@@ -160,7 +160,7 @@ export function UserDetailsPanel({ user }: { user: AdminUser | null }) {
             type="button"
             disabled={busy}
             onClick={() => setPending({ type: "status" })}
-            className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50/60 text-base font-semibold text-emerald-700 transition-colors hover:bg-emerald-50 disabled:opacity-60"
+            className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-success-border bg-success-surface/60 text-base font-semibold text-success transition-colors hover:bg-success-surface disabled:opacity-60"
           >
             <CircleCheckIcon aria-hidden="true" className="size-5" />
             Unblock account
@@ -170,7 +170,7 @@ export function UserDetailsPanel({ user }: { user: AdminUser | null }) {
             type="button"
             disabled={busy}
             onClick={() => setPending({ type: "status" })}
-            className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-red-300 bg-red-50/60 text-base font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:opacity-60"
+            className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-destructive-border bg-destructive-surface/60 text-base font-semibold text-destructive transition-colors hover:bg-destructive-surface disabled:opacity-60"
           >
             <BanIcon aria-hidden="true" className="size-5" />
             Block account

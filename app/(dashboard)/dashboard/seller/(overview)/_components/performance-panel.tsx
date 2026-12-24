@@ -68,7 +68,7 @@ export function PerformancePanel({ data }: { data: SellerDashboard }) {
       aria-labelledby="performance-heading"
       className={cn(panelClass, "h-full scroll-mt-28 overflow-hidden")}
     >
-      <div className="bg-gradient-to-r from-violet-100/70 via-brand-tint/70 to-brand-tint p-5 sm:p-6 dark:from-violet-400/15 dark:via-brand-teal/15 dark:to-brand-teal/20">
+      <div className="bg-gradient-to-r from-violet-100/70 via-accent/70 to-accent p-5 sm:p-6 dark:from-violet-400/15 dark:via-brand-teal/15 dark:to-brand-teal/20">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3.5">
             {selected ? (
@@ -77,7 +77,7 @@ export function PerformancePanel({ data }: { data: SellerDashboard }) {
                 className="h-14 w-[74px] rounded-xl shadow-sm"
               />
             ) : (
-              <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-xl bg-white text-violet-600 shadow-sm dark:bg-white/10 dark:text-violet-300">
+              <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-xl bg-card text-highlight shadow-sm">
                 <LayersIcon aria-hidden="true" className="size-7" />
               </span>
             )}
@@ -89,7 +89,7 @@ export function PerformancePanel({ data }: { data: SellerDashboard }) {
                 <Link
                   href={`/dashboard/seller${monthCount === 6 ? "" : `?months=${monthCount}`}`}
                   scroll={false}
-                  className="text-[15px] font-bold text-brand-teal-hover underline underline-offset-4 dark:text-brand-turquoise"
+                  className="text-[15px] font-bold text-accent-foreground underline underline-offset-4"
                 >
                   Show the whole store
                 </Link>
@@ -119,7 +119,7 @@ export function PerformancePanel({ data }: { data: SellerDashboard }) {
             <li key={label}>
               <Link
                 href={href}
-                className="group block h-full rounded-xl bg-white/80 p-4 transition-colors outline-none hover:bg-white focus-visible:ring-2 focus-visible:ring-brand-teal dark:bg-white/5 dark:hover:bg-white/10"
+                className="group block h-full rounded-xl bg-card/80 p-4 transition-colors outline-none hover:bg-card focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span
                   className={cn(

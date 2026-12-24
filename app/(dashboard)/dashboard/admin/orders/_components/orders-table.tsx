@@ -44,7 +44,7 @@ export function OrdersTable({
     >
       <div className="@container overflow-x-auto">
         <table className="w-full min-w-[1000px] border-collapse">
-          <thead className="border-b border-brand-border bg-brand-porcelain/60">
+          <thead className="border-b border-border bg-surface/60">
             <tr>
               <th scope="col" className={thClass}>
                 Order
@@ -69,12 +69,12 @@ export function OrdersTable({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-brand-border">
+          <tbody className="divide-y divide-border">
             {orders.length === 0 && (
               <tr>
                 <td
                   colSpan={COLUMNS}
-                  className="px-4 py-12 text-center text-brand-steel"
+                  className="px-4 py-12 text-center text-muted-foreground"
                 >
                   {hasOrders
                     ? "No orders match these filters."
@@ -91,14 +91,14 @@ export function OrdersTable({
                     onClick={() => toggle(order.id)}
                     className={cn(
                       "cursor-pointer transition-colors",
-                      open ? "bg-brand-tint/60" : "hover:bg-brand-porcelain/60"
+                      open ? "bg-accent/60" : "hover:bg-hover/60"
                     )}
                   >
                     <td className={cn(tdClass, "whitespace-nowrap")}>
                       <p title={order.id} className="font-bold">
                         {number}
                       </p>
-                      <p className="text-sm text-brand-steel">
+                      <p className="text-sm text-muted-foreground">
                         {formatDate(order.createdAt)},{" "}
                         {formatTime(order.createdAt)}
                       </p>
@@ -110,7 +110,7 @@ export function OrdersTable({
                           <p className="font-bold whitespace-nowrap">
                             {order.buyer.name}
                           </p>
-                          <p className="text-sm break-all text-brand-steel">
+                          <p className="text-sm break-all text-muted-foreground">
                             {order.buyer.email}
                           </p>
                         </div>
@@ -149,7 +149,7 @@ export function OrdersTable({
                           event.stopPropagation()
                           toggle(order.id)
                         }}
-                        className="inline-flex size-10 items-center justify-center rounded-lg text-brand-midnight transition-colors outline-none hover:bg-white focus-visible:ring-2 focus-visible:ring-brand-teal"
+                        className="inline-flex size-10 items-center justify-center rounded-lg text-foreground transition-colors outline-none hover:bg-card focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <ChevronDownIcon
                           aria-hidden="true"
@@ -162,7 +162,7 @@ export function OrdersTable({
                     </td>
                   </tr>
                   {open && (
-                    <tr id={`details-${order.id}`} className="bg-brand-tint/30">
+                    <tr id={`details-${order.id}`} className="bg-accent/30">
                       <td colSpan={COLUMNS} className="p-0">
                         <div className="sticky left-0 w-[100cqw] p-3 sm:p-4">
                           {!opened.result ? (
@@ -171,7 +171,7 @@ export function OrdersTable({
                               className="h-40 w-full rounded-2xl"
                             />
                           ) : opened.result.error !== undefined ? (
-                            <p role="alert" className="text-red-600">
+                            <p role="alert" className="text-destructive">
                               {opened.result.error}
                             </p>
                           ) : (

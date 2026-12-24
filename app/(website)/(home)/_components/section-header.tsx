@@ -26,17 +26,17 @@ export function SectionHeader({
       <div>
         <h2
           id={id}
-          className="font-display text-3xl font-extrabold tracking-tight text-brand-midnight lg:text-4xl"
+          className="font-display text-3xl font-extrabold tracking-tight text-foreground lg:text-4xl"
         >
           {title}
         </h2>
-        <p className="mt-2 text-base text-brand-steel">{subtitle}</p>
+        <p className="mt-2 text-base text-muted-foreground">{subtitle}</p>
       </div>
 
       {action && (
         <MotionLink
           href={action.href}
-          className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm border-b-2 border-brand-teal/20 pb-1 font-semibold text-brand-teal transition-colors duration-150 outline-none hover:border-brand-teal focus-visible:ring-2 focus-visible:ring-brand-teal sm:self-auto"
+          className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm border-b-2 border-primary/20 pb-1 font-semibold text-primary transition-colors duration-150 outline-none hover:border-primary focus-visible:ring-2 focus-visible:ring-ring sm:self-auto"
         >
           {action.label}
           <MotionArrow>

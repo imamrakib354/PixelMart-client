@@ -19,7 +19,7 @@ const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"]
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024
 
 const inputClass =
-  "h-12 rounded-xl border-brand-border bg-white px-3.5 text-base text-brand-midnight transition-[border-color,box-shadow] duration-150 hover:border-brand-teal/50 focus-visible:border-brand-teal focus-visible:ring-3 focus-visible:ring-brand-teal/20 md:text-base dark:bg-white"
+  "h-12 rounded-xl border-input bg-field px-3.5 text-base text-foreground transition-[border-color,box-shadow] duration-150 hover:border-primary/50 focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/20 md:text-base"
 
 const phoneRule = {
   type: "tel",
@@ -44,7 +44,7 @@ function Field({
       <span className="mb-1.5 flex items-baseline justify-between font-bold">
         {label}
         {note && (
-          <span className="text-sm font-normal text-brand-steel">{note}</span>
+          <span className="text-sm font-normal text-muted-foreground">{note}</span>
         )}
       </span>
       {children}
@@ -57,7 +57,7 @@ function LockedField({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="mb-1.5 font-bold">{label}</p>
-      <p className="flex h-12 items-center justify-between gap-3 rounded-xl bg-[#eaf0f3] px-3.5 text-base text-brand-steel">
+      <p className="flex h-12 items-center justify-between gap-3 rounded-xl bg-[#eaf0f3] dark:bg-hover px-3.5 text-base text-muted-foreground">
         <span className="truncate">{value}</span>
         <LockKeyholeIcon aria-hidden="true" className="size-[18px] shrink-0" />
       </p>
@@ -155,8 +155,8 @@ export function UpdateProfileForm({
     <form onSubmit={handleSubmit} className="flex min-h-0 flex-col">
       <div className="min-h-0 overflow-y-auto lg:grid lg:grid-cols-[376px_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden">
         {/* On small screens the badge leaves out its details, so the form is close by. */}
-        <div className="bg-brand-tint/60 p-3 sm:p-5 lg:overflow-y-auto max-lg:[&_dl]:hidden">
-          <p className="mb-3 font-bold text-brand-teal-hover">
+        <div className="bg-accent/60 p-3 sm:p-5 lg:overflow-y-auto max-lg:[&_dl]:hidden">
+          <p className="mb-3 font-bold text-accent-foreground">
             Live profile preview
           </p>
           <ProfileBadge
@@ -165,7 +165,7 @@ export function UpdateProfileForm({
             title={store?.storeName ?? name}
             storeOwner={store && name}
           />
-          <p className="mt-3 text-center text-sm text-brand-steel">
+          <p className="mt-3 text-center text-sm text-muted-foreground">
             This is how your badge will look.
           </p>
         </div>
@@ -215,7 +215,7 @@ export function UpdateProfileForm({
             )}
             <div className={store ? undefined : "sm:col-span-2"}>
               <LockedField label="Email" value={user.email} />
-              <p className="mt-1 text-sm text-brand-steel">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Your sign-in email can&apos;t be changed.
               </p>
             </div>
@@ -262,18 +262,18 @@ export function UpdateProfileForm({
         </div>
       </div>
 
-      <div className="flex justify-end gap-2.5 border-t border-brand-border px-5 py-4 lg:px-7">
+      <div className="flex justify-end gap-2.5 border-t border-border px-5 py-4 lg:px-7">
         <DialogClose
           type="button"
           disabled={saving}
-          className="inline-flex h-12 cursor-pointer items-center justify-center rounded-xl border border-brand-border bg-white px-6 font-semibold transition-colors duration-150 outline-none hover:border-brand-teal hover:bg-brand-tint focus-visible:ring-2 focus-visible:ring-brand-teal max-sm:flex-1"
+          className="inline-flex h-12 cursor-pointer items-center justify-center rounded-xl border border-border bg-card px-6 font-semibold transition-colors duration-150 outline-none hover:border-primary hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring max-sm:flex-1"
         >
           Cancel
         </DialogClose>
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-teal px-6 font-semibold whitespace-nowrap text-white transition-colors duration-150 outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 disabled:opacity-80 max-sm:flex-1 max-sm:px-3"
+          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-6 font-semibold whitespace-nowrap text-primary-foreground transition-colors duration-150 outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-80 max-sm:flex-1 max-sm:px-3"
         >
           {saving && (
             <Loader2Icon aria-hidden="true" className="size-5 animate-spin" />

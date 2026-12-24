@@ -45,7 +45,7 @@ export function DashboardBreadcrumb({ role }: { role: DashboardRole }) {
               {index > 0 && (
                 <span
                   aria-hidden="true"
-                  className="hidden text-brand-steel sm:inline"
+                  className="hidden text-muted-foreground sm:inline"
                 >
                   /
                 </span>
@@ -54,8 +54,8 @@ export function DashboardBreadcrumb({ role }: { role: DashboardRole }) {
                 aria-current={last ? "page" : undefined}
                 className={
                   last
-                    ? "truncate font-bold text-brand-midnight"
-                    : "hidden whitespace-nowrap text-brand-steel sm:inline"
+                    ? "truncate font-bold text-foreground"
+                    : "hidden whitespace-nowrap text-muted-foreground sm:inline"
                 }
               >
                 {label}

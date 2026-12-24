@@ -11,7 +11,7 @@ export async function TrendingProductsSection() {
   return (
     <section
       aria-labelledby="trending-products-heading"
-      className="bg-brand-tint/60 py-12 lg:py-16"
+      className="bg-accent/60 py-12 lg:py-16 dark:bg-linear-to-b dark:from-[#0a2028] dark:to-[#0b2a2f]"
     >
       <Container>
         <SectionHeader

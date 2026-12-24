@@ -20,7 +20,7 @@ export function AuthCard({
       initial="hidden"
       animate="visible"
       className={cn(
-        "w-full rounded-2xl border border-brand-border bg-white p-6 shadow-[0_24px_48px_-24px_rgb(16_37_53/0.28)] sm:p-9",
+        "w-full rounded-2xl border border-border bg-card p-6 shadow-[0_24px_48px_-24px_rgb(var(--shadow-ink)/0.28)] sm:p-9",
         className
       )}
     >

@@ -16,7 +16,7 @@ import { useSignOut, type NavUser } from "@/components/shared/user-menu"
 import { cn } from "@/lib/utils"
 
 const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+  "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
 
 const rowClass =
   "flex h-12 items-center gap-3 rounded-xl px-3 text-[15px] font-semibold whitespace-nowrap transition-colors duration-150"
@@ -51,9 +51,9 @@ export function DashboardSidebar({
   return (
     <div
       className={cn(
-        "flex h-full flex-col bg-white",
+        "flex h-full flex-col bg-sidebar",
         variant === "card" &&
-          "rounded-2xl border border-brand-border shadow-[0_8px_24px_-16px_rgb(16_37_53/0.25)]"
+          "rounded-2xl border border-border shadow-[0_8px_24px_-16px_rgb(var(--shadow-ink)/0.25)]"
       )}
     >
       <div
@@ -103,8 +103,8 @@ export function DashboardSidebar({
                     rowClass,
                     collapsed && "justify-center px-0",
                     isActive
-                      ? "bg-brand-tint text-brand-midnight"
-                      : "text-brand-midnight hover:bg-brand-tint/60",
+                      ? "bg-accent text-foreground"
+                      : "text-foreground hover:bg-accent/60",
                     focusRing
                   )}
                 >
@@ -112,7 +112,7 @@ export function DashboardSidebar({
                     aria-hidden="true"
                     className={cn(
                       "size-6 shrink-0",
-                      isActive && "text-brand-teal"
+                      isActive && "text-primary"
                     )}
                   />
                   <span className={cn(collapsed && "sr-only")}>
@@ -125,7 +125,7 @@ export function DashboardSidebar({
         </ul>
       </nav>
 
-      <div className="space-y-1 border-t border-brand-border px-3 py-3">
+      <div className="space-y-1 border-t border-border px-3 py-3">
         <Link
           href="/"
           onClick={onNavigate}
@@ -133,7 +133,7 @@ export function DashboardSidebar({
           className={cn(
             rowClass,
             collapsed && "justify-center px-0",
-            "text-brand-midnight hover:bg-brand-tint/60",
+            "text-foreground hover:bg-accent/60",
             focusRing
           )}
         >

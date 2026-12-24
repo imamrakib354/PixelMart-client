@@ -1,7 +1,6 @@
 "use client"
 
-import { useId, useRef, useState, useTransition } from "react"
-import { useRouter } from "next/navigation"
+import { useId, useRef } from "react"
 import { m } from "motion/react"
 import {
   ArrowRightIcon,
@@ -13,10 +12,8 @@ import {
   XIcon,
 } from "lucide-react"
 
-import { getRecommendations } from "@/lib/actions/ai"
-import { saveAiSearch } from "@/lib/ai-search"
+import { useAiSearch } from "@/hooks/use-ai-search"
 import { pressTransition } from "@/lib/motion"
-import { cn } from "@/lib/utils"
 
 const suggestions = [
   { label: "Figma UI kits", icon: ShapesIcon },
@@ -24,83 +21,20 @@ const suggestions = [
   { label: "Pitch decks", icon: PresentationIcon },
 ]
 
-// `dark` is the large field on the homepage banner, `light` the one on Explore.
-const variants = {
-  dark: {
-    form: "h-16 shadow-[0_0_0_2px_rgb(84_225_208/0.55),0_0_44px_2px_rgb(84_225_208/0.4)] sm:h-20",
-    input: "text-base sm:text-xl",
-    button: "size-12 sm:size-14",
-    chips: "mt-7 justify-center",
-    chip: "border-brand-turquoise/45 bg-white/[0.04] px-5 py-2.5 text-white hover:border-brand-turquoise hover:bg-white/10",
-    icon: "text-brand-turquoise",
-    status: "mt-4 text-center text-white",
-    retry: "text-brand-turquoise",
-  },
-  light: {
-    form: "h-15 border border-brand-border shadow-[0_14px_30px_-14px_rgb(16_37_53/0.25)]",
-    input: "text-base",
-    button: "size-11",
-    chips: "mt-4",
-    chip: "border-brand-border bg-white/80 px-3.5 py-1.5 text-brand-midnight hover:border-brand-teal hover:text-brand-teal",
-    icon: "text-brand-teal",
-    status: "mt-3 text-brand-midnight",
-    retry: "text-brand-teal",
-  },
-} as const
-
-/**
- * The only product search of the public site. The text goes to the AI and its suggestions open on
- * Explore (`?ai=<id>`). An empty search opens the recommended products instead.
- */
-export function SearchField({
-  variant,
-  className,
-}: {
-  variant: keyof typeof variants
-  className?: string
-}) {
-  const router = useRouter()
+/** The AI search of the Explore page. The homepage hero has its own, larger form. */
+export function SearchField({ className }: { className?: string }) {
   const inputRef = useRef<HTMLInputElement>(null)
   const inputId = useId()
-  const [query, setQuery] = useState("")
-  const [error, setError] = useState("")
-  const [isAsking, startAsking] = useTransition()
-  const styles = variants[variant]
-
-  function search(text: string) {
-    const message = text.trim()
-    setError("")
-    startAsking(async () => {
-      if (!message) {
-        router.push("/products?for=you")
-        return
-      }
-      const result = await getRecommendations(message).catch(() => ({
-        error: "Could not reach the server. Please try again.",
-      }))
-      if (result.error !== undefined) {
-        setError(result.error)
-        return
-      }
-      const id = String(Date.now())
-      saveAiSearch({ id, message, ...result })
-      router.push(`/products?ai=${id}`)
-    })
-  }
+  const { query, setQuery, error, isAsking, search, searchFor, clear } =
+    useAiSearch()
 
   function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!isAsking) search(query)
   }
 
-  function handleSuggestion(label: string) {
-    setQuery(label)
-    search(label)
-  }
-
   function handleClear() {
-    setQuery("")
-    setError("")
+    clear()
     inputRef.current?.focus()
   }
 
@@ -109,14 +43,11 @@ export function SearchField({
       <form
         role="search"
         onSubmit={handleSubmit}
-        className={cn(
-          "flex items-center gap-2 rounded-full bg-white pr-2 pl-5 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-brand-turquoise sm:pr-3 sm:pl-7",
-          styles.form
-        )}
+        className="flex h-15 items-center gap-2 rounded-full border border-border bg-card pr-2 pl-5 shadow-[0_14px_30px_-14px_rgb(var(--shadow-ink)/0.25)] focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-brand-turquoise sm:pr-3 sm:pl-7"
       >
         <SparklesIcon
           aria-hidden="true"
-          className="size-6 shrink-0 text-brand-teal"
+          className="size-6 shrink-0 text-primary"
         />
         <label htmlFor={inputId} className="sr-only">
           Search products with AI
@@ -131,17 +62,14 @@ export function SearchField({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Find a minimal portfolio template for a designer"
-          className={cn(
-            "h-full min-w-0 flex-1 truncate bg-transparent pl-1 font-medium text-brand-midnight outline-none placeholder:font-normal placeholder:text-brand-steel sm:pl-2",
-            styles.input
-          )}
+          className="h-full min-w-0 flex-1 truncate bg-transparent pl-1 text-base font-medium text-foreground outline-none placeholder:font-normal placeholder:text-muted-foreground sm:pl-2"
         />
         {query && !isAsking && (
           <button
             type="button"
             onClick={handleClear}
             aria-label="Clear search"
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-brand-steel transition-colors duration-150 outline-none hover:bg-brand-tint hover:text-brand-midnight focus-visible:ring-2 focus-visible:ring-brand-teal"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <XIcon aria-hidden="true" className="size-4" />
           </button>
@@ -151,10 +79,7 @@ export function SearchField({
           disabled={isAsking}
           aria-label="Search"
           whileTap={{ scale: 0.95, transition: pressTransition }}
-          className={cn(
-            "inline-flex shrink-0 items-center justify-center rounded-full bg-brand-teal text-white transition-colors duration-150 outline-none hover:bg-brand-teal-hover focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 disabled:opacity-80",
-            styles.button
-          )}
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors duration-150 outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-80"
         >
           {isAsking ? (
             <LoaderCircleIcon
@@ -169,20 +94,17 @@ export function SearchField({
 
       <p aria-live="polite" className="text-sm font-medium">
         {isAsking && (
-          <span className={cn("block", styles.status)}>
+          <span className="mt-3 block text-foreground">
             Finding products for you…
           </span>
         )}
         {error && !isAsking && (
-          <span className={cn("block", styles.status)}>
+          <span className="mt-3 block text-foreground">
             {error}{" "}
             <button
               type="button"
               onClick={() => search(query)}
-              className={cn(
-                "rounded-sm font-semibold underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-current",
-                styles.retry
-              )}
+              className="rounded-sm font-semibold text-primary underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-current"
             >
               Try again
             </button>
@@ -190,19 +112,16 @@ export function SearchField({
         )}
       </p>
 
-      <ul className={cn("flex flex-wrap gap-2.5 sm:gap-3", styles.chips)}>
+      <ul className="mt-4 flex flex-wrap gap-2.5 sm:gap-3">
         {suggestions.map(({ label, icon: Icon }) => (
           <li key={label}>
             <button
               type="button"
               disabled={isAsking}
-              onClick={() => handleSuggestion(label)}
-              className={cn(
-                "inline-flex items-center gap-2.5 rounded-full border text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise disabled:opacity-70 sm:text-base",
-                styles.chip
-              )}
+              onClick={() => searchFor(label)}
+              className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors duration-150 outline-none hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-brand-turquoise disabled:opacity-70 sm:text-base"
             >
-              <Icon aria-hidden="true" className={cn("size-5", styles.icon)} />
+              <Icon aria-hidden="true" className="size-5 text-primary" />
               {label}
             </button>
           </li>

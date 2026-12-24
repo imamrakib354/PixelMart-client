@@ -29,7 +29,7 @@ export type NavUser = {
 }
 
 const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+  "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
 
 /** Signs out with Better Auth, shows a toast and returns to the homepage. */
 export function useSignOut() {
@@ -57,7 +57,7 @@ export function UserAvatar({
   return (
     <Avatar className={cn("size-10", className)}>
       {user.image && <AvatarImage src={user.image} alt="" />}
-      <AvatarFallback className="bg-brand-teal text-base font-bold text-white">
+      <AvatarFallback className="bg-primary text-base font-bold text-primary-foreground dark:bg-accent-hover dark:text-accent-foreground">
         {user.email.charAt(0).toUpperCase()}
       </AvatarFallback>
     </Avatar>
@@ -83,12 +83,12 @@ function getAccountLinks(role?: string | null) {
 }
 
 const menuItemClass =
-  "h-11 gap-3 rounded-lg px-3 text-[15px] font-medium text-brand-midnight focus:bg-brand-tint focus:text-brand-midnight [&_svg:not([class*='size-'])]:size-5"
+  "h-11 gap-3 rounded-lg px-3 text-[15px] font-medium text-foreground focus:bg-accent focus:text-foreground [&_svg:not([class*='size-'])]:size-5"
 
 /** Role pill, e.g. "Buyer". */
 export function RoleBadge({ role }: { role: string }) {
   return (
-    <span className="shrink-0 rounded-full bg-brand-tint px-3 py-1 text-xs font-semibold text-brand-teal-hover capitalize">
+    <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground capitalize">
       {role}
     </span>
   )
@@ -103,7 +103,7 @@ export function UserMenu({ user }: { user: NavUser }) {
       <DropdownMenuTrigger
         aria-label="Open account menu"
         className={cn(
-          "group/trigger inline-flex h-12 max-w-[240px] items-center gap-2.5 rounded-xl border border-brand-border bg-white py-1 pr-3 pl-1.5 text-brand-midnight transition-colors duration-150 hover:bg-brand-tint data-[popup-open]:bg-brand-tint",
+          "group/trigger inline-flex h-12 max-w-[240px] items-center gap-2.5 rounded-xl border border-border bg-card py-1 pr-3 pl-1.5 text-foreground transition-colors duration-150 hover:bg-accent data-[popup-open]:bg-accent",
           focusRing
         )}
       >
@@ -117,19 +117,19 @@ export function UserMenu({ user }: { user: NavUser }) {
       <DropdownMenuContent
         align="end"
         sideOffset={8}
-        className="w-[280px] rounded-xl border border-brand-border bg-white p-2 text-brand-midnight shadow-[0_12px_32px_rgba(15,23,42,0.12)] ring-0"
+        className="w-[280px] rounded-xl border border-border bg-popover p-2 text-foreground shadow-popover ring-0"
       >
         <div className="flex items-center gap-3 px-2 py-2.5">
           <UserAvatar user={user} className="size-11" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] font-bold">{user.name}</p>
-            <p className="truncate text-[13px] text-brand-steel">
+            <p className="truncate text-[13px] text-muted-foreground">
               {user.email}
             </p>
           </div>
           {user.role && <RoleBadge role={user.role} />}
         </div>
-        <DropdownMenuSeparator className="my-1 bg-brand-border" />
+        <DropdownMenuSeparator className="my-1 bg-border" />
         {getAccountLinks(user.role).map(({ href, label, icon: Icon }) => (
           <DropdownMenuItem
             key={href}
@@ -140,7 +140,7 @@ export function UserMenu({ user }: { user: NavUser }) {
             {label}
           </DropdownMenuItem>
         ))}
-        <DropdownMenuSeparator className="my-1 bg-brand-border" />
+        <DropdownMenuSeparator className="my-1 bg-border" />
         <DropdownMenuItem
           variant="destructive"
           onClick={signOut}
@@ -172,10 +172,10 @@ export function MobileAccount({
       <div className="flex items-center gap-3">
         <UserAvatar user={user} className="size-11" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] font-semibold text-brand-midnight">
+          <p className="truncate text-[15px] font-semibold text-foreground">
             {user.name}
           </p>
-          <p className="truncate text-sm text-brand-steel">{user.email}</p>
+          <p className="truncate text-sm text-muted-foreground">{user.email}</p>
         </div>
         {user.role && <RoleBadge role={user.role} />}
       </div>
@@ -186,7 +186,7 @@ export function MobileAccount({
             href={href}
             onClick={onNavigate}
             className={cn(
-              "flex h-12 items-center gap-3 rounded-lg px-3 text-[15px] font-semibold text-brand-midnight transition-colors duration-150 hover:bg-brand-tint",
+              "flex h-12 items-center gap-3 rounded-lg px-3 text-[15px] font-semibold text-foreground transition-colors duration-150 hover:bg-accent",
               focusRing
             )}
           >
@@ -202,7 +202,7 @@ export function MobileAccount({
           await signOut()
         }}
         className={cn(
-          "inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border-[1.5px] border-destructive/40 bg-white px-6 text-[15px] font-semibold text-destructive transition-colors duration-150 hover:bg-destructive/10",
+          "inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border-[1.5px] border-destructive/40 bg-card px-6 text-[15px] font-semibold text-destructive transition-colors duration-150 hover:bg-destructive/10",
           focusRing
         )}
       >

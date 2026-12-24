@@ -52,7 +52,7 @@ export function ReviewComment({
             event.stopPropagation()
             setOpen(!open)
           }}
-          className="rounded-sm text-sm font-semibold text-brand-teal underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-teal"
+          className="rounded-sm text-sm font-semibold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
         >
           {open ? "Show less" : "Read more"}
         </button>

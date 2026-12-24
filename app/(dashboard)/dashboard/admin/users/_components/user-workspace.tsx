@@ -20,7 +20,7 @@ export function UserWorkspace({
     users.find((user) => user.id === selectedId) ?? users[0] ?? null
 
   return (
-    <div className="grid items-stretch gap-5 xl:grid-cols-[1fr_380px]">
+    <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-[1fr_380px]">
       <UserTable
         users={users}
         pagination={pagination}

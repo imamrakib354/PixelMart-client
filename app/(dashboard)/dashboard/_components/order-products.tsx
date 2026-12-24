@@ -15,15 +15,15 @@ export function OrderProducts({
           <ProductThumb
             key={product.id}
             src={product.image}
-            className="h-12 w-16 rounded-lg shadow-sm ring-2 ring-white"
+            className="h-12 w-16 rounded-lg shadow-sm ring-2 ring-card"
             style={{ zIndex: 2 - index }}
           />
         ))}
       </span>
-      <span className="min-w-0 font-bold text-brand-midnight">
+      <span className="min-w-0 font-bold text-foreground">
         {first.name}
         {rest.length > 0 && (
-          <span className="ml-1.5 rounded-full bg-brand-tint px-2 py-0.5 text-sm font-bold text-brand-teal-hover">
+          <span className="ml-1.5 rounded-full bg-accent px-2 py-0.5 text-sm font-bold text-accent-foreground">
             +{rest.length}
           </span>
         )}

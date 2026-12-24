@@ -25,11 +25,11 @@ export function GatewayOption({
       className={cn(
         "rounded-2xl border-2 transition-colors",
         selected
-          ? "border-brand-teal bg-brand-tint/50"
-          : "border-brand-border bg-white hover:border-brand-teal/50"
+          ? "border-primary bg-accent/50"
+          : "border-border bg-card hover:border-primary/50"
       )}
     >
-      <label className="flex cursor-pointer items-center gap-3.5 rounded-2xl px-4 py-4 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-teal sm:px-5">
+      <label className="flex cursor-pointer items-center gap-3.5 rounded-2xl px-4 py-4 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring sm:px-5">
         <input
           type="radio"
           name="gateway"
@@ -41,17 +41,17 @@ export function GatewayOption({
         <span
           aria-hidden="true"
           className={cn(
-            "flex size-5 shrink-0 items-center justify-center rounded-full border-2 bg-white",
-            selected ? "border-brand-teal" : "border-brand-steel/50"
+            "flex size-5 shrink-0 items-center justify-center rounded-full border-2 bg-card",
+            selected ? "border-primary" : "border-muted-foreground/50"
           )}
         >
-          {selected && <span className="size-2.5 rounded-full bg-brand-teal" />}
+          {selected && <span className="size-2.5 rounded-full bg-primary" />}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-lg font-extrabold text-brand-midnight">
+          <span className="block font-display text-lg font-extrabold text-foreground">
             {name}
           </span>
-          <span className="flex items-center gap-2 text-[15px] text-brand-steel">
+          <span className="flex items-center gap-2 text-[15px] text-muted-foreground">
             <Icon className="size-4 shrink-0" />
             {description}
           </span>

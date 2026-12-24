@@ -19,7 +19,7 @@ export function BillingField({
     <div className={className}>
       <label
         htmlFor={`billing-${name}`}
-        className="text-sm font-bold text-brand-midnight"
+        className="text-sm font-bold text-foreground"
       >
         {label}
       </label>
@@ -29,15 +29,15 @@ export function BillingField({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          "mt-1.5 h-12 w-full rounded-xl border bg-white px-4 text-base text-brand-midnight outline-none placeholder:text-brand-steel/70 focus-visible:ring-3",
+          "mt-1.5 h-12 w-full rounded-xl border bg-field px-4 text-base text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-3",
           error
-            ? "border-red-400 focus-visible:ring-red-200"
-            : "border-brand-border focus-visible:border-brand-teal focus-visible:ring-brand-teal/20"
+            ? "border-destructive focus-visible:ring-destructive-border"
+            : "border-input focus-visible:border-primary focus-visible:ring-ring/20"
         )}
         {...inputProps}
       />
       {error && (
-        <p id={errorId} className="mt-1.5 text-sm text-red-600">
+        <p id={errorId} className="mt-1.5 text-sm text-destructive">
           {error}
         </p>
       )}

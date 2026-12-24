@@ -32,27 +32,27 @@ export function RatingBars({
               aria-current={selected ? "true" : undefined}
               aria-label={`${stars} stars: ${count} reviews`}
               className={cn(
-                "flex w-full items-center gap-3 rounded-lg px-2 py-1 text-sm outline-none hover:bg-brand-porcelain focus-visible:ring-2 focus-visible:ring-brand-teal",
-                selected && "bg-brand-tint hover:bg-brand-tint"
+                "flex w-full items-center gap-3 rounded-lg px-2 py-1 text-sm outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring",
+                selected && "bg-accent hover:bg-accent"
               )}
             >
-              <span className="flex w-8 shrink-0 items-center gap-1 font-semibold text-brand-midnight">
+              <span className="flex w-8 shrink-0 items-center gap-1 font-semibold text-foreground">
                 {stars}
                 <StarIcon
                   aria-hidden="true"
-                  className="size-3.5 fill-brand-rating text-brand-rating"
+                  className="size-3.5 fill-rating text-rating"
                 />
               </span>
               <span
                 aria-hidden="true"
-                className="h-2.5 flex-1 overflow-hidden rounded-full bg-brand-border/60"
+                className="h-2.5 flex-1 overflow-hidden rounded-full bg-border/60"
               >
                 <span
-                  className="block h-full rounded-full bg-brand-teal"
+                  className="block h-full rounded-full bg-primary"
                   style={{ width: `${percent}%` }}
                 />
               </span>
-              <span className="w-9 shrink-0 text-right text-brand-steel tabular-nums">
+              <span className="w-9 shrink-0 text-right text-muted-foreground tabular-nums">
                 {percent}%
               </span>
             </Link>

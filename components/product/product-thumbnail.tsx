@@ -27,7 +27,7 @@ export function ProductThumbnail({
   className,
 }: ProductThumbnailProps) {
   return (
-    <div className={cn("overflow-hidden bg-brand-tint", className)}>
+    <div className={cn("overflow-hidden bg-accent", className)}>
       <HoverZoom scale={1.03} className="absolute inset-0">
         <Image
           src={image.url}
