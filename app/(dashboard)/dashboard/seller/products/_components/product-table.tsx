@@ -13,7 +13,7 @@ import { StatusPill } from "../../../_components/status-pill"
 import { TablePagination } from "../../../_components/table-pagination"
 import { formatBdt, formatDate } from "@/lib/format"
 import type { Pagination } from "@/lib/types/orderTypes"
-import type { SellerProduct } from "@/lib/types/productTypes"
+import type { Category, SellerProduct } from "@/lib/types/productTypes"
 import { cn } from "@/lib/utils"
 
 function PriceCell({ product }: { product: SellerProduct }) {
@@ -34,28 +34,29 @@ function PriceCell({ product }: { product: SellerProduct }) {
 function RatingCell({ product }: { product: SellerProduct }) {
   if (product.totalReviews === 0) {
     return (
-      <span className="whitespace-nowrap text-muted-foreground">No reviews</span>
+      <span className="whitespace-nowrap text-muted-foreground">
+        No reviews
+      </span>
     )
   }
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-      <StarIcon
-        aria-hidden="true"
-        className="size-4 fill-rating text-rating"
-      />
+      <StarIcon aria-hidden="true" className="size-4 fill-rating text-rating" />
       <span className="font-semibold">{product.averageRating.toFixed(1)}</span>
       <span className="text-muted-foreground">({product.totalReviews})</span>
     </span>
   )
 }
 
-/** The seller's products table with status, sales, rating and the row menu. */
+/** The seller's products table with status, sales, rating and the action buttons. */
 export function ProductTable({
   products,
+  categories,
   pagination,
   hasProducts,
 }: {
   products: SellerProduct[]
+  categories: Category[]
   pagination: Pagination
   /** The seller has at least one product, whatever the filters. */
   hasProducts: boolean
@@ -66,14 +67,11 @@ export function ProductTable({
       className={cn(cardClass, "flex flex-col overflow-hidden")}
     >
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[960px] border-collapse">
+        <table className="w-full min-w-[860px] border-collapse">
           <thead className="border-b border-border bg-surface/60">
             <tr>
               <th scope="col" className={thClass}>
                 Product name
-              </th>
-              <th scope="col" className={thClass}>
-                Category
               </th>
               <th scope="col" className={thClass}>
                 Price
@@ -99,7 +97,7 @@ export function ProductTable({
             {products.length === 0 && (
               <tr>
                 <td
-                  colSpan={8}
+                  colSpan={7}
                   className="px-4 py-12 text-center text-muted-foreground"
                 >
                   {hasProducts
@@ -128,14 +126,14 @@ export function ProductTable({
                     />
                     <div className="min-w-0">
                       <p className="font-bold">{product.name}</p>
-                      <p className="mt-0.5 inline-flex rounded-md bg-surface px-2 py-0.5 text-xs font-bold tracking-wide text-muted-foreground">
-                        {product.fileType.toUpperCase()}
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+                        <span className="rounded-md bg-surface px-2 py-0.5 text-xs font-bold tracking-wide">
+                          {product.fileType.toUpperCase()}
+                        </span>
+                        {product.categoryName}
                       </p>
                     </div>
                   </div>
-                </td>
-                <td className={cn(tdClass, "whitespace-nowrap")}>
-                  {product.categoryName}
                 </td>
                 <td className={tdClass}>
                   <PriceCell product={product} />
@@ -157,7 +155,10 @@ export function ProductTable({
                       {statusLabels[product.status]}
                     </StatusPill>
                     {product.status === "rejected" && (
-                      <RejectionReasonButton product={product} />
+                      <RejectionReasonButton
+                        product={product}
+                        categories={categories}
+                      />
                     )}
                     {product.status === "pending" && (
                       <span className="text-sm text-muted-foreground">
@@ -170,7 +171,7 @@ export function ProductTable({
                   {formatDate(product.createdAt)}
                 </td>
                 <td className={cn(tdClass, "text-right")}>
-                  <ProductActions product={product} />
+                  <ProductActions product={product} categories={categories} />
                 </td>
               </tr>
             ))}
@@ -184,9 +185,8 @@ export function ProductTable({
           className="mt-0.5 size-5 shrink-0 text-primary"
         />
         <p>
-          Changing the price, description, images or file of an approved product
-          sends it back to <strong>Pending</strong> until an admin approves it
-          again.
+          Editing a product sends it back to <strong>Pending</strong> until an
+          admin approves it again.
         </p>
       </div>
 

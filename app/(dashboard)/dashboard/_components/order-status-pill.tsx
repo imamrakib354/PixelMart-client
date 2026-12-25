@@ -1,20 +1,19 @@
-import {
-  BanIcon,
-  CheckCircle2Icon,
-  CircleAlertIcon,
-  LoaderIcon,
-  XCircleIcon,
-} from "lucide-react"
-
 import { StatusPill } from "./status-pill"
 import { orderStatusLabels, type OrderStatus } from "../_lib/order-status"
+import {
+  PixelAlert,
+  PixelBan,
+  PixelCheck,
+  PixelCross,
+  PixelWaiting,
+} from "@/components/icons/pixel-icons"
 
 const styles = {
-  completed: { tone: "green", icon: CheckCircle2Icon },
-  pending: { tone: "amber", icon: LoaderIcon },
-  failed: { tone: "red", icon: XCircleIcon },
-  cancelled: { tone: "red", icon: BanIcon },
-  review: { tone: "amber", icon: CircleAlertIcon },
+  completed: { tone: "green", icon: PixelCheck },
+  pending: { tone: "amber", icon: PixelWaiting },
+  failed: { tone: "red", icon: PixelCross },
+  cancelled: { tone: "red", icon: PixelBan },
+  review: { tone: "amber", icon: PixelAlert },
 } as const
 
 /** Pill for an order status. */

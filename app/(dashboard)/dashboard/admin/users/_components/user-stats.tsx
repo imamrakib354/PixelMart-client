@@ -1,6 +1,9 @@
-import { BanIcon, UsersIcon } from "lucide-react"
-
-import { cardClass } from "../../../_components/dashboard-styles"
+import { cardClass, iconClass } from "../../../_components/dashboard-styles"
+import {
+  PixelBan,
+  PixelCheck,
+  PixelUsers,
+} from "@/components/icons/pixel-icons"
 import { formatCount } from "@/lib/format"
 import type { AdminUsersResult } from "@/lib/types/adminTypes"
 
@@ -10,20 +13,17 @@ export function UserStats({ stats }: { stats: AdminUsersResult["stats"] }) {
     {
       label: "Total users",
       value: stats.totalUsers,
-      icon: UsersIcon,
-      tone: "bg-accent text-primary",
+      icon: PixelUsers,
     },
     {
       label: "Active",
       value: stats.activeUsers,
-      icon: UsersIcon,
-      tone: "bg-success-surface text-success",
+      icon: PixelCheck,
     },
     {
       label: "Blocked",
       value: stats.blockedUsers,
-      icon: BanIcon,
-      tone: "bg-destructive-surface text-destructive",
+      icon: PixelBan,
     },
   ]
 
@@ -31,13 +31,12 @@ export function UserStats({ stats }: { stats: AdminUsersResult["stats"] }) {
     <dl
       className={`${cardClass} grid divide-border sm:grid-cols-3 sm:divide-x`}
     >
-      {items.map(({ label, value, icon: Icon, tone }) => (
+      {items.map(({ label, value, icon: Icon }) => (
         <div key={label} className="flex items-center gap-4 px-6 py-5">
-          <span
-            className={`inline-flex size-14 items-center justify-center rounded-full ${tone}`}
-          >
-            <Icon aria-hidden="true" className="size-7" />
-          </span>
+          <Icon
+            aria-hidden="true"
+            className={`size-12 shrink-0 ${iconClass}`}
+          />
           <div>
             <dt className="text-base text-foreground">{label}</dt>
             <dd className="font-display text-4xl font-extrabold text-foreground">

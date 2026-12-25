@@ -1,7 +1,9 @@
 import Link from "next/link"
-import { PencilIcon, ShieldAlertIcon, Trash2Icon } from "lucide-react"
+import { ShieldAlertIcon } from "lucide-react"
 
+import { iconClass } from "../../../_components/dashboard-styles"
 import { ProductThumb } from "../../../_components/product-thumb"
+import { PixelDelete, PixelEdit } from "@/components/icons/pixel-icons"
 import { ReviewComment } from "@/components/product/review-comment"
 import { Stars } from "@/components/product/stars"
 import { formatDate } from "@/lib/format"
@@ -96,9 +98,12 @@ export function MyReviewItem({
               type="button"
               disabled={busy}
               onClick={onEdit}
-              className="inline-flex h-10 items-center gap-2 rounded-lg px-3 text-[15px] font-semibold text-accent-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+              className="group/icon inline-flex h-10 items-center gap-2 rounded-lg px-3 text-[15px] font-semibold text-accent-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
             >
-              <PencilIcon aria-hidden="true" className="size-4.5" />
+              <PixelEdit
+                aria-hidden="true"
+                className={cn("size-5", iconClass)}
+              />
               Edit
             </button>
             <span aria-hidden="true" className="h-5 w-px bg-border" />
@@ -106,9 +111,9 @@ export function MyReviewItem({
               type="button"
               disabled={busy}
               onClick={onDelete}
-              className="inline-flex h-10 items-center gap-2 rounded-lg px-3 text-[15px] font-semibold text-destructive outline-none hover:bg-destructive-surface focus-visible:ring-2 focus-visible:ring-destructive disabled:opacity-60"
+              className="group/icon inline-flex h-10 items-center gap-2 rounded-lg px-3 text-[15px] font-semibold text-destructive outline-none hover:bg-destructive-surface focus-visible:ring-2 focus-visible:ring-destructive disabled:opacity-60"
             >
-              <Trash2Icon aria-hidden="true" className="size-4.5" />
+              <PixelDelete aria-hidden="true" className="size-5" />
               Delete
             </button>
           </div>

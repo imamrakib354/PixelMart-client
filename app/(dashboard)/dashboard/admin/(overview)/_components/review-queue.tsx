@@ -154,7 +154,7 @@ export function ReviewQueue({
             ? "/dashboard/admin/products?status=pending"
             : "/dashboard/admin/sellers?status=pending"
         }
-        className="mt-3 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 font-bold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="mt-3 inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         {tab === "products" ? "Review products" : "Review applications"}
         <ArrowRightIcon aria-hidden="true" className="size-5" />

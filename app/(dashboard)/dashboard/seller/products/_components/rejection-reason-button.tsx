@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { MessageSquareWarningIcon, PencilLineIcon, XIcon } from "lucide-react"
-import { toast } from "react-toastify"
 
+import { EditProductDialog } from "./edit-product-dialog"
 import { ProductThumb } from "../../../_components/product-thumb"
 import {
   Dialog,
@@ -13,20 +13,23 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import type { SellerProduct } from "@/lib/types/productTypes"
+import type { Category, SellerProduct } from "@/lib/types/productTypes"
 import { cn } from "@/lib/utils"
 
 /** "View reason" button that opens the admin's feedback for a rejected product. */
 export function RejectionReasonButton({
   product,
+  categories,
   className,
   children = "View reason",
 }: {
   product: SellerProduct
+  categories: Category[]
   className?: string
   children?: React.ReactNode
 }) {
   const [open, setOpen] = useState(false)
+  const [editing, setEditing] = useState(false)
 
   return (
     <>
@@ -97,13 +100,16 @@ export function RejectionReasonButton({
           </p>
 
           <div className="flex flex-wrap justify-end gap-3">
-            <DialogClose className="h-11 rounded-xl border border-border bg-card px-5 text-base font-semibold text-foreground hover:bg-hover">
+            <DialogClose className="h-11 rounded-lg border border-border bg-card px-5 text-base font-semibold text-foreground hover:bg-hover">
               Close
             </DialogClose>
             <button
               type="button"
-              onClick={() => toast.info("Editing will be available soon.")}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-base font-semibold text-primary-foreground hover:bg-primary-hover"
+              onClick={() => {
+                setOpen(false)
+                setEditing(true)
+              }}
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground hover:bg-primary-hover"
             >
               <PencilLineIcon aria-hidden="true" className="size-5" />
               Edit and resubmit
@@ -111,6 +117,13 @@ export function RejectionReasonButton({
           </div>
         </DialogContent>
       </Dialog>
+
+      <EditProductDialog
+        product={product}
+        categories={categories}
+        open={editing}
+        onOpenChange={setEditing}
+      />
     </>
   )
 }

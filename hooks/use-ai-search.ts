@@ -7,8 +7,8 @@ import { getRecommendations } from "@/lib/actions/ai"
 import { saveAiSearch } from "@/lib/ai-search"
 
 /**
- * The only product search of the public site, used by the homepage hero and Explore. The text goes
- * to the AI and its suggestions open on Explore (`?ai=<id>`). An empty search opens the
+ * The AI product search, used by the homepage hero and Explore (the plain keyword search is
+ * `/products?search=…`). The text goes to the AI and its suggestions open on Explore (`?ai=<id>`). An empty search opens the
  * recommended products instead.
  */
 export function useAiSearch() {

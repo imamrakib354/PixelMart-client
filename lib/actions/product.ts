@@ -38,7 +38,7 @@ export async function getCategories(): Promise<Category[]> {
  * The API does all searching, filtering, sorting and paging; empty values are not sent.
  */
 export async function getPublicProducts(
-  query: Partial<PublicProductsQuery>,
+  query: Partial<PublicProductsQuery> & { seller?: string },
   limit = 9
 ): Promise<ActionResult<PublicProductsResult>> {
   const params = new URLSearchParams()
@@ -167,4 +167,45 @@ export async function createProduct(
   } catch {
     return { error: NETWORK_ERROR }
   }
+}
+
+/** Sends a change to one of the seller's own products. The API checks that it is theirs. */
+async function changeProduct(
+  path: string,
+  method: "PATCH" | "DELETE",
+  payload?: ProductPayload
+): Promise<ActionResult<{ message: string }>> {
+  try {
+    const response = await apiFetch(`/products/${path}`, {
+      method,
+      ...(payload ? { body: JSON.stringify(payload) } : {}),
+    })
+    const data = await response.json().catch(() => null)
+    if (!response.ok) {
+      return { error: data?.message ?? "Could not change the product." }
+    }
+    return { message: data.message }
+  } catch {
+    return { error: NETWORK_ERROR }
+  }
+}
+
+/** Saves an edited product (PATCH /products/:id). It becomes pending again. */
+export async function updateProduct(id: string, payload: ProductPayload) {
+  return changeProduct(encodeURIComponent(id), "PATCH", payload)
+}
+
+/** Hides a product from the marketplace (PATCH /products/:id/archive). */
+export async function archiveProduct(id: string) {
+  return changeProduct(`${encodeURIComponent(id)}/archive`, "PATCH")
+}
+
+/** Puts an archived product back as it was (PATCH /products/:id/unarchive). */
+export async function unarchiveProduct(id: string) {
+  return changeProduct(`${encodeURIComponent(id)}/unarchive`, "PATCH")
+}
+
+/** Deletes a product that has no orders (DELETE /products/:id). */
+export async function deleteProduct(id: string) {
+  return changeProduct(encodeURIComponent(id), "DELETE")
 }

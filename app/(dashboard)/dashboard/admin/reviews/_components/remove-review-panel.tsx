@@ -98,10 +98,7 @@ export function RemoveReviewPanel({
             ["Reviews", reviewer.reviews],
             ["Removed", reviewer.removed],
           ].map(([label, value]) => (
-            <div
-              key={label}
-              className="rounded-lg border border-border py-2"
-            >
+            <div key={label} className="rounded-lg border border-border py-2">
               <dd className="font-display text-xl font-extrabold text-foreground">
                 {value}
               </dd>
@@ -146,7 +143,8 @@ export function RemoveReviewPanel({
             htmlFor="removal-reason"
             className="block text-[15px] font-bold text-foreground"
           >
-            Moderation reason <span className="text-destructive">(required)</span>
+            Moderation reason{" "}
+            <span className="text-destructive">(required)</span>
           </label>
           <div className="flex flex-wrap gap-1.5">
             {reviewRules.map((rule) => (
@@ -181,7 +179,7 @@ export function RemoveReviewPanel({
           <button
             type="submit"
             disabled={busy || !reason.trim()}
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-destructive-solid font-bold text-white outline-none hover:bg-destructive-solid-hover focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-destructive-border"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-destructive-solid font-semibold text-white outline-none hover:bg-destructive-solid-hover focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-destructive-border"
           >
             <Trash2Icon aria-hidden="true" className="size-4.5" />
             {busy ? "Removing..." : "Remove review"}

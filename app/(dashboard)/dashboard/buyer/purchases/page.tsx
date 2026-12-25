@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { BoxesIcon, ClockIcon, ShoppingBagIcon, WalletIcon } from "lucide-react"
 
 import { PurchaseFilters } from "./_components/purchase-filters"
 import { PurchasesTable } from "./_components/purchases-table"
@@ -12,6 +11,12 @@ import {
   redirectPastEnd,
   type PageSearchParams,
 } from "../../_lib/list-params"
+import {
+  PixelClock,
+  PixelProduct,
+  PixelReceipt,
+  PixelWallet,
+} from "@/components/icons/pixel-icons"
 import { getMyOrders } from "@/lib/actions/orders"
 import { formatBdt, formatCount } from "@/lib/format"
 
@@ -64,26 +69,22 @@ export default async function BuyerPurchasesPage({
           {
             label: "Orders",
             value: formatCount(stats.orders),
-            icon: ShoppingBagIcon,
-            tone: "teal",
+            icon: PixelReceipt,
           },
           {
             label: "Products owned",
             value: formatCount(stats.productsOwned),
-            icon: BoxesIcon,
-            tone: "violet",
+            icon: PixelProduct,
           },
           {
             label: "Total spent",
             value: formatBdt(stats.totalSpentPaisa),
-            icon: WalletIcon,
-            tone: "green",
+            icon: PixelWallet,
           },
           {
             label: "Awaiting payment",
             value: formatCount(stats.awaitingPayment),
-            icon: ClockIcon,
-            tone: "orange",
+            icon: PixelClock,
             note: "Not verified yet",
           },
         ]}

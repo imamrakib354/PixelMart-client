@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { CoinsIcon, PackageIcon, StarIcon } from "lucide-react"
 
 import { LoadError } from "../../_components/load-error"
 import { ProfileBadge } from "../../_components/profile/profile-badge"
@@ -12,6 +11,11 @@ import {
 import { StatStrip } from "../../_components/stat-strip"
 import { UpdateProfileDialog } from "../../_components/profile/update-profile-dialog"
 import { requireRole } from "../../_lib/require-role"
+import {
+  PixelBag,
+  PixelReview,
+  PixelWallet,
+} from "@/components/icons/pixel-icons"
 import { getBuyerDashboard } from "@/lib/actions/dashboard"
 import { getMyProfile } from "@/lib/actions/profile"
 import { formatBdt, formatCount, formatDate } from "@/lib/format"
@@ -44,20 +48,17 @@ export default async function BuyerProfilePage() {
             {
               label: "Purchases",
               value: formatCount(data.stats.purchases),
-              icon: PackageIcon,
-              tone: "teal",
+              icon: PixelBag,
             },
             {
               label: "Total spent",
               value: formatBdt(data.stats.spentPaisa),
-              icon: CoinsIcon,
-              tone: "violet",
+              icon: PixelWallet,
             },
             {
               label: "Reviews",
               value: formatCount(data.stats.publishedReviews),
-              icon: StarIcon,
-              tone: "orange",
+              icon: PixelReview,
             },
           ]}
         />

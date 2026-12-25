@@ -149,9 +149,7 @@ export function AskForm({
         )}
         {pending && (
           <div className="mt-4">
-            <p className="font-semibold break-words text-primary">
-              {pending}
-            </p>
+            <p className="font-semibold break-words text-primary">{pending}</p>
             <p className="mt-1.5 text-lg text-muted-foreground">
               Finding your answer…
             </p>

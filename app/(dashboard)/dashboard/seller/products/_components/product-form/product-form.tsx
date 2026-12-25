@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "react-toastify"
 
-import { AddProductFooter } from "./add-product-footer"
+import { FormFooter } from "./form-footer"
 import { PricingCard } from "./pricing-card"
 import { ProductFileCard } from "./product-file-card"
 import { ProductImagesCard, type PickedImage } from "./product-images-card"
@@ -12,6 +12,7 @@ import { ProductInformationCard } from "./product-information-card"
 import {
   createProduct,
   getProductUploadUrl,
+  updateProduct,
   uploadProductImage,
 } from "@/lib/actions/product"
 import {
@@ -19,41 +20,73 @@ import {
   MAX_PRODUCT_FILE_BYTES,
 } from "@/lib/data/product-file-types"
 import { PRODUCT_BUCKET, supabase } from "@/lib/supabase-client"
-import type { Category } from "@/lib/types/productTypes"
+import type { Category, SellerProduct } from "@/lib/types/productTypes"
+import { cn } from "@/lib/utils"
+import { isHttpsUrl } from "@/lib/validation"
 
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"]
 
-function isHttpsUrl(value: string) {
-  try {
-    return new URL(value).protocol === "https:"
-  } catch {
-    return false
-  }
-}
-
-function imageError(file: File) {
+// Saved images have no file, so there is nothing to check.
+function imageError(file?: File) {
+  if (!file) return null
   if (!IMAGE_TYPES.includes(file.type))
     return "Images must be JPG, PNG or WebP."
   if (file.size > MAX_IMAGE_BYTES) return "Each image must be 2MB or smaller."
   return null
 }
 
-/** Add Product form: validates, uploads images and the product file, then saves the product as pending. */
-export function AddProductForm({ categories }: { categories: Category[] }) {
+/**
+ * The form for a new product, and for editing one (`product`): then every field starts with the
+ * saved value. New images and a new file are uploaded first; the product is saved as pending.
+ */
+export function ProductForm({
+  categories,
+  product,
+  onSaved,
+}: {
+  categories: Category[]
+  product?: SellerProduct
+  /** Closes the edit dialog. */
+  onSaved?: () => void
+}) {
   const router = useRouter()
   const [submitting, setSubmitting] = useState(false)
-  const [tags, setTags] = useState<string[]>([])
-  const [thumbnail, setThumbnail] = useState<PickedImage | null>(null)
-  const [previews, setPreviews] = useState<PickedImage[]>([])
+  const [tags, setTags] = useState<string[]>(product?.tags ?? [])
+  const [thumbnail, setThumbnail] = useState<PickedImage | null>(
+    product ? { preview: product.thumbnailUrl } : null
+  )
+  const [previews, setPreviews] = useState<PickedImage[]>(
+    product?.previewImages.map((preview) => ({ preview })) ?? []
+  )
   const [productFile, setProductFile] = useState<File | null>(null)
 
-  async function uploadImage(file: File) {
+  // Returns the address of an image: saved images already have one, new files are uploaded.
+  async function uploadImage(image: PickedImage) {
+    if (!image.file) return image.preview
     const body = new FormData()
-    body.append("image", file)
+    body.append("image", image.file)
     const result = await uploadProductImage(body)
     if (result.error !== undefined) throw new Error(result.error)
     return result.url
+  }
+
+  // One-time permission, then the file goes straight from the browser to the private bucket.
+  async function uploadProductFile(file: File) {
+    const permission = await getProductUploadUrl({
+      fileName: file.name,
+      fileSize: file.size,
+      mimeType: file.type,
+    })
+    if (permission.error !== undefined) throw new Error(permission.error)
+
+    const { error } = await supabase.storage
+      .from(PRODUCT_BUCKET)
+      .uploadToSignedUrl(permission.storageKey, permission.token, file, {
+        contentType: permission.contentType,
+      })
+    if (error) throw new Error(error.message)
+    return { storageKey: permission.storageKey, fileName: file.name }
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -100,7 +133,9 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
                                 .find(Boolean) ??
                                 null) ||
                               (!productFile
-                                ? "Add the product file."
+                                ? product
+                                  ? null
+                                  : "Add the product file."
                                 : !fileTypeFromName(productFile.name)
                                   ? "The product file must be a ZIP, PDF, FIG, PSD or PPTX file."
                                   : productFile.size === 0
@@ -112,39 +147,22 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
       toast.error(problem)
       return
     }
-    if (!productFile) return
 
     setSubmitting(true)
     try {
-      // 1-2. Images go to ImgBB one at a time through the server.
+      // Images go to ImgBB one at a time through the server.
       const thumbnailUrl = thumbnail
-        ? await uploadImage(thumbnail.file)
+        ? await uploadImage(thumbnail)
         : thumbnailLink
       const previewImages: string[] = []
       for (const preview of previews) {
-        previewImages.push(await uploadImage(preview.file))
+        previewImages.push(await uploadImage(preview))
       }
 
-      // 3. One-time permission, then the file goes straight from the browser to the private bucket.
-      const permission = await getProductUploadUrl({
-        fileName: productFile.name,
-        fileSize: productFile.size,
-        mimeType: productFile.type,
-      })
-      if (permission.error !== undefined) throw new Error(permission.error)
+      const newFile = productFile ? await uploadProductFile(productFile) : {}
 
-      const { error } = await supabase.storage
-        .from(PRODUCT_BUCKET)
-        .uploadToSignedUrl(
-          permission.storageKey,
-          permission.token,
-          productFile,
-          { contentType: permission.contentType }
-        )
-      if (error) throw new Error(error.message)
-
-      // 4. Save the product (the API sets seller and pending status).
-      const result = await createProduct({
+      // The API sets the seller and the pending status.
+      const payload = {
         categoryId,
         name,
         shortDescription,
@@ -156,16 +174,24 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
           ? { discountPricePaisa: Math.round(discountPrice * 100) }
           : {}),
         tags,
-        storageKey: permission.storageKey,
-        fileName: productFile.name,
-      })
+        ...newFile,
+      }
+      const result = product
+        ? await updateProduct(product.id, payload)
+        : await createProduct(payload)
       if (result.error !== undefined) throw new Error(result.error)
 
-      toast.success("Product submitted! It is pending admin approval.")
-      router.push("/dashboard/seller/products")
+      if (product) {
+        toast.success("Product updated! It is pending admin approval.")
+        onSaved?.()
+        router.refresh()
+      } else {
+        toast.success("Product submitted! It is pending admin approval.")
+        router.push("/dashboard/seller/products")
+      }
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Could not submit the product."
+        error instanceof Error ? error.message : "Could not save the product."
       )
       setSubmitting(false)
     }
@@ -173,19 +199,28 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
 
   return (
     <form
-      aria-label="Add digital product"
+      aria-label={product ? "Edit product" : "Add digital product"}
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5"
+      className={product ? "flex min-h-0 flex-col" : "space-y-5"}
     >
-      <div className="grid items-start gap-5 xl:grid-cols-[1.15fr_1fr]">
+      {/* In the edit dialog only the fields scroll, so the buttons stay in view. */}
+      <div
+        className={cn(
+          "grid grid-cols-1 items-start gap-5",
+          product
+            ? "min-h-0 overflow-y-auto p-4 sm:p-6 lg:grid-cols-2"
+            : "xl:grid-cols-[1.15fr_1fr]"
+        )}
+      >
         <div className="space-y-5">
           <ProductInformationCard
             categories={categories}
+            product={product}
             tags={tags}
             onTagsChange={setTags}
           />
-          <PricingCard />
+          <PricingCard product={product} />
         </div>
         <div className="space-y-5">
           <ProductImagesCard
@@ -194,10 +229,14 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
             previews={previews}
             onPreviewsChange={setPreviews}
           />
-          <ProductFileCard file={productFile} onFileChange={setProductFile} />
+          <ProductFileCard
+            file={productFile}
+            onFileChange={setProductFile}
+            product={product}
+          />
         </div>
       </div>
-      <AddProductFooter submitting={submitting} />
+      <FormFooter submitting={submitting} editing={!!product} />
     </form>
   )
 }

@@ -27,7 +27,7 @@ export function CheckoutNotice({
         <p className="mt-2 text-muted-foreground">{message}</p>
         <Link
           href={href}
-          className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 font-bold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="mt-6 inline-flex h-12 items-center gap-2 rounded-lg bg-primary px-6 font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           {linkLabel}
           <ArrowRightIcon aria-hidden="true" className="size-5" />

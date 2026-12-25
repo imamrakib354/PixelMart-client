@@ -114,13 +114,13 @@ export function MobileFilters({
             <button
               type="button"
               onClick={handleClear}
-              className="h-12 flex-1 rounded-xl border border-border text-[15px] font-semibold text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-12 flex-1 rounded-lg border border-border text-base font-semibold text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
             >
               Clear all
             </button>
             <button
               type="submit"
-              className="h-12 flex-1 rounded-xl bg-primary text-[15px] font-semibold text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="h-12 flex-1 rounded-lg bg-primary text-base font-semibold text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Show results
             </button>

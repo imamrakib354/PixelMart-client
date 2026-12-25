@@ -8,3 +8,6 @@ export const thClass =
 
 /** Table body cell. */
 export const tdClass = "px-4 py-3 text-[15px] text-foreground"
+
+/** Colours of a pixel icon on a card. */
+export const iconClass = "pixel-bright text-primary dark:pixel-tint"

@@ -6,7 +6,7 @@ import { formatCount } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 const buttonClass =
-  "inline-flex size-11 items-center justify-center rounded-xl border text-[15px] font-semibold tabular-nums transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+  "inline-flex size-11 items-center justify-center rounded-lg border text-[15px] font-semibold tabular-nums transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 const idleClass =
   "border-border bg-card text-foreground hover:border-primary/50 hover:bg-accent"
 const disabledClass = "border-border bg-card text-muted-foreground/50"

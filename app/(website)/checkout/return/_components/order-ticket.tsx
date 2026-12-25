@@ -24,7 +24,7 @@ const gateways: Record<Gateway, { name: string; mark: string; badge: string }> =
   }
 
 const actionClass =
-  "inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-primary px-6 font-bold text-primary-foreground shadow-[0_10px_22px_-10px_rgb(0_124_121/0.8)] transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
+  "inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-lg bg-primary px-6 font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
 
 /** A half circle cut into each side of the card, like a torn ticket. */
 function Perforation() {

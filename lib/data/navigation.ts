@@ -39,6 +39,9 @@ export const footerLegalLinks: NavLink[] = [
 /** Placeholder contact details until the owner provides real ones. */
 export const placeholderContact = {
   email: "support@pixelmart.test",
+  phone: "+880 1XXX-XXXXXX",
+  address: "Dhaka, Bangladesh",
+  hours: "Sunday to Thursday, 10:00 to 18:00.",
 }
 
 /** Social profiles. URLs are placeholders (network home pages) until real ones exist. */

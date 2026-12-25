@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 
+import { iconClass } from "../../../_components/dashboard-styles"
 import {
   liftClass,
   panelClass,
@@ -31,10 +32,7 @@ export function QuickLinks() {
                 strongClass
               )}
             >
-              <Icon
-                aria-hidden="true"
-                className="size-5 text-primary"
-              />
+              <Icon aria-hidden="true" className={cn("size-6", iconClass)} />
               {label}
               <ArrowRightIcon
                 aria-hidden="true"

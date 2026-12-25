@@ -27,10 +27,13 @@ const COLLAPSED = 88
 export function DashboardShell({
   role,
   user,
+  cartCount = 0,
   children,
 }: {
   role: DashboardRole
   user: NavUser
+  /** Shown next to My Cart (buyers only). */
+  cartCount?: number
   children: React.ReactNode
 }) {
   const [collapsed, setCollapsed] = useState(false)
@@ -54,7 +57,12 @@ export function DashboardShell({
             transition={{ duration: duration.enter, ease }}
             className="sticky top-3 hidden h-[calc(100dvh-1.5rem)] shrink-0 overflow-hidden sm:top-4 sm:h-[calc(100dvh-2rem)] lg:block"
           >
-            <DashboardSidebar role={role} user={user} collapsed={collapsed} />
+            <DashboardSidebar
+              role={role}
+              user={user}
+              cartCount={cartCount}
+              collapsed={collapsed}
+            />
           </m.aside>
 
           <div className="flex min-h-[calc(100dvh-1.5rem)] min-w-0 flex-1 flex-col gap-4 sm:min-h-[calc(100dvh-2rem)]">
@@ -91,6 +99,7 @@ export function DashboardShell({
             <DashboardSidebar
               role={role}
               user={user}
+              cartCount={cartCount}
               variant="drawer"
               onNavigate={() => setDrawerOpen(false)}
             />

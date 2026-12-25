@@ -1,24 +1,25 @@
+import type { PixelIcon } from "@/components/icons/pixel-icon"
 import {
-  CoinsIcon,
-  CreditCardIcon,
-  FileUserIcon,
-  HouseIcon,
-  PackageIcon,
-  SquarePlusIcon,
-  ShoppingCartIcon,
-  StarIcon,
-  UserRoundIcon,
-  UsersIcon,
-  ChartNoAxesColumnIcon,
-  type LucideIcon,
-} from "lucide-react"
+  PixelAddProduct,
+  PixelApplication,
+  PixelBag,
+  PixelCard,
+  PixelCart,
+  PixelEarnings,
+  PixelOverview,
+  PixelProduct,
+  PixelReview,
+  PixelSales,
+  PixelUser,
+  PixelUsers,
+} from "@/components/icons/pixel-icons"
 
 export type DashboardRole = "buyer" | "seller" | "admin"
 
 export type DashboardNavItem = {
   label: string
   href: string
-  icon: LucideIcon
+  icon: PixelIcon
 }
 
 type DashboardNavigation = {
@@ -34,17 +35,22 @@ export const dashboardNavigation: Record<DashboardRole, DashboardNavigation> = {
     roleLabel: "Buyer",
     basePath: "/dashboard/buyer",
     items: [
-      { label: "Overview", href: "/dashboard/buyer", icon: HouseIcon },
+      { label: "Overview", href: "/dashboard/buyer", icon: PixelOverview },
       {
         label: "My Purchases",
         href: "/dashboard/buyer/purchases",
-        icon: ShoppingCartIcon,
+        icon: PixelBag,
       },
-      { label: "My Reviews", href: "/dashboard/buyer/reviews", icon: StarIcon },
+      { label: "My Cart", href: "/dashboard/buyer/cart", icon: PixelCart },
+      {
+        label: "My Reviews",
+        href: "/dashboard/buyer/reviews",
+        icon: PixelReview,
+      },
       {
         label: "My Profile",
         href: "/dashboard/buyer/profile",
-        icon: UserRoundIcon,
+        icon: PixelUser,
       },
     ],
   },
@@ -52,32 +58,36 @@ export const dashboardNavigation: Record<DashboardRole, DashboardNavigation> = {
     roleLabel: "Seller",
     basePath: "/dashboard/seller",
     items: [
-      { label: "Overview", href: "/dashboard/seller", icon: HouseIcon },
+      { label: "Overview", href: "/dashboard/seller", icon: PixelOverview },
       {
         label: "Add Product",
         href: "/dashboard/seller/products/add",
-        icon: SquarePlusIcon,
+        icon: PixelAddProduct,
       },
       {
         label: "My Products",
         href: "/dashboard/seller/products",
-        icon: PackageIcon,
+        icon: PixelProduct,
       },
       {
         label: "Sales",
         href: "/dashboard/seller/sales",
-        icon: ChartNoAxesColumnIcon,
+        icon: PixelSales,
       },
       {
         label: "Earnings",
         href: "/dashboard/seller/earnings",
-        icon: CoinsIcon,
+        icon: PixelEarnings,
       },
-      { label: "Reviews", href: "/dashboard/seller/reviews", icon: StarIcon },
+      {
+        label: "Reviews",
+        href: "/dashboard/seller/reviews",
+        icon: PixelReview,
+      },
       {
         label: "Seller Profile",
         href: "/dashboard/seller/profile",
-        icon: UserRoundIcon,
+        icon: PixelUser,
       },
     ],
   },
@@ -85,48 +95,44 @@ export const dashboardNavigation: Record<DashboardRole, DashboardNavigation> = {
     roleLabel: "Admin",
     basePath: "/dashboard/admin",
     items: [
-      { label: "Overview", href: "/dashboard/admin", icon: HouseIcon },
+      { label: "Overview", href: "/dashboard/admin", icon: PixelOverview },
       {
         label: "User Management",
         href: "/dashboard/admin/users",
-        icon: UsersIcon,
+        icon: PixelUsers,
       },
       {
         label: "Seller Applications",
         href: "/dashboard/admin/sellers",
-        icon: FileUserIcon,
+        icon: PixelApplication,
       },
       {
         label: "Product Management",
         href: "/dashboard/admin/products",
-        icon: PackageIcon,
+        icon: PixelProduct,
       },
       {
         label: "Order Management",
         href: "/dashboard/admin/orders",
-        icon: ShoppingCartIcon,
+        icon: PixelBag,
       },
       {
         label: "Payment Management",
         href: "/dashboard/admin/payments",
-        icon: CreditCardIcon,
+        icon: PixelCard,
       },
       {
         label: "Review Management",
         href: "/dashboard/admin/reviews",
-        icon: StarIcon,
+        icon: PixelReview,
       },
       {
         label: "My Profile",
         href: "/dashboard/admin/profile",
-        icon: UserRoundIcon,
+        icon: PixelUser,
       },
     ],
   },
-}
-
-export function isDashboardRole(value: unknown): value is DashboardRole {
-  return value === "buyer" || value === "seller" || value === "admin"
 }
 
 /**

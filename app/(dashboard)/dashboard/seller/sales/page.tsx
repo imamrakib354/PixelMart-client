@@ -1,11 +1,5 @@
 import type { Metadata } from "next"
-import {
-  CalendarDaysIcon,
-  CoinsIcon,
-  PackageIcon,
-  PercentIcon,
-  WalletIcon,
-} from "lucide-react"
+import { CalendarDaysIcon } from "lucide-react"
 
 import { SalesChart } from "./_components/sales-chart"
 import { SalesFilters } from "./_components/sales-filters"
@@ -24,6 +18,12 @@ import {
   today,
   type PageSearchParams,
 } from "../../_lib/list-params"
+import {
+  PixelEarnings,
+  PixelPercent,
+  PixelProduct,
+  PixelWallet,
+} from "@/components/icons/pixel-icons"
 import { getSellerSales } from "@/lib/actions/orders"
 import { formatBdt, formatCount } from "@/lib/format"
 
@@ -110,29 +110,25 @@ export default async function SellerSalesPage({
           {
             label: "Items sold",
             value: formatCount(summary.items),
-            icon: PackageIcon,
-            tone: "teal",
+            icon: PixelProduct,
             ...compare(summary.items, previous?.items, lastMonth),
           },
           {
             label: "Gross sales",
             value: formatBdt(summary.grossPaisa),
-            icon: CoinsIcon,
-            tone: "violet",
+            icon: PixelEarnings,
             ...compare(summary.grossPaisa, previous?.grossPaisa, lastMonth),
           },
           {
             label: "Commission",
             value: formatBdt(summary.commissionPaisa),
-            icon: PercentIcon,
-            tone: "orange",
+            icon: PixelPercent,
             note: "10% of each sale",
           },
           {
             label: "Net earnings",
             value: formatBdt(summary.earningsPaisa),
-            icon: WalletIcon,
-            tone: "green",
+            icon: PixelWallet,
             highlight: true,
             note: "90% is yours",
           },

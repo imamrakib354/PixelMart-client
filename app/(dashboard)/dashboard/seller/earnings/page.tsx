@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { CoinsIcon, PercentIcon, WalletIcon } from "lucide-react"
 
 import { EarningsWorkspace } from "./_components/earnings-workspace"
 import { DashboardPageHeader } from "../../_components/dashboard-page-header"
@@ -10,6 +9,11 @@ import {
   redirectPastEnd,
   type PageSearchParams,
 } from "../../_lib/list-params"
+import {
+  PixelEarnings,
+  PixelPercent,
+  PixelWallet,
+} from "@/components/icons/pixel-icons"
 import { getSellerEarnings } from "@/lib/actions/orders"
 import { formatBdt } from "@/lib/format"
 
@@ -60,22 +64,19 @@ export default async function SellerEarningsPage({
           {
             label: `Total gross sales, ${year}`,
             value: formatBdt(totals.grossPaisa),
-            icon: CoinsIcon,
-            tone: "violet",
+            icon: PixelEarnings,
             note: `All time ${formatBdt(allTime.grossPaisa)}`,
           },
           {
             label: "Platform commission (10%)",
             value: formatBdt(totals.commissionPaisa),
-            icon: PercentIcon,
-            tone: "orange",
+            icon: PixelPercent,
             note: `All time ${formatBdt(allTime.commissionPaisa)}`,
           },
           {
             label: "Estimated net earnings (90%)",
             value: formatBdt(totals.earningsPaisa),
-            icon: WalletIcon,
-            tone: "green",
+            icon: PixelWallet,
             highlight: true,
             note: `All time ${formatBdt(allTime.earningsPaisa)}`,
           },

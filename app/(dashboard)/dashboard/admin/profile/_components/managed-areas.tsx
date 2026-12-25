@@ -1,14 +1,15 @@
 import Link from "next/link"
-import {
-  CreditCardIcon,
-  FileUserIcon,
-  PackageIcon,
-  ShoppingCartIcon,
-  StarIcon,
-  UsersIcon,
-} from "lucide-react"
 
+import { iconClass } from "../../../_components/dashboard-styles"
 import { ProfilePanel } from "../../../_components/profile/profile-panel"
+import {
+  PixelApplication,
+  PixelBag,
+  PixelCard,
+  PixelProduct,
+  PixelReview,
+  PixelUsers,
+} from "@/components/icons/pixel-icons"
 import { formatCount } from "@/lib/format"
 import type { AdminDashboard } from "@/lib/types/dashboardTypes"
 import { cn } from "@/lib/utils"
@@ -26,39 +27,39 @@ export function ManagedAreas({
     {
       label: "Seller applications",
       href: "/dashboard/admin/sellers",
-      icon: FileUserIcon,
+      icon: PixelApplication,
       waiting: stats.pending.applications,
       note: "Nothing waiting",
     },
     {
       label: "Products",
       href: "/dashboard/admin/products",
-      icon: PackageIcon,
+      icon: PixelProduct,
       waiting: stats.pending.products,
       note: "Nothing waiting",
     },
     {
       label: "Users",
       href: "/dashboard/admin/users",
-      icon: UsersIcon,
+      icon: PixelUsers,
       note: `${formatCount(stats.users.total)} accounts`,
     },
     {
       label: "Orders",
       href: "/dashboard/admin/orders",
-      icon: ShoppingCartIcon,
+      icon: PixelBag,
       note: `${formatCount(stats.totalOrders)} in total`,
     },
     {
       label: "Payments",
       href: "/dashboard/admin/payments",
-      icon: CreditCardIcon,
+      icon: PixelCard,
       note: `${formatCount(stats.paidOrders)} paid orders`,
     },
     {
       label: "Reviews",
       href: "/dashboard/admin/reviews",
-      icon: StarIcon,
+      icon: PixelReview,
       note:
         publishedReviews === null
           ? "Open reviews"
@@ -80,11 +81,12 @@ export function ManagedAreas({
                   : "border-border bg-card text-primary hover:border-primary"
               )}
             >
-              <Icon aria-hidden="true" className="size-6 shrink-0" />
+              <Icon
+                aria-hidden="true"
+                className={cn("size-7 shrink-0", waiting === 0 && iconClass)}
+              />
               <span className="min-w-0">
-                <span className="block font-bold text-foreground">
-                  {label}
-                </span>
+                <span className="block font-bold text-foreground">{label}</span>
                 <span
                   className={cn(
                     "block text-sm",

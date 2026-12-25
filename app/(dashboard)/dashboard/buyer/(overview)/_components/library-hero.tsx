@@ -1,18 +1,19 @@
 import Link from "next/link"
-import {
-  ArrowRightIcon,
-  DownloadIcon,
-  ShoppingBagIcon,
-  StarIcon,
-  WalletIcon,
-} from "lucide-react"
+import { ArrowRightIcon } from "lucide-react"
 
+import { iconClass } from "../../../_components/dashboard-styles"
 import { CoverFan } from "./cover-fan"
 import { AnimatedNumber } from "../../../_components/overview/animated-number"
 import {
   mutedClass,
   strongClass,
 } from "../../../_components/overview/overview-styles"
+import {
+  PixelBag,
+  PixelDownload,
+  PixelReview,
+  PixelWallet,
+} from "@/components/icons/pixel-icons"
 import type { BuyerDashboard, RecentPurchase } from "@/lib/types/dashboardTypes"
 import { cn } from "@/lib/utils"
 
@@ -29,26 +30,26 @@ export function LibraryHero({
   const figures = [
     {
       label: "Purchases",
-      icon: ShoppingBagIcon,
+      icon: PixelBag,
       href: "/dashboard/buyer/purchases?payment=paid",
       value: stats.purchases,
     },
     {
       label: "Total spent",
-      icon: WalletIcon,
+      icon: PixelWallet,
       href: "/dashboard/buyer/purchases?payment=paid",
       value: stats.spentPaisa,
       money: true,
     },
     {
       label: "Ready to download",
-      icon: DownloadIcon,
+      icon: PixelDownload,
       href: "#downloads",
       value: stats.downloadable,
     },
     {
       label: "Published reviews",
-      icon: StarIcon,
+      icon: PixelReview,
       href: "/dashboard/buyer/reviews?tab=published",
       value: stats.publishedReviews,
     },
@@ -77,7 +78,7 @@ export function LibraryHero({
           </p>
           <Link
             href="/products"
-            className="group mt-5 inline-flex h-12 items-center gap-2 rounded-xl bg-brand-midnight px-5 font-bold text-white transition-colors outline-none hover:bg-primary-hover dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="group mt-5 inline-flex h-12 items-center gap-2 rounded-lg bg-brand-midnight px-5 font-semibold text-white transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary-hover"
           >
             Explore products
             <ArrowRightIcon
@@ -104,7 +105,7 @@ export function LibraryHero({
               >
                 <Icon
                   aria-hidden="true"
-                  className="size-4.5 shrink-0 text-primary"
+                  className={cn("size-5 shrink-0", iconClass)}
                 />
                 {label}
               </span>

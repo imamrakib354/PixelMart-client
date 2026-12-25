@@ -43,7 +43,6 @@ export function LoginForm() {
         return
       }
       toast.success("Welcome back! You are signed in.")
-      // TODO(dashboard): redirect by role once the role dashboards exist. Home (or the ?redirect= page) for now.
       router.push(getRedirectPath())
       router.refresh()
     } catch {

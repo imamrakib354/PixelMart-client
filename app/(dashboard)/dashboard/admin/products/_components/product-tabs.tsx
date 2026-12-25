@@ -2,50 +2,50 @@
 
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
-import {
-  ArchiveIcon,
-  CheckCircle2Icon,
-  ClockIcon,
-  LayersIcon,
-  XCircleIcon,
-} from "lucide-react"
 
 import { cardClass } from "../../../_components/dashboard-styles"
+import {
+  PixelArchive,
+  PixelCheck,
+  PixelClock,
+  PixelCross,
+  PixelLayers,
+} from "@/components/icons/pixel-icons"
 import type { AdminProductsResult } from "@/lib/types/adminTypes"
 
 const tabs = [
   {
     status: "all",
     label: "All",
-    icon: LayersIcon,
-    iconClass: "text-primary",
+    icon: PixelLayers,
+    iconClass: "pixel-bright text-primary dark:pixel-tint",
     countClass: "bg-accent text-foreground",
   },
   {
     status: "pending",
     label: "Pending",
-    icon: ClockIcon,
-    iconClass: "text-primary",
+    icon: PixelClock,
+    iconClass: "pixel-cut text-primary",
     countClass: "bg-accent text-foreground",
   },
   {
     status: "approved",
     label: "Approved",
-    icon: CheckCircle2Icon,
-    iconClass: "text-primary",
+    icon: PixelCheck,
+    iconClass: "pixel-cut text-primary",
     countClass: "bg-accent text-foreground",
   },
   {
     status: "rejected",
     label: "Rejected",
-    icon: XCircleIcon,
-    iconClass: "text-destructive",
-    countClass: "bg-destructive-surface text-destructive",
+    icon: PixelCross,
+    iconClass: "pixel-cut text-destructive",
+    countClass: "bg-destructive-surface text-destructive-strong",
   },
   {
     status: "archived",
     label: "Archived",
-    icon: ArchiveIcon,
+    icon: PixelArchive,
     iconClass: "text-muted-foreground",
     countClass: "bg-accent text-foreground",
   },

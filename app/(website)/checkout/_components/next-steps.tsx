@@ -11,10 +11,7 @@ export function NextSteps({ gatewayName }: { gatewayName: string }) {
   return (
     <div className="rounded-xl bg-card p-4 ring-1 ring-border">
       <p className="flex items-center gap-2 font-bold text-foreground">
-        <ShieldCheckIcon
-          aria-hidden="true"
-          className="size-5 text-primary"
-        />
+        <ShieldCheckIcon aria-hidden="true" className="size-5 text-primary" />
         Pay securely with {gatewayName}
       </p>
       <ol className="mt-3 space-y-2">

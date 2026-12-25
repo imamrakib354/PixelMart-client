@@ -200,7 +200,7 @@ export function TrendingShowcase({
               <span
                 className={cn(
                   "w-6 shrink-0 text-center font-display text-2xl font-extrabold",
-                  index === active ? "text-primary" : "text-muted-foreground/60"
+                  index === active ? "text-primary" : "text-muted-foreground"
                 )}
               >
                 {index + 1}

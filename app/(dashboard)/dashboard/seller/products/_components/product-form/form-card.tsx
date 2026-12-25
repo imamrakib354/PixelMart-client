@@ -1,4 +1,4 @@
-/** White rounded card with a heading, used for each section of the Add Product form. */
+/** White rounded card with a heading, used for each section of the product form. */
 export function FormCard({
   title,
   icon,

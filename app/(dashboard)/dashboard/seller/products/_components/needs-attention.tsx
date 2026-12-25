@@ -1,14 +1,16 @@
 import { TriangleAlertIcon } from "lucide-react"
 
 import { RejectionReasonButton } from "./rejection-reason-button"
-import type { SellerProduct } from "@/lib/types/productTypes"
+import type { Category, SellerProduct } from "@/lib/types/productTypes"
 
 /** Banner that points the seller to rejected products and their feedback. */
 export function NeedsAttention({
   products,
+  categories,
   total,
 }: {
   products: SellerProduct[]
+  categories: Category[]
   /** All rejected products, not only the ones given. */
   total: number
 }) {
@@ -37,6 +39,7 @@ export function NeedsAttention({
           <li key={product.id}>
             <RejectionReasonButton
               product={product}
+              categories={categories}
               className="inline-flex h-10 items-center rounded-xl border border-destructive-border bg-card px-4 text-[15px] no-underline hover:bg-destructive-surface"
             >
               Feedback: {product.name}

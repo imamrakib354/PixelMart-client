@@ -2,7 +2,7 @@ import Link from "next/link"
 import { PackageSearchIcon, TriangleAlertIcon } from "lucide-react"
 
 import { ExplorePagination } from "./explore-pagination"
-import { ExploreProductCard } from "./explore-product-card"
+import { ExploreProductCard } from "@/components/product/explore-product-card"
 import { exploreHref } from "../_lib/explore"
 import { Reveal } from "@/components/shared/reveal"
 import { getPublicProducts } from "@/lib/actions/product"
@@ -12,7 +12,7 @@ import type { PublicProductsQuery } from "@/lib/types/productTypes"
 const stateCard =
   "flex flex-col items-center rounded-3xl border border-dashed border-border bg-card px-6 py-14 text-center"
 const stateButton =
-  "mt-6 inline-flex h-11 items-center rounded-xl bg-primary px-5 text-[15px] font-semibold text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+  "mt-6 inline-flex h-11 items-center rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 
 /** Fetches one page of approved products from the API and shows the count, grid and pagination. */
 export async function ExploreResults({

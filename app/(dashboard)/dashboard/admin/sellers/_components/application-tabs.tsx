@@ -1,7 +1,11 @@
 import Link from "next/link"
-import { CheckCircle2Icon, ClockIcon, XCircleIcon } from "lucide-react"
 
 import { cardClass } from "../../../_components/dashboard-styles"
+import {
+  PixelCheck,
+  PixelClock,
+  PixelCross,
+} from "@/components/icons/pixel-icons"
 import type {
   AdminSellersResult,
   ApplicationStatus,
@@ -11,23 +15,23 @@ const tabs = [
   {
     status: "pending",
     label: "Pending",
-    icon: ClockIcon,
-    iconClass: "text-primary",
+    icon: PixelClock,
+    iconClass: "pixel-cut text-primary",
     countClass: "bg-card text-foreground",
   },
   {
     status: "approved",
     label: "Approved",
-    icon: CheckCircle2Icon,
-    iconClass: "text-primary",
+    icon: PixelCheck,
+    iconClass: "pixel-cut text-primary",
     countClass: "bg-accent text-foreground",
   },
   {
     status: "rejected",
     label: "Rejected",
-    icon: XCircleIcon,
-    iconClass: "text-destructive",
-    countClass: "bg-destructive-surface text-destructive",
+    icon: PixelCross,
+    iconClass: "pixel-cut text-destructive",
+    countClass: "bg-destructive-surface text-destructive-strong",
   },
 ] as const
 

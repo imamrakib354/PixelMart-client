@@ -43,7 +43,7 @@ export function WaitingItem({
           type="button"
           aria-expanded={open}
           onClick={onWrite}
-          className="mt-3 inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 text-[15px] font-semibold text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="mt-3 inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-base font-semibold text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <PencilLineIcon aria-hidden="true" className="size-4.5" />
           Write a review

@@ -1,47 +1,64 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import {
   ArrowRightIcon,
   CircleCheckIcon,
   InfoIcon,
   LockIcon,
   PencilLineIcon,
-  ShoppingCartIcon,
   StoreIcon,
 } from "lucide-react"
 import { toast } from "react-toastify"
 
 import type { ViewerState } from "../_lib/product-details"
+import { PixelCart } from "@/components/icons/pixel-icons"
 import { DownloadButton } from "@/components/product/download-button"
+import { addToCart } from "@/lib/actions/cart"
 import { formatDate } from "@/lib/format"
 
 const primaryClass =
-  "inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-5 text-[17px] font-bold text-primary-foreground shadow-[0_10px_22px_-10px_rgb(0_124_121/0.8)] transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active disabled:cursor-not-allowed disabled:bg-muted-foreground/40 disabled:shadow-none"
+  "inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active disabled:cursor-not-allowed disabled:bg-muted-foreground/40 disabled:shadow-none"
 const secondaryClass =
-  "inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-xl border-2 border-primary bg-card px-5 text-[17px] font-bold text-accent-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-border disabled:text-muted-foreground"
+  "inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-lg border-2 border-primary bg-card px-5 text-base font-semibold text-accent-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-border disabled:text-muted-foreground"
 const noteClass =
   "flex items-center justify-center gap-2 text-sm text-muted-foreground"
 
 /** Buy/cart buttons, or the owner, seller and staff versions, depending on who is viewing. */
 export function PurchaseActions({
   state,
+  inCart,
   productId,
   name,
   fileType,
   purchasedAt,
 }: {
   state: ViewerState
+  /** The product is already in the buyer's cart. */
+  inCart: boolean
   productId: string
   name: string
   fileType: string
   /** ISO date of the buyer's paid order, or null when they have not bought it. */
   purchasedAt: string | null
 }) {
+  const router = useRouter()
+  const [adding, setAdding] = useState(false)
   const checkoutHref = `/checkout?ids=${productId}`
   // Guests sign in first: Buy now continues to checkout, the cart comes back to this product.
   const loginThen = (path: string) =>
     `/login?redirect=${encodeURIComponent(path)}`
+
+  async function handleAddToCart() {
+    setAdding(true)
+    const { error } = await addToCart(productId)
+    setAdding(false)
+    if (error) return toast.error(error)
+    toast.success("Added to your cart.")
+    router.refresh()
+  }
 
   if (state === "guest") {
     return (
@@ -54,7 +71,7 @@ export function PurchaseActions({
           href={loginThen(`/products/${productId}`)}
           className={secondaryClass}
         >
-          <ShoppingCartIcon aria-hidden="true" className="size-5" />
+          <PixelCart aria-hidden="true" className="size-6 pixel-bright" />
           Add to cart
         </Link>
         <p className={noteClass}>
@@ -72,15 +89,22 @@ export function PurchaseActions({
           Buy now
           <ArrowRightIcon aria-hidden="true" className="size-5" />
         </Link>
-        <button
-          type="button"
-          // The cart is designed but not connected yet.
-          onClick={() => toast.info("The cart will be available soon.")}
-          className={secondaryClass}
-        >
-          <ShoppingCartIcon aria-hidden="true" className="size-5" />
-          Add to cart
-        </button>
+        {inCart ? (
+          <Link href="/dashboard/buyer/cart" className={secondaryClass}>
+            <PixelCart aria-hidden="true" className="size-6 pixel-bright" />
+            In your cart. View cart
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled={adding}
+            onClick={handleAddToCart}
+            className={secondaryClass}
+          >
+            <PixelCart aria-hidden="true" className="size-6 pixel-bright" />
+            {adding ? "Adding..." : "Add to cart"}
+          </button>
+        )}
       </div>
     )
   }
@@ -153,7 +177,7 @@ export function PurchaseActions({
         Buy now
       </button>
       <button type="button" disabled className={secondaryClass}>
-        <ShoppingCartIcon aria-hidden="true" className="size-5" />
+        <PixelCart aria-hidden="true" className="size-6" />
         Add to cart
       </button>
       <p className={noteClass}>

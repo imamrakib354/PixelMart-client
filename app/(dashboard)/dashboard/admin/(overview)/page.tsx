@@ -1,10 +1,4 @@
 import type { Metadata } from "next"
-import {
-  PackageIcon,
-  ShoppingBagIcon,
-  StoreIcon,
-  UsersIcon,
-} from "lucide-react"
 
 import { CategoryDonut } from "./_components/category-donut"
 import { RegistrationsChart } from "./_components/registrations-chart"
@@ -16,6 +10,12 @@ import { AnimatedNumber } from "../../_components/overview/animated-number"
 import { RangeTabs } from "../../_components/overview/range-tabs"
 import { StatTile } from "../../_components/overview/stat-tile"
 import { readParams, type PageSearchParams } from "../../_lib/list-params"
+import {
+  PixelBag,
+  PixelProduct,
+  PixelStore,
+  PixelUsers,
+} from "@/components/icons/pixel-icons"
 import { Reveal } from "@/components/shared/reveal"
 import { getAdminDashboard } from "@/lib/actions/dashboard"
 
@@ -69,8 +69,7 @@ export default async function AdminOverviewPage({
         <Reveal columns={4} index={0}>
           <StatTile
             label="Registered users"
-            icon={UsersIcon}
-            tone="teal"
+            icon={PixelUsers}
             href="/dashboard/admin/users"
             note={`Including ${stats.users.admins} admin${stats.users.admins === 1 ? "" : "s"}`}
           >
@@ -80,8 +79,7 @@ export default async function AdminOverviewPage({
         <Reveal columns={4} index={1}>
           <StatTile
             label="Buyers"
-            icon={ShoppingBagIcon}
-            tone="sky"
+            icon={PixelBag}
             href="/dashboard/admin/users?role=buyer"
           >
             <AnimatedNumber value={stats.users.buyers} />
@@ -90,8 +88,7 @@ export default async function AdminOverviewPage({
         <Reveal columns={4} index={2}>
           <StatTile
             label="Sellers"
-            icon={StoreIcon}
-            tone="violet"
+            icon={PixelStore}
             href="/dashboard/admin/users?role=seller"
           >
             <AnimatedNumber value={stats.users.sellers} />
@@ -100,8 +97,7 @@ export default async function AdminOverviewPage({
         <Reveal columns={4} index={3}>
           <StatTile
             label="Products"
-            icon={PackageIcon}
-            tone="amber"
+            icon={PixelProduct}
             href="/dashboard/admin/products"
             note="In every status"
           >

@@ -69,9 +69,7 @@ export function ReviewComposer({
       <div className="mt-4 flex items-center gap-3 rounded-xl bg-surface/70 p-3">
         <ProductThumb src={product.thumbnailUrl} className="h-14 w-20" />
         <div className="min-w-0">
-          <p className="truncate font-bold text-foreground">
-            {product.name}
-          </p>
+          <p className="truncate font-bold text-foreground">{product.name}</p>
           <div className="mt-1">
             <VerifiedPurchase />
           </div>
@@ -117,7 +115,7 @@ export function ReviewComposer({
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-base font-bold text-primary-foreground shadow-[0_10px_22px_-12px_rgb(0_124_121/0.8)] outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 text-base font-semibold text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <SendIcon aria-hidden="true" className="size-5" />
           {busy ? "Saving..." : review ? "Save changes" : "Submit review"}

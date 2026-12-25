@@ -1,10 +1,4 @@
 import type { Metadata } from "next"
-import {
-  BanIcon,
-  CheckCircle2Icon,
-  LoaderIcon,
-  ShoppingBagIcon,
-} from "lucide-react"
 
 import { OrderFilters } from "./_components/order-filters"
 import { OrdersTable } from "./_components/orders-table"
@@ -17,6 +11,12 @@ import {
   redirectPastEnd,
   type PageSearchParams,
 } from "../../_lib/list-params"
+import {
+  PixelBan,
+  PixelCheck,
+  PixelReceipt,
+  PixelWaiting,
+} from "@/components/icons/pixel-icons"
 import { getAdminOrders } from "@/lib/actions/orders"
 import { formatCount } from "@/lib/format"
 
@@ -69,8 +69,7 @@ export default async function AdminOrdersPage({
           {
             label: "Total orders",
             value: formatCount(stats.total),
-            icon: ShoppingBagIcon,
-            tone: "teal",
+            icon: PixelReceipt,
             note: stats.review
               ? `${formatCount(stats.review)} need review`
               : undefined,
@@ -78,21 +77,18 @@ export default async function AdminOrdersPage({
           {
             label: "Completed",
             value: formatCount(stats.completed),
-            icon: CheckCircle2Icon,
-            tone: "green",
+            icon: PixelCheck,
           },
           {
             label: "Processing",
             value: formatCount(stats.processing),
-            icon: LoaderIcon,
-            tone: "orange",
+            icon: PixelWaiting,
             note: "Waiting for payment",
           },
           {
             label: "Failed or cancelled",
             value: formatCount(stats.cancelled),
-            icon: BanIcon,
-            tone: "red",
+            icon: PixelBan,
           },
         ]}
       />

@@ -112,7 +112,7 @@ export function MyReview({
             type="button"
             disabled={busy}
             onClick={() => setEditing(true)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 text-sm font-semibold text-foreground outline-none hover:border-primary/50 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-sm font-semibold text-foreground outline-none hover:border-primary/50 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
           >
             <PencilIcon aria-hidden="true" className="size-4" />
             Edit
@@ -121,17 +121,14 @@ export function MyReview({
             type="button"
             disabled={busy}
             onClick={() => setConfirming(true)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-destructive-border bg-card px-3.5 text-sm font-semibold text-destructive outline-none hover:bg-destructive-surface focus-visible:ring-2 focus-visible:ring-destructive"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-destructive-border bg-card px-3.5 text-sm font-semibold text-destructive outline-none hover:bg-destructive-surface focus-visible:ring-2 focus-visible:ring-destructive"
           >
             <Trash2Icon aria-hidden="true" className="size-4" />
             Delete
           </button>
         </div>
       </div>
-      <ReviewComment
-        text={review.comment}
-        className="mt-3 text-foreground"
-      />
+      <ReviewComment text={review.comment} className="mt-3 text-foreground" />
 
       <AlertDialog
         open={confirming}

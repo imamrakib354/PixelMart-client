@@ -2,26 +2,15 @@ import Link from "next/link"
 import { MailIcon } from "lucide-react"
 
 import { BrandLogo } from "@/components/shared/brand-logo"
-import {
-  GitHubIcon,
-  LinkedInIcon,
-  XLogoIcon,
-} from "@/components/shared/social-icons"
+import { SocialLinks } from "@/components/shared/social-links"
 import {
   footerCompanyLinks,
   footerLegalLinks,
   footerMarketplaceLinks,
   placeholderContact,
-  socialLinks,
   type NavLink,
 } from "@/lib/data/navigation"
 import { cn } from "@/lib/utils"
-
-const socialIcons = {
-  x: XLogoIcon,
-  linkedin: LinkedInIcon,
-  github: GitHubIcon,
-} as const
 
 const focusRing =
   "outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-footer"
@@ -125,30 +114,13 @@ export function Footer() {
               </span>
             </div>
 
-            <ul
-              className="mt-6 flex items-center gap-2"
-              aria-label="Social media"
-            >
-              {socialLinks.map((social) => {
-                const Icon = socialIcons[social.id]
-                return (
-                  <li key={social.id}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                      className={cn(
-                        "inline-flex size-11 items-center justify-center rounded-lg text-white transition-colors duration-150 hover:bg-white/10 hover:text-brand-turquoise",
-                        focusRing
-                      )}
-                    >
-                      <Icon className="size-7" />
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
+            <SocialLinks
+              className="mt-6"
+              linkClassName={cn(
+                "text-white hover:bg-white/10 hover:text-brand-turquoise",
+                focusRing
+              )}
+            />
           </div>
         </div>
       </div>

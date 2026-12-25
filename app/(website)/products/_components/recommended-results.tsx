@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { ExploreProductCard } from "./explore-product-card"
+import { ExploreProductCard } from "@/components/product/explore-product-card"
 import { getRecommended } from "@/lib/helpers/recommended"
 
 /** Explore with `?for=you`: the buyer's own picks, or popular products for everyone else. */

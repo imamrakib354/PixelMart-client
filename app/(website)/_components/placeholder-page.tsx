@@ -9,7 +9,7 @@ type PlaceholderPageProps = {
 export function PlaceholderPage({ title, description }: PlaceholderPageProps) {
   return (
     <section className="mx-auto flex w-full max-w-[760px] flex-col items-start gap-4 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
         {title}
       </h1>
       <p className="text-lg text-muted-foreground">{description}</p>

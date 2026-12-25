@@ -20,6 +20,7 @@ export type HomeReview = {
 export type ReviewedProduct = HomeProduct & { review: HomeReview }
 
 export type FeaturedCreator = {
+  id: string
   name: string
   image: string | null
   productCount: number

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowUpRightIcon, type LucideIcon } from "lucide-react"
+import { ArrowUpRightIcon } from "lucide-react"
 
 import {
   liftClass,
@@ -7,28 +7,20 @@ import {
   panelClass,
   strongClass,
 } from "./overview-styles"
+import { iconClass } from "../dashboard-styles"
+import type { PixelIcon } from "@/components/icons/pixel-icon"
 import { cn } from "@/lib/utils"
-
-const tones = {
-  teal: "bg-accent text-primary",
-  violet:
-    "bg-highlight-surface text-highlight",
-  amber: "bg-warning-surface/50 text-warning",
-  sky: "bg-info-surface text-info",
-} as const
 
 /** A figure that opens the page it comes from. */
 export function StatTile({
   label,
   icon: Icon,
-  tone,
   href,
   note,
   children,
 }: {
   label: string
-  icon: LucideIcon
-  tone: keyof typeof tones
+  icon: PixelIcon
   href: string
   note?: string
   /** The figure. */
@@ -43,14 +35,7 @@ export function StatTile({
         "group flex h-full items-start gap-4 p-5"
       )}
     >
-      <span
-        className={cn(
-          "inline-flex size-12 shrink-0 items-center justify-center rounded-xl",
-          tones[tone]
-        )}
-      >
-        <Icon aria-hidden="true" className="size-6" />
-      </span>
+      <Icon aria-hidden="true" className={cn("size-10 shrink-0", iconClass)} />
       <span className="min-w-0 flex-1">
         <span className={cn("block text-[15px]", mutedClass)}>{label}</span>
         <span

@@ -24,10 +24,12 @@ const perks = [
 export function PurchasePanel({
   product,
   state,
+  inCart,
   purchasedAt,
 }: {
   product: ProductDetails
   state: ViewerState
+  inCart: boolean
   purchasedAt: string | null
 }) {
   const price = product.discountPricePaisa ?? product.pricePaisa
@@ -94,12 +96,11 @@ export function PurchasePanel({
             {product.seller.products === 1 ? "product" : "products"}
           </p>
         </div>
-        {/* There is no public seller page yet: Explore can search by seller name. */}
         <Link
-          href={`/products?search=${encodeURIComponent(product.seller.name)}`}
+          href={`/sellers/${product.seller.id}`}
           className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-semibold text-primary outline-none hover:bg-card hover:text-primary-hover focus-visible:ring-2 focus-visible:ring-ring"
         >
-          View products
+          View profile
           <ArrowUpRightIcon aria-hidden="true" className="size-4" />
         </Link>
       </div>
@@ -127,6 +128,7 @@ export function PurchasePanel({
       <div className="mt-6">
         <PurchaseActions
           state={state}
+          inCart={inCart}
           productId={product.id}
           name={product.name}
           fileType={product.fileType}

@@ -1,14 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import {
-  ChevronDownIcon,
-  LogOutIcon,
-  StoreIcon,
-  UserRoundIcon,
-} from "lucide-react"
+import { ChevronDownIcon } from "lucide-react"
 
 import { dashboardNavigation, type DashboardRole } from "./dashboard-navigation"
+import {
+  PixelSignOut,
+  PixelStore,
+  PixelUser,
+} from "@/components/icons/pixel-icons"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -97,21 +97,23 @@ export function DashboardUserMenu({
       >
         <div className="px-2 py-2">
           <p className="truncate text-[15px] font-bold">{user.name}</p>
-          <p className="truncate text-[13px] text-muted-foreground">{user.email}</p>
+          <p className="truncate text-[13px] text-muted-foreground">
+            {user.email}
+          </p>
         </div>
         <DropdownMenuSeparator className="my-1 bg-border" />
         <DropdownMenuItem
           render={<Link href={`/dashboard/${role}/profile`} />}
           className="h-11 gap-3 rounded-lg px-3 text-[15px] font-medium text-foreground focus:bg-accent focus:text-foreground"
         >
-          <UserRoundIcon aria-hidden="true" />
+          <PixelUser aria-hidden="true" className="pixel-bright" />
           My Profile
         </DropdownMenuItem>
         <DropdownMenuItem
           render={<Link href="/" />}
           className="h-11 gap-3 rounded-lg px-3 text-[15px] font-medium text-foreground focus:bg-accent focus:text-foreground"
         >
-          <StoreIcon aria-hidden="true" />
+          <PixelStore aria-hidden="true" className="pixel-bright" />
           Back to Marketplace
         </DropdownMenuItem>
         <DropdownMenuItem
@@ -119,7 +121,7 @@ export function DashboardUserMenu({
           onClick={signOut}
           className="h-11 gap-3 rounded-lg px-3 text-[15px] font-medium text-destructive focus:bg-destructive/10 focus:text-destructive"
         >
-          <LogOutIcon aria-hidden="true" />
+          <PixelSignOut aria-hidden="true" />
           Sign Out
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -32,10 +32,7 @@ export function RatingSummary({
         className
       )}
     >
-      <StarIcon
-        aria-hidden="true"
-        className="size-4 fill-rating text-rating"
-      />
+      <StarIcon aria-hidden="true" className="size-4 fill-rating text-rating" />
       <span aria-hidden="true" className="font-semibold text-foreground">
         {average.toFixed(1)}
       </span>

@@ -25,3 +25,21 @@ export type SellerApplication = SellerApplicationInput & {
 export type CreateSellerApplicationResult =
   | { application: SellerApplication; error?: undefined }
   | { application?: undefined; error: string }
+
+/** An active seller's public profile (GET /sellers/:id). */
+export type PublicSeller = {
+  id: string
+  name: string
+  image: string | null
+  storeName: string
+  about: string
+  portfolioUrl: string | null
+  /** When the application was approved. */
+  sellerSince: string | null
+  /** Approved products. */
+  products: number
+  sales: number
+  reviews: number
+  /** Average of all their reviews, or null when there are none. */
+  rating: number | null
+}

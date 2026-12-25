@@ -1,42 +1,47 @@
 import Link from "next/link"
-import {
-  ArchiveIcon,
-  CheckCircle2Icon,
-  ClockIcon,
-  LayersIcon,
-  XCircleIcon,
-} from "lucide-react"
 
 import { cardClass } from "../../../_components/dashboard-styles"
+import {
+  PixelArchive,
+  PixelCheck,
+  PixelClock,
+  PixelCross,
+  PixelLayers,
+} from "@/components/icons/pixel-icons"
 import { toQueryString } from "@/lib/helpers/query-string"
 import type { ListQuery } from "@/lib/types/orderTypes"
 import type { SellerProductsResult } from "@/lib/types/productTypes"
 import { cn } from "@/lib/utils"
 
 const tabs = [
-  { key: "all", label: "All", icon: LayersIcon, iconClass: "text-primary" },
+  {
+    key: "all",
+    label: "All",
+    icon: PixelLayers,
+    iconClass: "pixel-bright text-primary dark:pixel-tint",
+  },
   {
     key: "approved",
     label: "Approved",
-    icon: CheckCircle2Icon,
-    iconClass: "text-success",
+    icon: PixelCheck,
+    iconClass: "pixel-cut text-success",
   },
   {
     key: "pending",
     label: "Pending",
-    icon: ClockIcon,
-    iconClass: "text-warning",
+    icon: PixelClock,
+    iconClass: "pixel-cut text-warning",
   },
   {
     key: "rejected",
     label: "Rejected",
-    icon: XCircleIcon,
-    iconClass: "text-destructive",
+    icon: PixelCross,
+    iconClass: "pixel-cut text-destructive",
   },
   {
     key: "archived",
     label: "Archived",
-    icon: ArchiveIcon,
+    icon: PixelArchive,
     iconClass: "text-muted-foreground",
   },
 ] as const
@@ -91,7 +96,7 @@ export function ProductTabs({
                 active
                   ? "bg-card"
                   : key === "rejected"
-                    ? "bg-destructive-surface text-destructive"
+                    ? "bg-destructive-surface text-destructive-strong"
                     : "bg-accent"
               )}
             >

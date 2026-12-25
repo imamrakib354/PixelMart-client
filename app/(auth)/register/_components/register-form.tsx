@@ -100,7 +100,6 @@ export function RegisterForm() {
         return
       }
       toast.success("Account created! Welcome to PixelMart.")
-      // TODO(dashboard): redirect by role once the role dashboards exist. Home (or the ?redirect= page) for now.
       router.push(getRedirectPath())
       router.refresh()
     } catch {

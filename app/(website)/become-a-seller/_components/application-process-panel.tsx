@@ -49,7 +49,9 @@ export function ApplicationProcessPanel() {
               <h3 className="text-[15px] font-bold text-foreground">
                 {step.title}
               </h3>
-              <p className="mt-0.5 text-sm text-muted-foreground">{step.text}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                {step.text}
+              </p>
             </div>
           </li>
         ))}

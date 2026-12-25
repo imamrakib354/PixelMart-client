@@ -121,8 +121,11 @@ export function CheckoutForm({
             description="Mobile banking, cards & online banking"
             icon={LandmarkIcon}
             logo={
-              <span className="text-base font-extrabold tracking-tight text-[#1b3f7a] dark:text-[#9dbdf2] italic">
-                SSL<span className="text-[#1487bd] dark:text-[#4fbdeb]">COMMERZ</span>
+              <span className="text-base font-extrabold tracking-tight text-[#1b3f7a] italic dark:text-[#9dbdf2]">
+                SSL
+                <span className="text-[#1487bd] dark:text-[#4fbdeb]">
+                  COMMERZ
+                </span>
               </span>
             }
             selected={gateway === "sslcommerz"}
@@ -136,9 +139,7 @@ export function CheckoutForm({
           <SellerAvatar name={buyer.name} image={buyer.image} size={44} />
           <div className="min-w-0">
             <p className="text-sm text-muted-foreground">Purchasing as</p>
-            <p className="truncate font-bold text-foreground">
-              {buyer.email}
-            </p>
+            <p className="truncate font-bold text-foreground">{buyer.email}</p>
           </div>
         </div>
       </section>

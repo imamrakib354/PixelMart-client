@@ -120,7 +120,7 @@ export function OrderSummary({
         <button
           type="submit"
           disabled={isPaying}
-          className="mt-5 inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-4 py-2 text-[17px] font-bold text-primary-foreground shadow-[0_12px_24px_-12px_rgb(0_124_121/0.8)] transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active disabled:cursor-wait disabled:opacity-70"
+          className="mt-5 inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-lg bg-primary px-4 py-2 text-base font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active disabled:cursor-wait disabled:opacity-70"
         >
           <LockIcon aria-hidden="true" className="size-5 shrink-0" />
           {isPaying

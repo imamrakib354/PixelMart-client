@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { AddProductForm } from "./_components/add-product-form"
+import { ProductForm } from "../_components/product-form/product-form"
 import { getCategories } from "@/lib/actions/product"
 
 export const metadata: Metadata = { title: "Add Product" }
@@ -20,7 +20,7 @@ export default async function AddProductPage() {
         </p>
       </div>
 
-      <AddProductForm categories={categories} />
+      <ProductForm categories={categories} />
     </div>
   )
 }

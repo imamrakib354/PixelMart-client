@@ -196,6 +196,35 @@
   --sidebar-ring: #007c79;
 }
 
+/*
+ * The bright square of a pixel icon (components/icons). It is a lighter tint of the icon's own
+ * colour, or the logo's turquoise where `pixel-bright` is set. `pixel-tint` goes back to the tint.
+ */
+.pixel-part {
+  color: var(--pixel, color-mix(in srgb, currentColor 45%, var(--card)));
+  transform-box: fill-box;
+  transition: transform 200ms ease;
+}
+
+@utility pixel-bright {
+  --pixel: #19c5bd;
+}
+
+@utility pixel-tint {
+  --pixel: initial;
+}
+
+/* For a sign on a status tile: it looks cut out of the tile. */
+@utility pixel-cut {
+  --pixel: var(--card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-part {
+    transition: none;
+  }
+}
+
 /* Dark theme: Signal Midnight. Surfaces get lighter as they come closer to the reader. */
 .dark {
   --brand-hero-gradient: linear-gradient(

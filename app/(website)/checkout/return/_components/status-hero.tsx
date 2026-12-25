@@ -86,7 +86,7 @@ export function StatusHero({
         )}
         <span
           className={cn(
-            "absolute inset-6 flex items-center justify-center rounded-full bg-linear-to-br text-white shadow-[0_18px_30px_-12px] ring-4 ring-white/70 dark:ring-white/15 motion-safe:animate-in motion-safe:duration-500 motion-safe:zoom-in-50",
+            "absolute inset-6 flex items-center justify-center rounded-full bg-linear-to-br text-white shadow-[0_18px_30px_-12px] ring-4 ring-white/70 motion-safe:animate-in motion-safe:duration-500 motion-safe:zoom-in-50 dark:ring-white/15",
             tone.orb
           )}
         >
@@ -97,7 +97,7 @@ export function StatusHero({
           <span
             key={position}
             className={cn(
-              "absolute rounded-[2px] motion-safe:animate-in motion-safe:delay-200 motion-safe:duration-700 motion-safe:fade-in motion-safe:zoom-in-0",
+              "absolute rounded-[2px] motion-safe:animate-in motion-safe:delay-200 motion-safe:duration-700 motion-safe:zoom-in-0 motion-safe:fade-in",
               position,
               tone.pixel
             )}

@@ -44,7 +44,9 @@ function Field({
       <span className="mb-1.5 flex items-baseline justify-between font-bold">
         {label}
         {note && (
-          <span className="text-sm font-normal text-muted-foreground">{note}</span>
+          <span className="text-sm font-normal text-muted-foreground">
+            {note}
+          </span>
         )}
       </span>
       {children}
@@ -57,7 +59,7 @@ function LockedField({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="mb-1.5 font-bold">{label}</p>
-      <p className="flex h-12 items-center justify-between gap-3 rounded-xl bg-[#eaf0f3] dark:bg-hover px-3.5 text-base text-muted-foreground">
+      <p className="flex h-12 items-center justify-between gap-3 rounded-xl bg-[#eaf0f3] px-3.5 text-base text-muted-foreground dark:bg-hover">
         <span className="truncate">{value}</span>
         <LockKeyholeIcon aria-hidden="true" className="size-[18px] shrink-0" />
       </p>
@@ -266,14 +268,14 @@ export function UpdateProfileForm({
         <DialogClose
           type="button"
           disabled={saving}
-          className="inline-flex h-12 cursor-pointer items-center justify-center rounded-xl border border-border bg-card px-6 font-semibold transition-colors duration-150 outline-none hover:border-primary hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring max-sm:flex-1"
+          className="inline-flex h-12 cursor-pointer items-center justify-center rounded-lg border border-border bg-card px-6 font-semibold transition-colors duration-150 outline-none hover:border-primary hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring max-sm:flex-1"
         >
           Cancel
         </DialogClose>
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-6 font-semibold whitespace-nowrap text-primary-foreground transition-colors duration-150 outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-80 max-sm:flex-1 max-sm:px-3"
+          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-6 font-semibold whitespace-nowrap text-primary-foreground transition-colors duration-150 outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-80 max-sm:flex-1 max-sm:px-3"
         >
           {saving && (
             <Loader2Icon aria-hidden="true" className="size-5 animate-spin" />

@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { EyeIcon } from "lucide-react"
 import { AnimatePresence, m } from "motion/react"
 
 import { RemoveReviewPanel } from "./remove-review-panel"
@@ -12,6 +11,7 @@ import {
 } from "../../../_components/dashboard-styles"
 import { ProductThumb } from "../../../_components/product-thumb"
 import { TablePagination } from "../../../_components/table-pagination"
+import { PixelView } from "@/components/icons/pixel-icons"
 import { ReviewComment } from "@/components/product/review-comment"
 import { SellerAvatar } from "@/components/product/seller-avatar"
 import { Stars } from "@/components/product/stars"
@@ -102,9 +102,7 @@ export function ReviewsWorkspace({
                     onClick={() => setOpenId(active ? null : review.id)}
                     className={cn(
                       "cursor-pointer",
-                      active
-                        ? "bg-accent/60"
-                        : "hover:bg-hover/60"
+                      active ? "bg-accent/60" : "hover:bg-hover/60"
                     )}
                   >
                     <td className={tdClass}>
@@ -158,13 +156,16 @@ export function ReviewsWorkspace({
                           setOpenId(active ? null : review.id)
                         }}
                         className={cn(
-                          "inline-flex size-9 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "group/icon inline-flex size-9 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           active
                             ? "bg-primary text-primary-foreground"
                             : "border border-border text-foreground hover:bg-card"
                         )}
                       >
-                        <EyeIcon aria-hidden="true" className="size-4.5" />
+                        <PixelView
+                          aria-hidden="true"
+                          className="size-5 pixel-bright"
+                        />
                       </button>
                     </td>
                   </tr>

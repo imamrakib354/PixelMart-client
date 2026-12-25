@@ -108,9 +108,8 @@ export function CreatorCard({ creator }: { creator: FeaturedCreator }) {
             ))}
           </dl>
 
-          {/* Explore searches seller names, so this lists the creator's products. */}
           <Link
-            href={`/products?search=${encodeURIComponent(creator.name)}`}
+            href={`/sellers/${creator.id}`}
             className="mt-auto inline-flex items-center gap-1.5 self-start rounded-sm pt-3 font-semibold text-primary outline-none hover:text-primary-hover focus-visible:ring-2 focus-visible:ring-ring"
           >
             View their work

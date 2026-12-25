@@ -1,12 +1,14 @@
 "use client"
 
 import { useId, useRef } from "react"
+import { useRouter } from "next/navigation"
 import { m } from "motion/react"
 import {
   AppWindowIcon,
   CodeXmlIcon,
   LoaderCircleIcon,
   PresentationIcon,
+  SearchIcon,
   ShapesIcon,
   SmartphoneIcon,
   SparklesIcon,
@@ -32,8 +34,12 @@ const examples = [
 const textButton =
   "rounded-sm font-semibold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
 
-/** The prompt composer of the hero: the visitor describes a project and the AI finds products. */
+/**
+ * The search box of the hero. "Find with AI" sends the text to the AI; "Search" is the plain
+ * keyword search and opens Explore with the words in the URL (`/products?search=…`).
+ */
 export function HeroPrompt() {
+  const router = useRouter()
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const inputId = useId()
   const { query, setQuery, error, isAsking, search, searchFor, clear } =
@@ -42,6 +48,12 @@ export function HeroPrompt() {
   function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!isAsking) search(query)
+  }
+
+  function handleKeywordSearch() {
+    const keyword = query.trim().slice(0, 100)
+    if (keyword) router.push(`/products?search=${encodeURIComponent(keyword)}`)
+    else inputRef.current?.focus()
   }
 
   // Enter searches; Shift + Enter starts a new line.
@@ -113,22 +125,35 @@ export function HeroPrompt() {
                 <span className="hidden sm:inline">Press Enter to search</span>
               )}
             </p>
-            <m.button
-              type="submit"
-              disabled={isAsking}
-              whileTap={{ scale: 0.97, transition: pressTransition }}
-              className="inline-flex h-12 shrink-0 items-center gap-2.5 rounded-2xl bg-primary px-5 font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_10px_20px_-10px_rgb(0_124_121/0.9)] transition-colors duration-150 outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-85 sm:px-6"
-            >
-              {isAsking ? (
-                <LoaderCircleIcon
-                  aria-hidden="true"
-                  className="size-5 animate-spin motion-reduce:animate-none"
-                />
-              ) : (
-                <SparklesIcon aria-hidden="true" className="size-5" />
-              )}
-              Find with AI
-            </m.button>
+            <div className="flex shrink-0 gap-2">
+              <m.button
+                type="button"
+                disabled={isAsking}
+                onClick={handleKeywordSearch}
+                aria-label="Search by keyword"
+                whileTap={{ scale: 0.97, transition: pressTransition }}
+                className="inline-flex h-12 items-center gap-2 rounded-2xl border-[1.5px] border-primary/40 px-4 font-semibold text-primary transition-colors duration-150 outline-none hover:border-primary hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60 sm:px-5"
+              >
+                <SearchIcon aria-hidden="true" className="size-5" />
+                Search
+              </m.button>
+              <m.button
+                type="submit"
+                disabled={isAsking}
+                whileTap={{ scale: 0.97, transition: pressTransition }}
+                className="inline-flex h-12 shrink-0 items-center gap-2.5 rounded-2xl bg-primary px-5 font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_10px_20px_-10px_rgb(0_124_121/0.9)] transition-colors duration-150 outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-85 sm:px-6"
+              >
+                {isAsking ? (
+                  <LoaderCircleIcon
+                    aria-hidden="true"
+                    className="size-5 animate-spin motion-reduce:animate-none"
+                  />
+                ) : (
+                  <SparklesIcon aria-hidden="true" className="size-5" />
+                )}
+                Find with AI
+              </m.button>
+            </div>
           </div>
         </form>
       </div>

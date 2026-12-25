@@ -1,12 +1,7 @@
 import Link from "next/link"
-import {
-  ArrowUpRightIcon,
-  LayersIcon,
-  PackageCheckIcon,
-  StarIcon,
-  WalletIcon,
-} from "lucide-react"
+import { ArrowUpRightIcon, LayersIcon } from "lucide-react"
 
+import { iconClass } from "../../../_components/dashboard-styles"
 import { FilterBar } from "../../../_components/filter-bar"
 import { SelectBox } from "../../../_components/filter-fields"
 import { AnimatedNumber } from "../../../_components/overview/animated-number"
@@ -19,6 +14,12 @@ import {
   strongClass,
 } from "../../../_components/overview/overview-styles"
 import { ProductThumb } from "../../../_components/product-thumb"
+import {
+  PixelProduct,
+  PixelStar,
+  PixelStore,
+  PixelWallet,
+} from "@/components/icons/pixel-icons"
 import { formatBdt } from "@/lib/format"
 import type { SellerDashboard } from "@/lib/types/dashboardTypes"
 import { cn } from "@/lib/utils"
@@ -39,21 +40,21 @@ export function PerformancePanel({ data }: { data: SellerDashboard }) {
   const figures = [
     {
       label: "Est. net earnings",
-      icon: WalletIcon,
+      icon: PixelWallet,
       href: "/dashboard/seller/earnings",
       value: <AnimatedNumber value={performance.earningsPaisa} money />,
       note: "90% of each sale",
     },
     {
       label: "Units sold",
-      icon: PackageCheckIcon,
+      icon: PixelProduct,
       href: "/dashboard/seller/sales",
       value: <AnimatedNumber value={performance.units} />,
       note: "In verified paid orders",
     },
     {
       label: "Average rating",
-      icon: StarIcon,
+      icon: PixelStar,
       href: `/dashboard/seller/reviews${selected && rating.count ? `?productId=${selected.id}` : ""}`,
       value: rating.count ? `${rating.average.toFixed(1)} / 5` : "—",
       note: rating.count
@@ -78,7 +79,7 @@ export function PerformancePanel({ data }: { data: SellerDashboard }) {
               />
             ) : (
               <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-xl bg-card text-highlight shadow-sm">
-                <LayersIcon aria-hidden="true" className="size-7" />
+                <PixelStore aria-hidden="true" className="size-7" />
               </span>
             )}
             <div className="min-w-0">
@@ -127,7 +128,10 @@ export function PerformancePanel({ data }: { data: SellerDashboard }) {
                     mutedClass
                   )}
                 >
-                  <Icon aria-hidden="true" className="size-4.5" />
+                  <Icon
+                    aria-hidden="true"
+                    className={cn("size-5", iconClass)}
+                  />
                   {label}
                   <ArrowUpRightIcon
                     aria-hidden="true"

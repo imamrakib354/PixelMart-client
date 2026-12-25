@@ -3,14 +3,15 @@
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LogOutIcon, StoreIcon } from "lucide-react"
 
 import {
   dashboardNavigation,
   findActiveItem,
   type DashboardRole,
 } from "./dashboard-navigation"
+import { iconClass } from "./dashboard-styles"
 import { DashboardProfileCard } from "./dashboard-user"
+import { PixelSignOut, PixelStore } from "@/components/icons/pixel-icons"
 import { BrandLogo } from "@/components/shared/brand-logo"
 import { useSignOut, type NavUser } from "@/components/shared/user-menu"
 import { cn } from "@/lib/utils"
@@ -24,6 +25,8 @@ const rowClass =
 type DashboardSidebarProps = {
   role: DashboardRole
   user: NavUser
+  /** Number of products in the buyer's cart. */
+  cartCount?: number
   /** Icons only (desktop collapsed state). */
   collapsed?: boolean
   /** `card` is the floating desktop panel, `drawer` fills the mobile sheet. */
@@ -39,6 +42,7 @@ type DashboardSidebarProps = {
 export function DashboardSidebar({
   role,
   user,
+  cartCount = 0,
   collapsed = false,
   variant = "card",
   onNavigate,
@@ -112,12 +116,19 @@ export function DashboardSidebar({
                     aria-hidden="true"
                     className={cn(
                       "size-6 shrink-0",
-                      isActive && "text-primary"
+                      isActive ? iconClass : "pixel-bright"
                     )}
                   />
                   <span className={cn(collapsed && "sr-only")}>
                     {item.label}
                   </span>
+                  {item.href === "/dashboard/buyer/cart" &&
+                    cartCount > 0 &&
+                    !collapsed && (
+                      <span className="ml-auto inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-primary px-1.5 text-[13px] font-bold text-primary-foreground">
+                        {cartCount}
+                      </span>
+                    )}
                 </Link>
               </li>
             )
@@ -137,7 +148,10 @@ export function DashboardSidebar({
             focusRing
           )}
         >
-          <StoreIcon aria-hidden="true" className="size-6 shrink-0" />
+          <PixelStore
+            aria-hidden="true"
+            className="size-6 shrink-0 pixel-bright"
+          />
           <span className={cn(collapsed && "sr-only")}>
             Back to Marketplace
           </span>
@@ -157,7 +171,7 @@ export function DashboardSidebar({
             focusRing
           )}
         >
-          <LogOutIcon aria-hidden="true" className="size-6 shrink-0" />
+          <PixelSignOut aria-hidden="true" className="size-6 shrink-0" />
           <span className={cn(collapsed && "sr-only")}>Sign Out</span>
         </button>
       </div>

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react"
 import Link from "next/link"
 import { SparklesIcon } from "lucide-react"
 
-import { ExploreProductCard } from "./explore-product-card"
+import { ExploreProductCard } from "@/components/product/explore-product-card"
 import { ProductGridSkeleton } from "./product-grid-skeleton"
 import { readAiSearch, type AiSearch } from "@/lib/ai-search"
 

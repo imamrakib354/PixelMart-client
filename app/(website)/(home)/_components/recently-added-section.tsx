@@ -66,7 +66,7 @@ function LogRow({ product }: { product: PublicProduct }) {
             </span>
           </span>
         </span>
-        <span className="hidden w-14 shrink-0 rounded-md bg-accent py-1 text-center font-mono text-xs font-bold text-primary md:block">
+        <span className="hidden w-14 shrink-0 rounded-md bg-accent py-1 text-center font-mono text-xs font-bold text-accent-foreground md:block">
           .{product.fileType}
         </span>
         {/* On phones the button sits under the price, to leave the name room. */}

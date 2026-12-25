@@ -1,6 +1,6 @@
 const tones = {
   green: "bg-success-surface text-success",
-  red: "bg-destructive-surface text-destructive",
+  red: "bg-destructive-surface text-destructive-strong",
   amber: "bg-warning-surface text-warning-strong",
   neutral: "bg-accent text-foreground",
   slate: "bg-neutral-surface text-neutral",
@@ -16,7 +16,7 @@ export function StatusPill({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold ${tones[tone]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold pixel-cut ${tones[tone]}`}
     >
       {children}
     </span>

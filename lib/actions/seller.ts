@@ -1,8 +1,9 @@
 "use server"
 
-import { apiFetch } from "@/lib/helpers/api-fetch"
+import { apiFetch, publicFetch } from "@/lib/helpers/api-fetch"
 import type {
   CreateSellerApplicationResult,
+  PublicSeller,
   SellerApplication,
   SellerApplicationInput,
 } from "@/lib/types/sellerTypes"
@@ -37,4 +38,15 @@ export async function getMySellerApplication(): Promise<SellerApplication | null
   } catch {
     return null
   }
+}
+
+/** Loads a seller's public profile (GET /sellers/:id, no login). Null when it does not exist. */
+export async function getPublicSeller(
+  id: string
+): Promise<PublicSeller | null> {
+  const response = await publicFetch(`/sellers/${encodeURIComponent(id)}`)
+  if (response.status === 404) return null
+  if (!response.ok) throw new Error("Could not load the seller.")
+  const { seller } = await response.json()
+  return seller
 }

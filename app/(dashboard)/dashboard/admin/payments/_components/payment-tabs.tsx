@@ -27,7 +27,7 @@ export function PaymentTabs({
   return (
     <nav
       aria-label="Payment status"
-      className="flex gap-2 overflow-x-auto pb-1"
+      className="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap"
     >
       {tabs.map((tab) => {
         const selected = tab.value === active

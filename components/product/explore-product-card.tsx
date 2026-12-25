@@ -85,7 +85,7 @@ export function ExploreProductCard({ product }: { product: PublicProduct }) {
           <Link
             href={`/products/${product.id}`}
             aria-label={`View details: ${product.name}`}
-            className="group/button inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-accent px-4 text-[15px] font-semibold text-accent-foreground transition-colors outline-none hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active"
+            className="group/button inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg border-[1.5px] border-primary/40 px-4 text-sm font-semibold whitespace-nowrap text-primary transition-colors duration-150 outline-none hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active"
           >
             View details
             <ArrowUpRightIcon

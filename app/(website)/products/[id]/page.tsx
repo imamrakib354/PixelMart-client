@@ -11,6 +11,7 @@ import { PurchasePanel } from "./_components/purchase-panel"
 import { ReviewsSection } from "./_components/reviews-section"
 import type { ViewerState } from "./_lib/product-details"
 import { Container } from "@/components/shared/container"
+import { getCartIds } from "@/lib/actions/cart"
 import { getPurchaseDate } from "@/lib/actions/payment"
 import { getProductDetails } from "@/lib/actions/product"
 import { getProductReviews, getReviewEligibility } from "@/lib/actions/reviews"
@@ -58,9 +59,10 @@ export default async function ProductDetailsPage({
   // Ownership comes from a verified paid order in the database, never from the URL.
   // The same goes for the review: the API says whether this buyer has one.
   const isBuyer = user?.role === "buyer"
-  const [purchasedAt, eligibility, reviews] = await Promise.all([
+  const [purchasedAt, eligibility, cartIds, reviews] = await Promise.all([
     isBuyer ? getPurchaseDate(product.id) : null,
     isBuyer ? getReviewEligibility(product.id) : null,
+    isBuyer ? getCartIds() : ([] as string[]),
     getProductReviews(product.id, filters),
   ])
   const myReview =
@@ -90,6 +92,7 @@ export default async function ProductDetailsPage({
           <PurchasePanel
             product={product}
             state={state}
+            inCart={cartIds.includes(product.id)}
             purchasedAt={purchasedAt}
           />
         </div>

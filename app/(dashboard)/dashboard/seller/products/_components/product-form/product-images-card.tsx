@@ -3,13 +3,13 @@
 import { ImageIcon, PlusIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
-import { dropzoneClass, labelClass } from "./add-product-styles"
+import { dropzoneClass, labelClass } from "./form-styles"
 import { FormCard } from "./form-card"
 import { RequiredMark } from "./required-mark"
 import { Input } from "@/components/ui/input"
 
-/** A chosen image file with a local preview address. */
-export type PickedImage = { file: File; preview: string }
+/** An image in the form. A saved image has no file: its preview is the saved address. */
+export type PickedImage = { file?: File; preview: string }
 
 const MAX_PREVIEWS = 6
 
@@ -145,7 +145,10 @@ export function ProductImagesCard({
         </p>
         <div className="grid grid-cols-3 gap-3 rounded-xl border-[1.5px] border-dashed border-primary/40 p-3">
           {previews.map((image, index) => (
-            <div key={image.preview} className="relative aspect-[4/3]">
+            <div
+              key={`${image.preview}-${index}`}
+              className="relative aspect-[4/3]"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={image.preview}

@@ -18,7 +18,12 @@ function StepDot({ state }: { state: StepState }) {
   const base = "flex size-8 items-center justify-center rounded-full border-2"
   if (state === "done") {
     return (
-      <span className={cn(base, "border-primary bg-primary text-primary-foreground")}>
+      <span
+        className={cn(
+          base,
+          "border-primary bg-primary text-primary-foreground"
+        )}
+      >
         <CheckIcon aria-hidden="true" className="size-4" />
       </span>
     )
@@ -34,7 +39,12 @@ function StepDot({ state }: { state: StepState }) {
   }
   if (state === "failed") {
     return (
-      <span className={cn(base, "border-destructive bg-destructive-surface text-destructive")}>
+      <span
+        className={cn(
+          base,
+          "border-destructive bg-destructive-surface text-destructive-strong"
+        )}
+      >
         <XIcon aria-hidden="true" className="size-4" />
       </span>
     )
@@ -78,7 +88,9 @@ export function ApplicationStatusView({
         <span
           className={cn(
             "mx-auto flex size-20 items-center justify-center rounded-full",
-            rejected ? "bg-destructive-surface text-destructive" : "bg-warning-surface text-warning"
+            rejected
+              ? "bg-destructive-surface text-destructive-strong"
+              : "bg-warning-surface text-warning"
           )}
         >
           {rejected ? (

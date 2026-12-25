@@ -22,7 +22,7 @@ export function UpdateProfileDialog(
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="mt-2 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary text-[15px] font-semibold text-primary-foreground transition-colors duration-150 outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active">
+      <DialogTrigger className="mt-2 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary text-base font-semibold text-primary-foreground transition-colors duration-150 outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-primary-active">
         <PencilIcon aria-hidden="true" className="size-[18px]" />
         Update profile
       </DialogTrigger>

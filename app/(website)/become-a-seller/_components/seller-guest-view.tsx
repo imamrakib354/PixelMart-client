@@ -94,9 +94,7 @@ export function SellerGuestView() {
                 <Icon aria-hidden="true" className="size-6" />
               </span>
               <div>
-                <h2 className="text-base font-bold text-foreground">
-                  {title}
-                </h2>
+                <h2 className="text-base font-bold text-foreground">{title}</h2>
                 <p className="text-sm text-muted-foreground">{text}</p>
               </div>
             </li>

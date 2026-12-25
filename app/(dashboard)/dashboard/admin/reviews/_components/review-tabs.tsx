@@ -50,7 +50,7 @@ export function ReviewTabs({
             <span
               className={cn(
                 "rounded-full px-2 py-0.5 text-sm tabular-nums",
-                selected ? "bg-primary-foreground/20" : "bg-accent"
+                selected ? "bg-card text-foreground" : "bg-accent"
               )}
             >
               {counts[tab.value]}

@@ -2,14 +2,15 @@
 
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import {
-  ChevronDownIcon,
-  LayoutDashboardIcon,
-  LogOutIcon,
-  UserRoundIcon,
-} from "lucide-react"
+import { ChevronDownIcon } from "lucide-react"
 import { toast } from "react-toastify"
 
+import {
+  PixelCart,
+  PixelOverview,
+  PixelSignOut,
+  PixelUser,
+} from "@/components/icons/pixel-icons"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -71,13 +72,20 @@ function getAccountLinks(role?: string | null) {
     {
       href: `/dashboard/${role}`,
       label: "Dashboard",
-      icon: LayoutDashboardIcon,
+      icon: PixelOverview,
     },
   ]
+  if (role === "buyer") {
+    links.push({
+      href: "/dashboard/buyer/cart",
+      label: "My Cart",
+      icon: PixelCart,
+    })
+  }
   links.push({
     href: `/dashboard/${role}/profile`,
     label: "My Profile",
-    icon: UserRoundIcon,
+    icon: PixelUser,
   })
   return links
 }
@@ -136,7 +144,7 @@ export function UserMenu({ user }: { user: NavUser }) {
             render={<Link href={href} />}
             className={menuItemClass}
           >
-            <Icon aria-hidden="true" />
+            <Icon aria-hidden="true" className="pixel-bright" />
             {label}
           </DropdownMenuItem>
         ))}
@@ -149,7 +157,7 @@ export function UserMenu({ user }: { user: NavUser }) {
             "text-destructive focus:bg-destructive/10 focus:text-destructive"
           )}
         >
-          <LogOutIcon aria-hidden="true" />
+          <PixelSignOut aria-hidden="true" />
           Sign Out
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -190,7 +198,7 @@ export function MobileAccount({
               focusRing
             )}
           >
-            <Icon aria-hidden="true" className="size-5" />
+            <Icon aria-hidden="true" className="size-5 pixel-bright" />
             {label}
           </Link>
         ))}
@@ -206,7 +214,7 @@ export function MobileAccount({
           focusRing
         )}
       >
-        <LogOutIcon aria-hidden="true" className="size-4" />
+        <PixelSignOut aria-hidden="true" className="size-5" />
         Sign Out
       </button>
     </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { PackageCheckIcon, ShoppingBagIcon, StarIcon } from "lucide-react"
+import Link from "next/link"
 
 import { LoadError } from "../../_components/load-error"
 import { ProfileBadge } from "../../_components/profile/profile-badge"
@@ -12,6 +12,11 @@ import {
 import { StatStrip } from "../../_components/stat-strip"
 import { UpdateProfileDialog } from "../../_components/profile/update-profile-dialog"
 import { requireRole } from "../../_lib/require-role"
+import {
+  PixelProduct,
+  PixelSales,
+  PixelStar,
+} from "@/components/icons/pixel-icons"
 import { getSellerDashboard } from "@/lib/actions/dashboard"
 import { getMyProducts } from "@/lib/actions/product"
 import { getMySellerApplication } from "@/lib/actions/seller"
@@ -41,6 +46,12 @@ export default async function SellerProfilePage() {
           {store && (
             <UpdateProfileDialog role="seller" user={user} store={store} />
           )}
+          <Link
+            href={`/sellers/${user.id}`}
+            className="mt-2.5 inline-flex h-12 w-full items-center justify-center rounded-lg border border-border bg-card text-base font-semibold text-foreground transition-colors outline-none hover:border-primary hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            View public profile
+          </Link>
         </ProfileBadge>
       }
     >
@@ -51,22 +62,19 @@ export default async function SellerProfilePage() {
             {
               label: "Approved",
               value: formatCount(data.products.approved),
-              icon: PackageCheckIcon,
-              tone: "teal",
+              icon: PixelProduct,
             },
             {
               label: "Sales",
               value: formatCount(data.performance.units),
-              icon: ShoppingBagIcon,
-              tone: "violet",
+              icon: PixelSales,
             },
             {
               label: "Rating",
               value: data.performance.rating.count
                 ? data.performance.rating.average.toFixed(1)
                 : "New",
-              icon: StarIcon,
-              tone: "orange",
+              icon: PixelStar,
             },
           ]}
         />

@@ -2,6 +2,7 @@ import { BanknoteIcon, FileArchiveIcon, StarIcon } from "lucide-react"
 
 import { FileTypeFields } from "./file-type-fields"
 import { FilterPopover } from "./filter-popover"
+import { KeywordSearch } from "./keyword-search"
 import { MobileFilters } from "./mobile-filters"
 import { PriceFields } from "./price-fields"
 import { RatingFields } from "./rating-fields"
@@ -10,7 +11,7 @@ import { priceLabel, ratingOptions } from "../_lib/explore"
 import type { PublicProductsQuery } from "@/lib/types/productTypes"
 
 /**
- * Filter row: price, rating and file type panels from `sm` up, one Filters drawer on phones, and
+ * Keyword search and filter row: price, rating and file type panels from `sm` up, one Filters drawer on phones, and
  * the sort dropdown. Keyed by the query string so every field shows the current URL values.
  */
 export function FilterBar({
@@ -31,8 +32,9 @@ export function FilterBar({
   return (
     <div
       key={params}
-      className="flex flex-col gap-3 sm:flex-row sm:items-center"
+      className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
     >
+      <KeywordSearch keyword={query.search} params={params} />
       <div className="hidden flex-wrap gap-2.5 sm:flex">
         <FilterPopover
           label="Price range"

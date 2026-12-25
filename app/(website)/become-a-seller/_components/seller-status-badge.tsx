@@ -17,7 +17,8 @@ const styles = {
   rejected: {
     label: "Rejected",
     icon: XCircleIcon,
-    className: "border-destructive-border bg-destructive-surface text-destructive-strong",
+    className:
+      "border-destructive-border bg-destructive-surface text-destructive-strong",
   },
 } as const
 

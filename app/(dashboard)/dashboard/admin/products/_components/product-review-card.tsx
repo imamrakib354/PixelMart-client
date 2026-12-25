@@ -6,21 +6,23 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { toast } from "react-toastify"
 import {
-  ArchiveIcon,
-  BanIcon,
   CalendarDaysIcon,
-  CheckCircle2Icon,
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  ClockIcon,
   ExternalLinkIcon,
   FileArchiveIcon,
   MoreHorizontalIcon,
-  Trash2Icon,
   XIcon,
 } from "lucide-react"
 
+import {
+  PixelArchive,
+  PixelBan,
+  PixelCheck,
+  PixelClock,
+  PixelDelete,
+} from "@/components/icons/pixel-icons"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,28 +56,28 @@ const actionsByStatus: Record<ProductStatus, Action[]> = {
 // The info box above the buttons. Rejected and archived show the saved reason instead of `text`.
 const notices = {
   pending: {
-    icon: ClockIcon,
+    icon: PixelClock,
     title: "Awaiting review",
     text: "This product is not yet listed.",
     boxClass: "bg-warning-surface/50",
-    iconClass: "text-warning",
+    iconClass: "pixel-cut text-warning",
   },
   approved: {
-    icon: CheckCircle2Icon,
+    icon: PixelCheck,
     title: "Live on PixelMart",
     text: "Customers can purchase this product.",
     boxClass: "bg-success-surface",
-    iconClass: "text-success",
+    iconClass: "pixel-cut text-success",
   },
   rejected: {
-    icon: BanIcon,
+    icon: PixelBan,
     title: "Rejection reason",
     text: "No reason recorded.",
     boxClass: "bg-destructive-surface",
-    iconClass: "text-destructive",
+    iconClass: "pixel-cut text-destructive",
   },
   archived: {
-    icon: ArchiveIcon,
+    icon: PixelArchive,
     title: "Archive reason",
     text: "No reason recorded.",
     boxClass: "bg-neutral-surface",
@@ -187,7 +189,7 @@ export function ProductReviewCard({
                 onClick={() => setDialog("delete")}
                 className="h-10 gap-3 rounded-lg px-3 text-[15px] font-medium text-destructive focus:bg-destructive-surface focus:text-destructive"
               >
-                <Trash2Icon aria-hidden="true" />
+                <PixelDelete aria-hidden="true" />
                 Delete product
               </DropdownMenuItem>
               {!canDelete && (
@@ -321,7 +323,7 @@ export function ProductReviewCard({
                 onClick={() => setDialog("archive")}
                 className={`${buttonBase} border border-border-strong bg-card text-foreground hover:bg-hover`}
               >
-                <ArchiveIcon aria-hidden="true" className="size-5" />
+                <PixelArchive aria-hidden="true" className="size-5" />
                 Archive
               </button>
             )

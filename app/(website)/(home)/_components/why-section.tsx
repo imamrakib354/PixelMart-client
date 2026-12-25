@@ -12,7 +12,7 @@ import { getHome } from "../_lib/home"
 const rowClass =
   "flex items-center gap-3 rounded-xl border border-border bg-card p-2.5"
 const chipClass =
-  "flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent font-mono text-[11px] font-bold text-primary"
+  "flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent font-mono text-[11px] font-bold text-accent-foreground"
 
 const priceOf = (product: PublicProduct) =>
   formatBdt(product.discountPricePaisa ?? product.pricePaisa)
