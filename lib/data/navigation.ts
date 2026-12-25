@@ -36,23 +36,23 @@ export const footerLegalLinks: NavLink[] = [
   { label: "Terms & Conditions", href: "/terms" },
 ]
 
-/** Placeholder contact details until the owner provides real ones. */
-export const placeholderContact = {
-  email: "support@pixelmart.test",
-  phone: "+880 1XXX-XXXXXX",
-  address: "Dhaka, Bangladesh",
-  hours: "Sunday to Thursday, 10:00 to 18:00.",
-}
+/** Contact address shown in the footer and on the Contact page. */
+export const contactEmail = "rakibimam50@gmail.com"
 
-/** Social profiles. URLs are placeholders (network home pages) until real ones exist. */
+/** Social profiles shown in the footer and on the Contact page. */
 export const socialLinks = [
-  { id: "x", label: "PixelMart on X", href: "https://x.com" },
+  {
+    id: "github",
+    name: "GitHub",
+    handle: "imamrakib354",
+    href: "https://github.com/imamrakib354",
+  },
   {
     id: "linkedin",
-    label: "PixelMart on LinkedIn",
-    href: "https://www.linkedin.com",
+    name: "LinkedIn",
+    handle: "imam-hossain-rakib",
+    href: "https://www.linkedin.com/in/imam-hossain-rakib/",
   },
-  { id: "github", label: "PixelMart on GitHub", href: "https://github.com" },
 ] as const
 
 /** Returns true when `pathname` is the link's route or one of its children. */

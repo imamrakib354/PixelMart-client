@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRightIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react"
+import { ArrowRightIcon, MailIcon } from "lucide-react"
 
 import { PageHeader } from "../_components/page-header"
 import { Container } from "@/components/shared/container"
-import { SocialLinks } from "@/components/shared/social-links"
+import { GitHubIcon, LinkedInIcon } from "@/components/shared/social-icons"
 import { helpTopics } from "@/lib/data/help"
-import { placeholderContact } from "@/lib/data/navigation"
+import { contactEmail, socialLinks } from "@/lib/data/navigation"
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -16,25 +16,29 @@ export const metadata: Metadata = {
 const headingClass =
   "font-display text-3xl font-extrabold tracking-tight text-foreground lg:text-4xl"
 
+const [github, linkedin] = socialLinks
+
 const channels = [
   {
     Icon: MailIcon,
     title: "Email",
     text: "Best for questions about an order or your account.",
-    value: placeholderContact.email,
-    href: `mailto:${placeholderContact.email}`,
+    value: contactEmail,
+    href: `mailto:${contactEmail}`,
   },
   {
-    Icon: PhoneIcon,
-    title: "Phone",
-    text: placeholderContact.hours,
-    value: placeholderContact.phone,
+    Icon: GitHubIcon,
+    title: github.name,
+    text: "See the code behind PixelMart.",
+    value: github.handle,
+    href: github.href,
   },
   {
-    Icon: MapPinIcon,
-    title: "Address",
-    text: "For letters and documents.",
-    value: placeholderContact.address,
+    Icon: LinkedInIcon,
+    title: linkedin.name,
+    text: "Connect with the developer of PixelMart.",
+    value: linkedin.handle,
+    href: linkedin.href,
   },
 ]
 
@@ -52,9 +56,6 @@ export default function ContactPage() {
           <h2 id="reach-heading" className={headingClass}>
             Ways to reach us
           </h2>
-          <p className="mt-2 text-base text-muted-foreground">
-            PixelMart has not launched yet, so these details are placeholders.
-          </p>
           <ul className="mt-10 grid gap-5 md:grid-cols-3 lg:gap-6">
             {channels.map(({ Icon, title, text, value, href }) => (
               <li
@@ -70,18 +71,14 @@ export default function ContactPage() {
                 <p className="mt-2 mb-5 text-base text-muted-foreground">
                   {text}
                 </p>
-                {href ? (
-                  <a
-                    href={href}
-                    className="mt-auto self-start rounded-sm text-base font-semibold break-all text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {value}
-                  </a>
-                ) : (
-                  <p className="mt-auto text-base font-semibold text-foreground">
-                    {value}
-                  </p>
-                )}
+                <a
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="mt-auto self-start rounded-sm text-base font-semibold break-all text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {value}
+                </a>
               </li>
             ))}
           </ul>
@@ -101,11 +98,6 @@ export default function ContactPage() {
               The Help Center covers the common questions, and you can ask your
               own there at any time.
             </p>
-            <p className="mt-8 font-semibold text-foreground">Follow us</p>
-            <SocialLinks
-              className="mt-2 -ml-2"
-              linkClassName="text-foreground outline-none hover:bg-accent hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
-            />
           </div>
           <ul className="divide-y divide-border border-y border-border">
             {helpTopics.map(({ id, label, Icon }) => (

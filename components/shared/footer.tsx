@@ -4,10 +4,10 @@ import { MailIcon } from "lucide-react"
 import { BrandLogo } from "@/components/shared/brand-logo"
 import { SocialLinks } from "@/components/shared/social-links"
 import {
+  contactEmail,
   footerCompanyLinks,
   footerLegalLinks,
   footerMarketplaceLinks,
-  placeholderContact,
   type NavLink,
 } from "@/lib/data/navigation"
 import { cn } from "@/lib/utils"
@@ -101,17 +101,14 @@ export function Footer() {
                 className="size-6 shrink-0 text-brand-turquoise"
               />
               <a
-                href={`mailto:${placeholderContact.email}`}
+                href={`mailto:${contactEmail}`}
                 className={cn(
                   "rounded-sm text-base text-white/90 transition-colors duration-150 hover:text-brand-turquoise hover:underline hover:underline-offset-4",
                   focusRing
                 )}
               >
-                {placeholderContact.email}
+                {contactEmail}
               </a>
-              <span className="rounded-md bg-white/10 px-2 py-0.5 text-xs text-brand-on-dark-muted">
-                (placeholder)
-              </span>
             </div>
 
             <SocialLinks

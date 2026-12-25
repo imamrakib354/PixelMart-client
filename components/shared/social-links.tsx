@@ -1,24 +1,18 @@
-import {
-  GitHubIcon,
-  LinkedInIcon,
-  XLogoIcon,
-} from "@/components/shared/social-icons"
+import { GitHubIcon, LinkedInIcon } from "@/components/shared/social-icons"
 import { socialLinks } from "@/lib/data/navigation"
 import { cn } from "@/lib/utils"
 
 const socialIcons = {
-  x: XLogoIcon,
   linkedin: LinkedInIcon,
   github: GitHubIcon,
 } as const
 
-/** The X, LinkedIn and GitHub links of the footer and the Contact page. */
+/** The GitHub and LinkedIn icons of the footer. */
 export function SocialLinks({
   className,
   linkClassName,
 }: {
   className?: string
-  /** Colours of one link: the footer is dark, the page is not. */
   linkClassName: string
 }) {
   return (
@@ -34,7 +28,7 @@ export function SocialLinks({
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={social.label}
+              aria-label={social.name}
               className={cn(
                 "inline-flex size-11 items-center justify-center rounded-lg transition-colors duration-150",
                 linkClassName
